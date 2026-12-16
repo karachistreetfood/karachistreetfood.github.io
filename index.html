@@ -141,8 +141,8 @@
         .left-menu-drawer {
             position: fixed;
             top: 0;
-            left: -370px;
-            width: min(360px, 90vw);
+            left: -380px;
+            width: min(370px, 92vw);
             height: 100vh;
             background: #00240E;
             border-right: 1px solid var(--accent-gold);
@@ -205,12 +205,12 @@
         }
 
         .drawer-category {
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
         .drawer-category-title {
             color: var(--accent-gold);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 800;
             text-transform: uppercase;
             margin-bottom: 8px;
@@ -221,7 +221,7 @@
 
         .drawer-items {
             list-style: none;
-            padding-left: 6px;
+            padding-left: 4px;
         }
 
         .drawer-item-row {
@@ -229,20 +229,32 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            padding: 6px 0;
+            padding: 8px 0;
             border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
         }
 
         .drawer-item-row:last-child {
             border-bottom: none;
         }
 
+        .drawer-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .drawer-item-price {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 0.82rem;
+        }
+
         .mini-cart-btn {
             background: rgba(212, 175, 55, 0.18);
             color: var(--accent-gold);
             border: 1px solid rgba(212, 175, 55, 0.45);
-            padding: 4px 10px;
+            padding: 5px 10px;
             border-radius: 8px;
             font-size: 0.78rem;
             font-weight: 800;
@@ -259,7 +271,7 @@
 
         /* Full Timeline Picture */
         .timeline-showcase {
-            margin: 0 auto 28px;
+            margin: 0 auto 22px;
             border-radius: 20px;
             overflow: hidden;
             border: 1px solid var(--glass-border);
@@ -273,24 +285,75 @@
             display: block;
         }
 
-        /* Product Images Gallery (8 uploaded pictures) */
+        /* Delivery & Opening Info Banner */
+        .delivery-info-bar {
+            background: rgba(0, 24, 9, 0.78);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 14px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .info-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .info-pill i {
+            color: var(--accent-gold);
+        }
+
+        .info-pill.highlight {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 800;
+        }
+
+        .info-pill.highlight i {
+            color: var(--text-dark);
+        }
+
+        /* Section Titles */
+        .menu-section-heading {
+            color: var(--accent-gold);
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin: 28px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Product Cards Grid */
         .product-showcase-grid {
             display: grid;
             grid-template-columns: 1fr;
             gap: 20px;
-            margin-bottom: 28px;
+            margin-bottom: 14px;
         }
 
-        @media (min-width: 600px) {
+        @media (min-width: 640px) {
             .product-showcase-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (min-width: 1024px) {
-            .product-showcase-grid { grid-template-columns: repeat(4, 1fr); }
+            .product-showcase-grid { grid-template-columns: repeat(3, 1fr); }
         }
 
         .product-photo-card {
-            background: rgba(0, 24, 9, 0.66);
+            background: rgba(0, 24, 9, 0.72);
             backdrop-filter: blur(8px);
             border: 1px solid var(--glass-border);
             border-radius: 18px;
@@ -314,38 +377,69 @@
             background: rgba(0, 0, 0, 0.25);
         }
 
-        .product-photo-footer {
-            padding: 13px 15px;
+        .product-card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 10px;
+        }
+
+        .product-title-row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
-            margin-top: auto;
         }
 
         .product-photo-title {
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 1.04rem;
             color: var(--pure-white);
         }
 
         .product-price-tag {
-            font-size: 0.78rem;
-            font-weight: 700;
+            font-size: 0.98rem;
+            font-weight: 800;
             color: var(--accent-gold);
-            display: block;
-            margin-top: 2px;
+            white-space: nowrap;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        .variant-select {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: rgba(0, 36, 14, 0.95);
+            color: var(--pure-white);
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .product-photo-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 6px;
         }
 
         /* Deal Builder Box (opens when Deals is clicked) */
         .deal-customizer-panel {
             display: none;
-            background: rgba(0, 24, 9, 0.84);
+            background: rgba(0, 24, 9, 0.86);
             backdrop-filter: blur(10px);
             border: 1px solid var(--accent-gold);
             border-radius: 20px;
             padding: 24px;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
         }
 
         .deal-customizer-panel.open {
@@ -363,7 +457,7 @@
 
         .deal-top-bar h2 {
             color: var(--accent-gold);
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 800;
         }
 
@@ -378,15 +472,15 @@
         }
 
         .deal-group {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .deal-group-label {
             display: block;
             color: var(--accent-gold);
             font-weight: 800;
-            font-size: 0.96rem;
-            margin-bottom: 10px;
+            font-size: 0.94rem;
+            margin-bottom: 8px;
         }
 
         .choice-row {
@@ -399,9 +493,9 @@
             background: rgba(255, 255, 255, 0.08);
             color: var(--pure-white);
             border: 1px solid rgba(212, 175, 55, 0.45);
-            padding: 10px 16px;
+            padding: 9px 15px;
             border-radius: 10px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
@@ -422,28 +516,45 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 14px;
-            padding-top: 16px;
+            padding-top: 14px;
             border-top: 1px solid rgba(212, 175, 55, 0.25);
         }
 
         .deal-summary-text {
             font-size: 0.95rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .btn-add-cart {
             background: var(--accent-gold);
             color: var(--text-dark);
             border: none;
-            padding: 9px 14px;
+            padding: 9px 15px;
             border-radius: 10px;
             font-weight: 800;
-            font-size: 0.84rem;
+            font-size: 0.86rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             white-space: nowrap;
+        }
+
+        .allergy-note-box {
+            margin-top: 32px;
+            padding: 16px 20px;
+            border-radius: 14px;
+            background: rgba(0, 24, 9, 0.72);
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            font-size: 0.86rem;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .allergy-note-box strong {
+            color: var(--accent-gold);
+            display: block;
+            margin-bottom: 4px;
         }
 
         /* Cart Drawer & Checkout */
@@ -520,12 +631,12 @@
 
         .cart-item-title {
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             margin-bottom: 4px;
         }
 
         .cart-item-sub {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: rgba(255, 255, 255, 0.8);
             margin-bottom: 8px;
         }
@@ -558,7 +669,7 @@
             border: none;
             color: #ff7b7b;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 700;
         }
 
@@ -574,7 +685,17 @@
             font-size: 1.05rem;
             font-weight: 800;
             color: var(--accent-gold);
-            margin-bottom: 14px;
+            margin-bottom: 8px;
+        }
+
+        .min-order-warning {
+            font-size: 0.82rem;
+            color: #ffd966;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
         }
 
         .checkout-box {
@@ -609,7 +730,7 @@
             padding: 12px;
             border-radius: 10px;
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             cursor: pointer;
             margin-bottom: 8px;
         }
@@ -642,9 +763,16 @@
         }
 
         footer {
-            margin-top: auto; padding: 20px; background: rgba(0, 24, 9, 0.92);
+            margin-top: auto; padding: 22px; background: rgba(0, 24, 9, 0.94);
             border-top: 1px solid rgba(212, 175, 55, 0.25); text-align: center;
-            font-size: 0.85rem; color: rgba(255,255,255,0.75);
+            font-size: 0.85rem; color: rgba(255,255,255,0.82);
+            line-height: 1.6;
+        }
+
+        footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 700;
         }
     </style>
 </head>
@@ -655,9 +783,9 @@
     <!-- Left Menu Drawer (opens when Menu is clicked) -->
     <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeMenuDrawer()"></div>
 
-    <aside class="left-menu-drawer" id="leftMenuDrawer" aria-label="Menu">
+    <aside class="left-menu-drawer" id="leftMenuDrawer" aria-label="Speisekarte / Menu">
         <div class="drawer-header">
-            <h3><i class="fa-solid fa-utensils"></i> Menu</h3>
+            <h3><i class="fa-solid fa-utensils"></i> Speisekarte / Menu</h3>
             <button type="button" class="close-drawer-btn" onclick="closeMenuDrawer()" aria-label="Menu schließen">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -665,116 +793,107 @@
 
         <!-- Deals option inside Menu drawer -->
         <button type="button" class="drawer-deals-option" onclick="openDealsFromMenu()">
-            <span><i class="fa-solid fa-tags"></i> Deals</span>
+            <span><i class="fa-solid fa-tags"></i> Biryani Deal (13,50 €)</span>
             <i class="fa-solid fa-chevron-right"></i>
         </button>
 
         <div class="drawer-category">
-            <div class="drawer-category-title"><i class="fa-solid fa-bowl-rice"></i> Biryani</div>
+            <div class="drawer-category-title"><i class="fa-solid fa-bowl-rice"></i> Hauptgericht / Biryani</div>
             <ul class="drawer-items">
                 <li class="drawer-item-row">
-                    <span>Chicken Biryani</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Chicken Biryani')">+ Cart</button>
+                    <div class="drawer-item-info">
+                        <span>Hähnchen-Biryani</span>
+                        <span class="drawer-item-price">10,00 €</span>
+                    </div>
+                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Hähnchen-Biryani', 10.00)">+ Cart</button>
                 </li>
             </ul>
         </div>
 
         <div class="drawer-category">
-            <div class="drawer-category-title"><i class="fa-solid fa-burger"></i> Bun Kabab</div>
+            <div class="drawer-category-title"><i class="fa-solid fa-fire-burner"></i> Rolls (Rollen)</div>
             <ul class="drawer-items">
                 <li class="drawer-item-row">
-                    <span>Chicken Shami Kabab</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Chicken Shami Kabab')">+ Cart</button>
+                    <div class="drawer-item-info">
+                        <span>Hähnchen-Tikka-Rolle</span>
+                        <span class="drawer-item-price">6,50 €</span>
+                    </div>
+                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Hähnchen-Tikka-Rolle', 6.50)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
-                    <span>Chicken Shami Kabab with Egg</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Chicken Shami Kabab with Egg')">+ Cart</button>
+                    <div class="drawer-item-info">
+                        <span>Hähnchen-Chutney-Rolle</span>
+                        <span class="drawer-item-price">6,50 €</span>
+                    </div>
+                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Hähnchen-Chutney-Rolle', 6.50)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
-                    <span>Beef Shami Kabab</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Beef Shami Kabab')">+ Cart</button>
-                </li>
-                <li class="drawer-item-row">
-                    <span>Beef Shami Kabab with Egg</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Beef Shami Kabab with Egg')">+ Cart</button>
+                    <div class="drawer-item-info">
+                        <span>Hähnchen-Fajita-Rolle</span>
+                        <span class="drawer-item-price">6,50 €</span>
+                    </div>
+                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Hähnchen-Fajita-Rolle', 6.50)">+ Cart</button>
                 </li>
             </ul>
         </div>
 
         <div class="drawer-category">
-            <div class="drawer-category-title"><i class="fa-solid fa-fire-burner"></i> Rolls</div>
+            <div class="drawer-category-title"><i class="fa-solid fa-mortar-pestle"></i> Beilagen / Sides</div>
             <ul class="drawer-items">
                 <li class="drawer-item-row">
-                    <span>Chicken Tikka</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Chicken Tikka')">+ Cart</button>
+                    <div class="drawer-item-info">
+                        <span>Raita</span>
+                        <span class="drawer-item-price">2,00 €</span>
+                    </div>
+                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Raita', 2.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
-                    <span>Chicken Fajita</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Chicken Fajita')">+ Cart</button>
+                    <div class="drawer-item-info">
+                        <span>Shami Kebab (2 Stk.)</span>
+                        <span class="drawer-item-price">4,50 €</span>
+                    </div>
+                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Shami Kebab (2 Stk.)', 4.50)">+ Cart</button>
                 </li>
             </ul>
         </div>
 
         <div class="drawer-category">
-            <div class="drawer-category-title"><i class="fa-solid fa-bread-slice"></i> Club Sandwhich</div>
+            <div class="drawer-category-title"><i class="fa-solid fa-ice-cream"></i> Desserts / Nachspeisen</div>
             <ul class="drawer-items">
                 <li class="drawer-item-row">
-                    <span>Club Sandwhich</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Club Sandwhich')">+ Cart</button>
-                </li>
-            </ul>
-        </div>
-
-        <div class="drawer-category">
-            <div class="drawer-category-title"><i class="fa-solid fa-plate-wheat"></i> Appetizers</div>
-            <ul class="drawer-items">
-                <li class="drawer-item-row">
-                    <span>Chicken Samosa</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Chicken Samosa')">+ Cart</button>
+                    <div class="drawer-item-info">
+                        <span>Kheer (Milchreis) — Klein</span>
+                        <span class="drawer-item-price">3,00 €</span>
+                    </div>
+                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Kheer (Klein)', 3.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
-                    <span>Chicken Roll</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Chicken Roll')">+ Cart</button>
+                    <div class="drawer-item-info">
+                        <span>Kheer (Milchreis) — Mittel</span>
+                        <span class="drawer-item-price">4,00 €</span>
+                    </div>
+                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Kheer (Mittel)', 4.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
-                    <span>Potato Samosa</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Potato Samosa')">+ Cart</button>
+                    <div class="drawer-item-info">
+                        <span>Kheer (Milchreis) — Groß</span>
+                        <span class="drawer-item-price">5,00 €</span>
+                    </div>
+                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Kheer (Groß)', 5.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
-                    <span>Spring Roll</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Spring Roll')">+ Cart</button>
+                    <div class="drawer-item-info">
+                        <span>Gulab Jamun — 2 Stk.</span>
+                        <span class="drawer-item-price">3,00 €</span>
+                    </div>
+                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Gulab Jamun (2 Stk.)', 3.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
-                    <span>Patties</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Patties')">+ Cart</button>
-                </li>
-            </ul>
-        </div>
-
-        <div class="drawer-category">
-            <div class="drawer-category-title"><i class="fa-solid fa-mortar-pestle"></i> Sides</div>
-            <ul class="drawer-items">
-                <li class="drawer-item-row">
-                    <span>Raita</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Raita')">+ Cart</button>
-                </li>
-                <li class="drawer-item-row">
-                    <span>Salat</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Salat')">+ Cart</button>
-                </li>
-            </ul>
-        </div>
-
-        <div class="drawer-category">
-            <div class="drawer-category-title"><i class="fa-solid fa-ice-cream"></i> Desert</div>
-            <ul class="drawer-items">
-                <li class="drawer-item-row">
-                    <span>Kheer</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Kheer')">+ Cart</button>
-                </li>
-                <li class="drawer-item-row">
-                    <span>Gulab Jamon</span>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Gulab Jamon')">+ Cart</button>
+                    <div class="drawer-item-info">
+                        <span>Gulab Jamun — 5 Stk.</span>
+                        <span class="drawer-item-price">4,00 €</span>
+                    </div>
+                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Gulab Jamun (5 Stk.)', 4.00)">+ Cart</button>
                 </li>
             </ul>
         </div>
@@ -823,147 +942,199 @@
             <img src="timeline.pic" alt="Karachi Street Food Timeline">
         </div>
 
+        <!-- Delivery & Opening Info Bar -->
+        <div class="delivery-info-bar">
+            <span class="info-pill"><i class="fa-regular fa-clock"></i> Öffnungszeiten: 09:00 - 02:00 Uhr</span>
+            <span class="info-pill highlight"><i class="fa-solid fa-basket-shopping"></i> Mindestbestellwert 15 €</span>
+            <span class="info-pill"><i class="fa-solid fa-truck-fast"></i> Kostenlose Lieferung nur Stadtgebiet Rinteln</span>
+        </div>
+
         <!-- Custom Deal Builder Section (opens when Deals inside Menu is clicked) -->
         <section class="deal-customizer-panel" id="dealCustomizerPanel">
             <div class="deal-top-bar">
-                <h2><i class="fa-solid fa-tags"></i> Biryani Deal — Selbst zusammenstellen</h2>
+                <h2><i class="fa-solid fa-tags"></i> Biryani Deal — 13,50 €</h2>
                 <button type="button" class="close-deal-btn" onclick="closeDealPanel()">
                     <i class="fa-solid fa-xmark"></i> Schließen
                 </button>
             </div>
 
             <div class="deal-group">
-                <span class="deal-group-label">Biryani:</span>
+                <span class="deal-group-label">Hauptgericht:</span>
                 <div class="choice-row">
-                    <button type="button" class="choice-btn selected" onclick="setBiryaniChoice('Chicken Biryani', this)">
-                        Chicken Biryani
+                    <button type="button" class="choice-btn selected">
+                        Hähnchen-Biryani
                     </button>
                 </div>
             </div>
 
             <div class="deal-group">
-                <span class="deal-group-label">Raita یا Salat:</span>
+                <span class="deal-group-label">Beilage:</span>
                 <div class="choice-row">
-                    <button type="button" class="choice-btn" id="optRaita" onclick="setSideChoice('Raita', this)">
+                    <button type="button" class="choice-btn selected" id="optRaita" onclick="setSideChoice('Raita')">
                         Raita
                     </button>
-                    <button type="button" class="choice-btn" id="optSalat" onclick="setSideChoice('Salat', this)">
-                        Salat
-                    </button>
                 </div>
             </div>
 
             <div class="deal-group">
-                <span class="deal-group-label">Desert (Kheer یا Gulab Jamon):</span>
+                <span class="deal-group-label">Dessert wählen:</span>
                 <div class="choice-row">
-                    <button type="button" class="choice-btn" id="optKheer" onclick="setDesertChoice('Kheer', this)">
-                        Kheer
+                    <button type="button" class="choice-btn selected" id="optKheer" onclick="setDesertChoice('Kheer (Klein)')">
+                        Kheer (Klein)
                     </button>
-                    <button type="button" class="choice-btn" id="optGulabJamon" onclick="setDesertChoice('Gulab Jamon', this)">
-                        Gulab Jamon
+                    <button type="button" class="choice-btn" id="optGulabJamon" onclick="setDesertChoice('Gulab Jamun (2 Stk.)')">
+                        Gulab Jamun (2 Stk.)
                     </button>
                 </div>
             </div>
 
             <div class="deal-footer-bar">
                 <div class="deal-summary-text" id="dealPreviewText">
-                    Chicken Biryani + Raita/Salat wählen + Desert wählen
+                    Hähnchen-Biryani + Raita + Kheer (Klein) — 13,50 €
                 </div>
                 <button type="button" class="btn-add-cart" onclick="addDealToCart()">
-                    <i class="fa-solid fa-cart-plus"></i> In den Cart legen
+                    <i class="fa-solid fa-cart-plus"></i> In den Cart legen (13,50 €)
                 </button>
             </div>
         </section>
 
-        <!-- Uploaded Product Images Gallery -->
+        <!-- HAUPTGERICHT / BIRYANI -->
+        <h2 class="menu-section-heading"><i class="fa-solid fa-bowl-rice"></i> Hauptgericht / Biryani</h2>
         <div class="product-showcase-grid">
             <div class="product-photo-card">
-                <img src="Chickenbiryani.pic.png" alt="Chicken Biryani">
-                <div class="product-photo-footer">
-                    <div>
-                        <span class="product-photo-title">Chicken Biryani</span>
-                        <span class="product-price-tag">Preis folgt</span>
+                <img src="Chickenbiryani.pic.png" alt="Hähnchen-Biryani">
+                <div class="product-card-body">
+                    <div class="product-title-row">
+                        <span class="product-photo-title">Hähnchen-Biryani</span>
+                        <span class="product-price-tag">10,00 €</span>
                     </div>
-                    <button type="button" class="btn-add-cart" onclick="addSingleItem('Chicken Biryani')">+ Cart</button>
+                    <p class="product-desc">Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt &amp; Biryani-Gewürze</p>
+                    <div class="product-photo-footer">
+                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Hähnchen-Biryani', 10.00)">+ Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROLLS (ROLLEN) -->
+        <h2 class="menu-section-heading"><i class="fa-solid fa-fire-burner"></i> Rolls (Rollen)</h2>
+        <div class="product-showcase-grid">
+            <div class="product-photo-card">
+                <div class="product-card-body">
+                    <div class="product-title-row">
+                        <span class="product-photo-title">Hähnchen-Tikka-Rolle</span>
+                        <span class="product-price-tag">6,50 €</span>
+                    </div>
+                    <p class="product-desc">Paratha-Fladenbrot, Tikka-Hähnchen, Zwiebeln, grüne Minz-Koriander-Joghurt-Chutney</p>
+                    <div class="product-photo-footer">
+                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Hähnchen-Tikka-Rolle', 6.50)">+ Cart</button>
+                    </div>
                 </div>
             </div>
 
             <div class="product-photo-card">
-                <img src="Clubsandwhich.pic.png" alt="Club Sandwhich">
-                <div class="product-photo-footer">
-                    <div>
-                        <span class="product-photo-title">Club Sandwhich</span>
-                        <span class="product-price-tag">Preis folgt</span>
+                <div class="product-card-body">
+                    <div class="product-title-row">
+                        <span class="product-photo-title">Hähnchen-Chutney-Rolle</span>
+                        <span class="product-price-tag">6,50 €</span>
                     </div>
-                    <button type="button" class="btn-add-cart" onclick="addSingleItem('Club Sandwhich')">+ Cart</button>
+                    <p class="product-desc">Paratha-Fladenbrot, gewürztes Hähnchen, grüne Minz-Koriander-Joghurt-Chutney &amp; Zwiebeln</p>
+                    <div class="product-photo-footer">
+                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Hähnchen-Chutney-Rolle', 6.50)">+ Cart</button>
+                    </div>
                 </div>
             </div>
 
             <div class="product-photo-card">
-                <img src="Springroll.pic.png" alt="Spring Roll">
-                <div class="product-photo-footer">
-                    <div>
-                        <span class="product-photo-title">Spring Roll</span>
-                        <span class="product-price-tag">Preis folgt</span>
+                <div class="product-card-body">
+                    <div class="product-title-row">
+                        <span class="product-photo-title">Hähnchen-Fajita-Rolle</span>
+                        <span class="product-price-tag">6,50 €</span>
                     </div>
-                    <button type="button" class="btn-add-cart" onclick="addSingleItem('Spring Roll')">+ Cart</button>
+                    <p class="product-desc">Paratha-Fladenbrot, Fajita-Hähnchen, Paprika, Zwiebeln, grüne Minz-Koriander-Joghurt-Chutney</p>
+                    <div class="product-photo-footer">
+                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Hähnchen-Fajita-Rolle', 6.50)">+ Cart</button>
+                    </div>
                 </div>
             </div>
+        </div>
 
-            <div class="product-photo-card">
-                <img src="Samosa.pic.png" alt="Samosa">
-                <div class="product-photo-footer">
-                    <div>
-                        <span class="product-photo-title">Samosa</span>
-                        <span class="product-price-tag">Preis folgt</span>
-                    </div>
-                    <button type="button" class="btn-add-cart" onclick="addSingleItem('Samosa')">+ Cart</button>
-                </div>
-            </div>
-
-            <div class="product-photo-card">
-                <img src="patties.pic.png" alt="Patties">
-                <div class="product-photo-footer">
-                    <div>
-                        <span class="product-photo-title">Patties</span>
-                        <span class="product-price-tag">Preis folgt</span>
-                    </div>
-                    <button type="button" class="btn-add-cart" onclick="addSingleItem('Patties')">+ Cart</button>
-                </div>
-            </div>
-
+        <!-- BEILAGEN / SIDES -->
+        <h2 class="menu-section-heading"><i class="fa-solid fa-mortar-pestle"></i> Beilagen / Sides</h2>
+        <div class="product-showcase-grid">
             <div class="product-photo-card">
                 <img src="Raita.pic.png" alt="Raita">
-                <div class="product-photo-footer">
-                    <div>
+                <div class="product-card-body">
+                    <div class="product-title-row">
                         <span class="product-photo-title">Raita</span>
-                        <span class="product-price-tag">Preis folgt</span>
+                        <span class="product-price-tag">2,00 €</span>
                     </div>
-                    <button type="button" class="btn-add-cart" onclick="addSingleItem('Raita')">+ Cart</button>
+                    <p class="product-desc">Joghurt-Dip mit Minze, Koriander &amp; Kreuzkümmel</p>
+                    <div class="product-photo-footer">
+                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Raita', 2.00)">+ Cart</button>
+                    </div>
                 </div>
             </div>
 
             <div class="product-photo-card">
-                <img src="Salat.pic.png" alt="Salat">
-                <div class="product-photo-footer">
-                    <div>
-                        <span class="product-photo-title">Salat</span>
-                        <span class="product-price-tag">Preis folgt</span>
+                <div class="product-card-body">
+                    <div class="product-title-row">
+                        <span class="product-photo-title">Shami Kebab (2 Stk.)</span>
+                        <span class="product-price-tag">4,50 €</span>
                     </div>
-                    <button type="button" class="btn-add-cart" onclick="addSingleItem('Salat')">+ Cart</button>
+                    <p class="product-desc">Würzige Bratlinge aus Rindfleisch, Kichererbsenlinsen &amp; traditionellen Gewürzen</p>
+                    <div class="product-photo-footer">
+                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Shami Kebab (2 Stk.)', 4.50)">+ Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DESSERTS / NACHSPEISEN -->
+        <h2 class="menu-section-heading"><i class="fa-solid fa-ice-cream"></i> Desserts / Nachspeisen</h2>
+        <div class="product-showcase-grid">
+            <div class="product-photo-card">
+                <img src="Kheer.pic.png" alt="Kheer (Milchreis)">
+                <div class="product-card-body">
+                    <div class="product-title-row">
+                        <span class="product-photo-title">Kheer (Milchreis)</span>
+                        <span class="product-price-tag" id="kheerPriceLabel">ab 3,00 €</span>
+                    </div>
+                    <p class="product-desc">Cremiger Milchreis mit Kardamom, Mandeln &amp; Pistazien</p>
+                    <select class="variant-select" id="kheerSizeSelect" onchange="updateKheerPrice()">
+                        <option value="Klein|3.00">Klein — 3,00 €</option>
+                        <option value="Mittel|4.00">Mittel — 4,00 €</option>
+                        <option value="Groß|5.00">Groß — 5,00 €</option>
+                    </select>
+                    <div class="product-photo-footer">
+                        <button type="button" class="btn-add-cart" onclick="addSelectedKheer()">+ Cart</button>
+                    </div>
                 </div>
             </div>
 
             <div class="product-photo-card">
-                <img src="Gulabjamon.pic.png" alt="Gulab Jamon">
-                <div class="product-photo-footer">
-                    <div>
-                        <span class="product-photo-title">Gulab Jamon</span>
-                        <span class="product-price-tag">Preis folgt</span>
+                <img src="Gulabjamon.pic.png" alt="Gulab Jamun">
+                <div class="product-card-body">
+                    <div class="product-title-row">
+                        <span class="product-photo-title">Gulab Jamun</span>
+                        <span class="product-price-tag" id="gulabPriceLabel">ab 3,00 €</span>
                     </div>
-                    <button type="button" class="btn-add-cart" onclick="addSingleItem('Gulab Jamon')">+ Cart</button>
+                    <p class="product-desc">Frittierte Milchbällchen in Rosenwasser-Kardamom-Sirup</p>
+                    <select class="variant-select" id="gulabSizeSelect" onchange="updateGulabPrice()">
+                        <option value="2 Stk.|3.00">2 Stk. — 3,00 €</option>
+                        <option value="5 Stk.|4.00">5 Stk. — 4,00 €</option>
+                    </select>
+                    <div class="product-photo-footer">
+                        <button type="button" class="btn-add-cart" onclick="addSelectedGulab()">+ Cart</button>
+                    </div>
                 </div>
             </div>
+        </div>
+
+        <!-- Allergene Note -->
+        <div class="allergy-note-box">
+            <strong>• ALLERGENE &amp; ZUSATZSTOFFE / ALLERGIES •</strong>
+            Bei Fragen zu Allergenen und Zusatzstoffen sprechen Sie bitte unser Personal an. / For allergies, please ask our staff.
         </div>
     </main>
 
@@ -983,19 +1154,23 @@
         <div class="cart-footer">
             <div class="cart-total-row">
                 <span>Gesamt</span>
-                <span id="cartTotalAmount">Preis folgt</span>
+                <span id="cartTotalAmount">0,00 €</span>
+            </div>
+
+            <div class="min-order-warning" id="minOrderWarning">
+                Mindestbestellwert: <strong>15,00 €</strong> (Kostenlose Lieferung nur Stadtgebiet Rinteln)
             </div>
 
             <div class="checkout-box" id="checkoutBox">
                 <input type="text" class="checkout-input" id="customerName" placeholder="Ihr Name">
-                <input type="text" class="checkout-input" id="customerAddress" placeholder="Lieferadresse / Abholung">
+                <input type="text" class="checkout-input" id="customerAddress" placeholder="Lieferadresse (Stadtgebiet Rinteln) / Abholung">
                 <select class="checkout-input" id="paymentMethod">
                     <option value="Barzahlung">Barzahlung</option>
                     <option value="Karte / Online-Zahlung">Karte / Online-Zahlung</option>
                     <option value="PayPal">PayPal</option>
                 </select>
                 <button type="button" class="btn-pay-now" onclick="submitOrderPayment()">
-                    <i class="fa-solid fa-lock"></i> Jetzt bezahlen & bestellen
+                    <i class="fa-solid fa-lock"></i> Jetzt bezahlen &amp; bestellen
                 </button>
             </div>
 
@@ -1004,7 +1179,7 @@
             </button>
 
             <button type="button" class="btn-wa-cart" onclick="sendCartViaWhatsApp()">
-                <i class="fa-brands fa-whatsapp"></i> Bestellung per WhatsApp senden
+                <i class="fa-brands fa-whatsapp"></i> Bestellung per WhatsApp (+49 151 68684746)
             </button>
 
             <div class="order-success-msg" id="orderSuccessMsg"></div>
@@ -1012,17 +1187,23 @@
     </aside>
 
     <footer>
-        <p>&copy; 2026 <strong>Karachi Street Food</strong>. Alle Rechte vorbehalten.</p>
+        <p><strong>Karachi Street Food</strong> — Öffnungszeiten: 09:00 - 02:00 Uhr | Mindestbestellwert 15 € | Kostenlose Lieferung nur Stadtgebiet Rinteln</p>
+        <p>WhatsApp: <a href="https://wa.me/4915168684746" target="_blank">+49 151 68684746</a> &bull; &copy; 2026 Karachi Street Food</p>
     </footer>
 
     <script type="text/javascript">
         var dealState = {
-            biryani: 'Chicken Biryani',
-            side: null,
-            desert: null
+            biryani: 'Hähnchen-Biryani',
+            side: 'Raita',
+            desert: 'Kheer (Klein)',
+            price: 13.50
         };
 
         var cart = [];
+
+        function formatEuro(amount) {
+            return amount.toFixed(2).replace('.', ',') + ' €';
+        }
 
         function openMenuDrawer(event) {
             if (event) event.stopPropagation();
@@ -1046,50 +1227,60 @@
             document.getElementById('dealCustomizerPanel').classList.remove('open');
         }
 
-        function setBiryaniChoice(val, btn) {
-            dealState.biryani = val;
-            refreshDealPreview();
-        }
-
-        function setSideChoice(val, btn) {
+        function setSideChoice(val) {
             dealState.side = val;
-            document.getElementById('optRaita').classList.toggle('selected', val === 'Raita');
-            document.getElementById('optSalat').classList.toggle('selected', val === 'Salat');
             refreshDealPreview();
         }
 
-        function setDesertChoice(val, btn) {
+        function setDesertChoice(val) {
             dealState.desert = val;
-            document.getElementById('optKheer').classList.toggle('selected', val === 'Kheer');
-            document.getElementById('optGulabJamon').classList.toggle('selected', val === 'Gulab Jamon');
+            document.getElementById('optKheer').classList.toggle('selected', val === 'Kheer (Klein)');
+            document.getElementById('optGulabJamon').classList.toggle('selected', val === 'Gulab Jamun (2 Stk.)');
             refreshDealPreview();
         }
 
         function refreshDealPreview() {
-            var sideText = dealState.side || 'Raita/Salat wählen';
-            var desertText = dealState.desert || 'Desert wählen';
             document.getElementById('dealPreviewText').textContent =
-                dealState.biryani + ' + ' + sideText + ' + ' + desertText;
+                dealState.biryani + ' + ' + dealState.side + ' + ' + dealState.desert + ' — ' + formatEuro(dealState.price);
         }
 
         function addDealToCart() {
-            var sideLabel = dealState.side || 'Ohne Beilage gewählt';
-            var desertLabel = dealState.desert || 'Ohne Desert gewählt';
-            var id = 'deal-' + dealState.biryani + '-' + sideLabel + '-' + desertLabel;
-
+            var id = 'deal-' + dealState.biryani + '-' + dealState.side + '-' + dealState.desert;
             addToCart({
                 id: id,
                 title: 'Biryani Deal (' + dealState.biryani + ')',
-                details: 'Beilage: ' + sideLabel + ' | Desert: ' + desertLabel
+                details: 'Beilage: ' + dealState.side + ' | Dessert: ' + dealState.desert,
+                price: dealState.price
             });
             openCartDrawer();
         }
 
-        function addSingleItem(name) {
+        function updateKheerPrice() {
+            var parts = document.getElementById('kheerSizeSelect').value.split('|');
+            document.getElementById('kheerPriceLabel').textContent = formatEuro(parseFloat(parts[1]));
+        }
+
+        function addSelectedKheer() {
+            var parts = document.getElementById('kheerSizeSelect').value.split('|');
+            addSingleItem('Kheer (' + parts[0] + ')', parseFloat(parts[1]));
+        }
+
+        function updateGulabPrice() {
+            var parts = document.getElementById('gulabSizeSelect').value.split('|');
+            document.getElementById('gulabPriceLabel').textContent = formatEuro(parseFloat(parts[1]));
+        }
+
+        function addSelectedGulab() {
+            var parts = document.getElementById('gulabSizeSelect').value.split('|');
+            addSingleItem('Gulab Jamun (' + parts[0] + ')', parseFloat(parts[1]));
+        }
+
+        function addSingleItem(name, price) {
             addToCart({
                 id: 'item-' + name,
                 title: name,
-                details: ''
+                details: '',
+                price: price
             });
             closeMenuDrawer();
             openCartDrawer();
@@ -1104,6 +1295,7 @@
                     id: item.id,
                     title: item.title,
                     details: item.details,
+                    price: item.price,
                     qty: 1
                 });
             }
@@ -1128,14 +1320,26 @@
             var container = document.getElementById('cartItemsContainer');
             var badge = document.getElementById('headerCartCount');
             var totalEl = document.getElementById('cartTotalAmount');
+            var warningEl = document.getElementById('minOrderWarning');
 
             var totalCount = 0;
+            var totalSum = 0;
             cart.forEach(function(item) {
                 totalCount += item.qty;
+                totalSum += item.price * item.qty;
             });
 
             badge.textContent = totalCount;
-            totalEl.textContent = totalCount + ' Artikel (Preis folgt)';
+            totalEl.textContent = formatEuro(totalSum);
+
+            if (totalSum > 0 && totalSum < 15) {
+                var diff = 15 - totalSum;
+                warningEl.innerHTML = 'Noch <strong>' + formatEuro(diff) + '</strong> bis zum Mindestbestellwert von <strong>15,00 €</strong> (Kostenlose Lieferung nur Stadtgebiet Rinteln).';
+            } else if (totalSum >= 15) {
+                warningEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Mindestbestellwert (15,00 €) erreicht — Kostenlose Lieferung im Stadtgebiet Rinteln!';
+            } else {
+                warningEl.innerHTML = 'Mindestbestellwert: <strong>15,00 €</strong> (Kostenlose Lieferung nur Stadtgebiet Rinteln)';
+            }
 
             if (cart.length === 0) {
                 container.innerHTML = '<p style="color: rgba(255,255,255,0.75); font-size: 0.92rem;">Ihr Cart ist leer.</p>';
@@ -1143,6 +1347,7 @@
             }
 
             container.innerHTML = cart.map(function(item, idx) {
+                var lineTotal = item.price * item.qty;
                 return (
                     '<div class="cart-item-card">' +
                         '<div class="cart-item-title">' + item.title + '</div>' +
@@ -1153,7 +1358,7 @@
                                 '<span>' + item.qty + '</span>' +
                                 '<button type="button" class="qty-btn" onclick="changeCartQty(' + idx + ', 1)">+</button>' +
                             '</div>' +
-                            '<span style="color: var(--accent-gold); font-size: 0.85rem; font-weight: 700;">Preis folgt</span>' +
+                            '<span style="color: var(--accent-gold); font-size: 0.9rem; font-weight: 800;">' + formatEuro(lineTotal) + '</span>' +
                             '<button type="button" class="remove-btn" onclick="removeCartItem(' + idx + ')">Löschen</button>' +
                         '</div>' +
                     '</div>'
@@ -1191,10 +1396,13 @@
 
         function sendCartViaWhatsApp() {
             if (cart.length === 0) return;
+            var totalSum = 0;
             var lines = cart.map(function(item) {
-                return item.qty + 'x ' + item.title + (item.details ? ' (' + item.details + ')' : '');
+                var sub = item.price * item.qty;
+                totalSum += sub;
+                return item.qty + 'x ' + item.title + (item.details ? ' (' + item.details + ')' : '') + ' - ' + formatEuro(sub);
             });
-            var text = 'Bestellung Karachi Street Food:\n' + lines.join('\n');
+            var text = 'Bestellung Karachi Street Food:\n' + lines.join('\n') + '\nGesamt: ' + formatEuro(totalSum);
             window.open('https://wa.me/4915168684746?text=' + encodeURIComponent(text), '_blank');
         }
 
