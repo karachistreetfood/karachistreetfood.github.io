@@ -285,7 +285,7 @@
             display: block;
         }
 
-        /* Sliding Price Banner (Delivery Price <-> Combo Deal Price) */
+        /* Slow Left-to-Right Sliding Price Banner */
         .promo-slider-wrapper {
             position: relative;
             overflow: hidden;
@@ -299,7 +299,7 @@
         .promo-slider-track {
             display: flex;
             width: 200%;
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 1.4s ease-in-out;
         }
 
         .promo-slide {
@@ -356,10 +356,10 @@
             border-radius: 999px;
         }
 
-        /* Delivery Closed / Next Delivery Banner */
+        /* Delivery Closed / Next Delivery Display */
         .closed-order-banner {
             display: none;
-            background: rgba(140, 20, 20, 0.9);
+            background: rgba(140, 20, 20, 0.92);
             border: 1px solid #ff8a8a;
             color: #ffffff;
             border-radius: 16px;
@@ -377,7 +377,7 @@
             display: flex;
         }
 
-        /* Delivery & Opening Info Banner */
+        /* Delivery & Opening Info Bar */
         .delivery-info-bar {
             background: rgba(0, 24, 9, 0.78);
             border: 1px solid var(--glass-border);
@@ -980,7 +980,7 @@
             <img src="timeline.pic" alt="Karachi Street Food Timeline">
         </div>
 
-        <!-- Sliding Banner: Delivery Price <-> Combo Deal Price -->
+        <!-- Slow Left-to-Right Sliding Banner: Delivery Price -> Combo Deal Price -->
         <div class="promo-slider-wrapper" aria-label="Angebote Slider">
             <div class="promo-slider-track" id="promoSliderTrack">
                 <div class="promo-slide">
@@ -1004,10 +1004,10 @@
             </div>
         </div>
 
-        <!-- Closed Order Banner (Mon-Fri after 00:00, Sat-Sun after 02:00) -->
+        <!-- Closed Order Display (after closing hours) -->
         <div class="closed-order-banner" id="closedOrderBanner" role="alert">
             <i class="fa-regular fa-clock"></i>
-            <span id="closedOrderMessage"></span>
+            <span id="closedOrderMessage">Next delivery will be possible next day 11:00am</span>
         </div>
 
         <!-- Delivery & Opening Info Bar -->
@@ -1254,7 +1254,7 @@
         var cart = [];
         var currentPromoSlide = 0;
 
-        /* Promo Slider (Delivery Price <-> Combo Deal Price) */
+        /* Slow Left-to-Right Promo Slider: Delivery Price -> Combo Deal Price */
         function goToPromoSlide(index) {
             currentPromoSlide = index % 2;
             var track = document.getElementById('promoSliderTrack');
@@ -1267,11 +1267,11 @@
 
         setInterval(function() {
             goToPromoSlide(currentPromoSlide + 1);
-        }, 4000);
+        }, 7500);
 
-        /* Ordering Cutoff Rules:
-           - Mon to Fri (days 1..5): after 00:00 (until 10:00) no ordering -> "Delivery will possible tomorrow 11:00"
-           - Sat to Sun (days 6, 0): after 02:00 (until 10:00) no ordering -> "Next delivery will be tomorrow 11:00"
+        /* Ordering Cutoff Rules after Closing Time:
+           - Mon to Fri (days 1..5): after 00:00 (00:00 - 09:59) orders blocked -> "Next delivery will be possible next day 11:00am"
+           - Sat to Sun (days 6, 0): after 02:00 (02:00 - 09:59) orders blocked -> "Next delivery will be possible next day 11:00am"
         */
         function getOrderingStatus() {
             var now = new Date();
@@ -1280,19 +1280,17 @@
             var isWeekend = (day === 0 || day === 6);
 
             if (!isWeekend) {
-                // Mon - Fri: closed after 00:00 until 10:00
                 if (hours >= 0 && hours < 10) {
                     return {
                         closed: true,
-                        message: 'Delivery will possible tomorrow 11:00'
+                        message: 'Next delivery will be possible next day 11:00am'
                     };
                 }
             } else {
-                // Sat - Sun: closed after 02:00 until 10:00
                 if (hours >= 2 && hours < 10) {
                     return {
                         closed: true,
-                        message: 'Next delivery will be tomorrow 11:00'
+                        message: 'Next delivery will be possible next day 11:00am'
                     };
                 }
             }
