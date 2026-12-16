@@ -271,7 +271,7 @@
 
         /* Full Timeline Picture */
         .timeline-showcase {
-            margin: 0 auto 22px;
+            margin: 0 auto 18px;
             border-radius: 20px;
             overflow: hidden;
             border: 1px solid var(--glass-border);
@@ -283,6 +283,98 @@
             width: 100%;
             height: auto;
             display: block;
+        }
+
+        /* Sliding Price Banner (Delivery Price <-> Combo Deal Price) */
+        .promo-slider-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid var(--accent-gold);
+            background: rgba(0, 24, 9, 0.86);
+            margin-bottom: 18px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .promo-slider-track {
+            display: flex;
+            width: 200%;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .promo-slide {
+            width: 50%;
+            padding: 15px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .promo-slide-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .promo-slide-left i {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+
+        .promo-price-pill {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+
+        .promo-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding-bottom: 10px;
+        }
+
+        .promo-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+        }
+
+        .promo-dot.active {
+            background: var(--accent-gold);
+            width: 22px;
+            border-radius: 999px;
+        }
+
+        /* Delivery Closed / Next Delivery Banner */
+        .closed-order-banner {
+            display: none;
+            background: rgba(140, 20, 20, 0.9);
+            border: 1px solid #ff8a8a;
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 15px 20px;
+            margin-bottom: 18px;
+            font-weight: 800;
+            font-size: 1rem;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .closed-order-banner.active {
+            display: flex;
         }
 
         /* Delivery & Opening Info Banner */
@@ -462,6 +554,14 @@
             align-items: center;
             gap: 6px;
             white-space: nowrap;
+        }
+
+        .btn-add-cart:disabled,
+        .mini-cart-btn:disabled,
+        .btn-pay-now:disabled,
+        .btn-wa-cart:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         .allergy-note-box {
@@ -729,21 +829,21 @@
                         <span>Half Biryani</span>
                         <span class="drawer-item-price">10,00 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Half Biryani', 10.00)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Half Biryani', 10.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
                     <div class="drawer-item-info">
                         <span>Full Biryani</span>
                         <span class="drawer-item-price">12,00 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Full Biryani', 12.00)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Full Biryani', 12.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
                     <div class="drawer-item-info">
                         <span>Combo Biryani</span>
                         <span class="drawer-item-price">16,00 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Combo Biryani', 16.00)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Combo Biryani', 16.00)">+ Cart</button>
                 </li>
             </ul>
         </div>
@@ -756,21 +856,21 @@
                         <span>Hähnchen-Tikka-Rolle</span>
                         <span class="drawer-item-price">6,50 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Hähnchen-Tikka-Rolle', 6.50)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Hähnchen-Tikka-Rolle', 6.50)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
                     <div class="drawer-item-info">
                         <span>Hähnchen-Chutney-Rolle</span>
                         <span class="drawer-item-price">6,50 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Hähnchen-Chutney-Rolle', 6.50)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Hähnchen-Chutney-Rolle', 6.50)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
                     <div class="drawer-item-info">
                         <span>Hähnchen-Fajita-Rolle</span>
                         <span class="drawer-item-price">6,50 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Hähnchen-Fajita-Rolle', 6.50)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Hähnchen-Fajita-Rolle', 6.50)">+ Cart</button>
                 </li>
             </ul>
         </div>
@@ -783,14 +883,14 @@
                         <span>Raita</span>
                         <span class="drawer-item-price">2,00 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Raita', 2.00)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Raita', 2.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
                     <div class="drawer-item-info">
                         <span>Shami Kebab (2 Stk.)</span>
                         <span class="drawer-item-price">4,50 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Shami Kebab (2 Stk.)', 4.50)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Shami Kebab (2 Stk.)', 4.50)">+ Cart</button>
                 </li>
             </ul>
         </div>
@@ -803,35 +903,35 @@
                         <span>Kheer (Milchreis) — Klein</span>
                         <span class="drawer-item-price">3,00 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Kheer (Klein)', 3.00)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Kheer (Klein)', 3.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
                     <div class="drawer-item-info">
                         <span>Kheer (Milchreis) — Mittel</span>
                         <span class="drawer-item-price">4,00 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Kheer (Mittel)', 4.00)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Kheer (Mittel)', 4.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
                     <div class="drawer-item-info">
                         <span>Kheer (Milchreis) — Groß</span>
                         <span class="drawer-item-price">5,00 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Kheer (Groß)', 5.00)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Kheer (Groß)', 5.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
                     <div class="drawer-item-info">
                         <span>Gulab Jamun — 2 Stk.</span>
                         <span class="drawer-item-price">3,00 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Gulab Jamun (2 Stk.)', 3.00)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Gulab Jamun (2 Stk.)', 3.00)">+ Cart</button>
                 </li>
                 <li class="drawer-item-row">
                     <div class="drawer-item-info">
                         <span>Gulab Jamun — 5 Stk.</span>
                         <span class="drawer-item-price">4,00 €</span>
                     </div>
-                    <button type="button" class="mini-cart-btn" onclick="addSingleItem('Gulab Jamun (5 Stk.)', 4.00)">+ Cart</button>
+                    <button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('Gulab Jamun (5 Stk.)', 4.00)">+ Cart</button>
                 </li>
             </ul>
         </div>
@@ -880,6 +980,36 @@
             <img src="timeline.pic" alt="Karachi Street Food Timeline">
         </div>
 
+        <!-- Sliding Banner: Delivery Price <-> Combo Deal Price -->
+        <div class="promo-slider-wrapper" aria-label="Angebote Slider">
+            <div class="promo-slider-track" id="promoSliderTrack">
+                <div class="promo-slide">
+                    <div class="promo-slide-left">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Lieferung / Delivery (Stadtgebiet Rinteln)</span>
+                    </div>
+                    <span class="promo-price-pill">Kostenlos (ab 15,00 €)</span>
+                </div>
+                <div class="promo-slide">
+                    <div class="promo-slide-left">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>Combo Deal Preis</span>
+                    </div>
+                    <span class="promo-price-pill">16,00 €</span>
+                </div>
+            </div>
+            <div class="promo-dots">
+                <button type="button" class="promo-dot active" id="promoDot0" onclick="goToPromoSlide(0)" aria-label="Slide 1"></button>
+                <button type="button" class="promo-dot" id="promoDot1" onclick="goToPromoSlide(1)" aria-label="Slide 2"></button>
+            </div>
+        </div>
+
+        <!-- Closed Order Banner (Mon-Fri after 00:00, Sat-Sun after 02:00) -->
+        <div class="closed-order-banner" id="closedOrderBanner" role="alert">
+            <i class="fa-regular fa-clock"></i>
+            <span id="closedOrderMessage"></span>
+        </div>
+
         <!-- Delivery & Opening Info Bar -->
         <div class="delivery-info-bar">
             <span class="info-pill"><i class="fa-regular fa-clock"></i> Mo–Fr: 10:00 - 00:00 Uhr | Sa–So: 10:00 - 02:00 Uhr</span>
@@ -899,7 +1029,7 @@
                     </div>
                     <p class="product-desc">Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt &amp; Biryani-Gewürze</p>
                     <div class="product-photo-footer">
-                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Half Biryani', 10.00)">+ Cart</button>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('Half Biryani', 10.00)">+ Cart</button>
                     </div>
                 </div>
             </div>
@@ -913,7 +1043,7 @@
                     </div>
                     <p class="product-desc">Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt &amp; Biryani-Gewürze</p>
                     <div class="product-photo-footer">
-                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Full Biryani', 12.00)">+ Cart</button>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('Full Biryani', 12.00)">+ Cart</button>
                     </div>
                 </div>
             </div>
@@ -927,7 +1057,7 @@
                     </div>
                     <p class="product-desc">Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt &amp; Biryani-Gewürze</p>
                     <div class="product-photo-footer">
-                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Combo Biryani', 16.00)">+ Cart</button>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('Combo Biryani', 16.00)">+ Cart</button>
                     </div>
                 </div>
             </div>
@@ -945,7 +1075,7 @@
                     </div>
                     <p class="product-desc">Paratha-Fladenbrot, Tikka-Hähnchen, Zwiebeln, grüne Minz-Koriander-Joghurt-Chutney</p>
                     <div class="product-photo-footer">
-                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Hähnchen-Tikka-Rolle', 6.50)">+ Cart</button>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('Hähnchen-Tikka-Rolle', 6.50)">+ Cart</button>
                     </div>
                 </div>
             </div>
@@ -959,7 +1089,7 @@
                     </div>
                     <p class="product-desc">Paratha-Fladenbrot, gewürztes Hähnchen, grüne Minz-Koriander-Joghurt-Chutney &amp; Zwiebeln</p>
                     <div class="product-photo-footer">
-                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Hähnchen-Chutney-Rolle', 6.50)">+ Cart</button>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('Hähnchen-Chutney-Rolle', 6.50)">+ Cart</button>
                     </div>
                 </div>
             </div>
@@ -973,7 +1103,7 @@
                     </div>
                     <p class="product-desc">Paratha-Fladenbrot, Fajita-Hähnchen, Paprika, Zwiebeln, grüne Minz-Koriander-Chutney</p>
                     <div class="product-photo-footer">
-                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Hähnchen-Fajita-Rolle', 6.50)">+ Cart</button>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('Hähnchen-Fajita-Rolle', 6.50)">+ Cart</button>
                     </div>
                 </div>
             </div>
@@ -991,7 +1121,7 @@
                     </div>
                     <p class="product-desc">Joghurt-Dip mit Minze, Koriander &amp; Kreuzkümmel</p>
                     <div class="product-photo-footer">
-                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Raita', 2.00)">+ Cart</button>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('Raita', 2.00)">+ Cart</button>
                     </div>
                 </div>
             </div>
@@ -1005,7 +1135,7 @@
                     </div>
                     <p class="product-desc">Würzige Bratlinge aus Rindfleisch, Kichererbsenlinsen &amp; traditionellen Gewürzen</p>
                     <div class="product-photo-footer">
-                        <button type="button" class="btn-add-cart" onclick="addSingleItem('Shami Kebab (2 Stk.)', 4.50)">+ Cart</button>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('Shami Kebab (2 Stk.)', 4.50)">+ Cart</button>
                     </div>
                 </div>
             </div>
@@ -1028,7 +1158,7 @@
                         <option value="Groß|5.00">Groß — 5,00 €</option>
                     </select>
                     <div class="product-photo-footer">
-                        <button type="button" class="btn-add-cart" onclick="addSelectedKheer()">+ Cart</button>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSelectedKheer()">+ Cart</button>
                     </div>
                 </div>
             </div>
@@ -1046,7 +1176,7 @@
                         <option value="5 Stk.|4.00">5 Stk. — 4,00 €</option>
                     </select>
                     <div class="product-photo-footer">
-                        <button type="button" class="btn-add-cart" onclick="addSelectedGulab()">+ Cart</button>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSelectedGulab()">+ Cart</button>
                     </div>
                 </div>
             </div>
@@ -1098,16 +1228,16 @@
                     <option value="Karte / Online-Zahlung">Karte / Online-Zahlung</option>
                     <option value="PayPal">PayPal</option>
                 </select>
-                <button type="button" class="btn-pay-now" onclick="submitOrderPayment()">
+                <button type="button" class="btn-pay-now order-action-btn" onclick="submitOrderPayment()">
                     <i class="fa-solid fa-lock"></i> Jetzt bezahlen &amp; bestellen
                 </button>
             </div>
 
-            <button type="button" class="btn-pay-now" onclick="toggleCheckoutBox()">
+            <button type="button" class="btn-pay-now order-action-btn" onclick="toggleCheckoutBox()">
                 <i class="fa-solid fa-credit-card"></i> Zur Bezahlung
             </button>
 
-            <button type="button" class="btn-wa-cart" onclick="sendCartViaWhatsApp()">
+            <button type="button" class="btn-wa-cart order-action-btn" onclick="sendCartViaWhatsApp()">
                 <i class="fa-brands fa-whatsapp"></i> Bestellung per WhatsApp (+49 151 68684746)
             </button>
 
@@ -1122,6 +1252,73 @@
 
     <script type="text/javascript">
         var cart = [];
+        var currentPromoSlide = 0;
+
+        /* Promo Slider (Delivery Price <-> Combo Deal Price) */
+        function goToPromoSlide(index) {
+            currentPromoSlide = index % 2;
+            var track = document.getElementById('promoSliderTrack');
+            if (track) {
+                track.style.transform = 'translateX(-' + (currentPromoSlide * 50) + '%)';
+            }
+            document.getElementById('promoDot0').classList.toggle('active', currentPromoSlide === 0);
+            document.getElementById('promoDot1').classList.toggle('active', currentPromoSlide === 1);
+        }
+
+        setInterval(function() {
+            goToPromoSlide(currentPromoSlide + 1);
+        }, 4000);
+
+        /* Ordering Cutoff Rules:
+           - Mon to Fri (days 1..5): after 00:00 (until 10:00) no ordering -> "Delivery will possible tomorrow 11:00"
+           - Sat to Sun (days 6, 0): after 02:00 (until 10:00) no ordering -> "Next delivery will be tomorrow 11:00"
+        */
+        function getOrderingStatus() {
+            var now = new Date();
+            var day = now.getDay(); // 0 = Sun, 1 = Mon, ..., 5 = Fri, 6 = Sat
+            var hours = now.getHours();
+            var isWeekend = (day === 0 || day === 6);
+
+            if (!isWeekend) {
+                // Mon - Fri: closed after 00:00 until 10:00
+                if (hours >= 0 && hours < 10) {
+                    return {
+                        closed: true,
+                        message: 'Delivery will possible tomorrow 11:00'
+                    };
+                }
+            } else {
+                // Sat - Sun: closed after 02:00 until 10:00
+                if (hours >= 2 && hours < 10) {
+                    return {
+                        closed: true,
+                        message: 'Next delivery will be tomorrow 11:00'
+                    };
+                }
+            }
+
+            return { closed: false, message: '' };
+        }
+
+        function applyOrderingScheduleState() {
+            var status = getOrderingStatus();
+            var banner = document.getElementById('closedOrderBanner');
+            var msgEl = document.getElementById('closedOrderMessage');
+            var buttons = document.querySelectorAll('.order-action-btn');
+
+            if (status.closed) {
+                msgEl.textContent = status.message;
+                banner.classList.add('active');
+                buttons.forEach(function(btn) {
+                    btn.disabled = true;
+                });
+            } else {
+                banner.classList.remove('active');
+                buttons.forEach(function(btn) {
+                    btn.disabled = false;
+                });
+            }
+        }
 
         function formatEuro(amount) {
             return amount.toFixed(2).replace('.', ',') + ' €';
@@ -1152,6 +1349,7 @@
         }
 
         function addSelectedKheer() {
+            if (getOrderingStatus().closed) return;
             var parts = document.getElementById('kheerSizeSelect').value.split('|');
             addSingleItem('Kheer (' + parts[0] + ')', parseFloat(parts[1]));
         }
@@ -1162,11 +1360,13 @@
         }
 
         function addSelectedGulab() {
+            if (getOrderingStatus().closed) return;
             var parts = document.getElementById('gulabSizeSelect').value.split('|');
             addSingleItem('Gulab Jamun (' + parts[0] + ')', parseFloat(parts[1]));
         }
 
         function addSingleItem(name, price) {
+            if (getOrderingStatus().closed) return;
             addToCart({
                 id: 'item-' + name,
                 title: name,
@@ -1268,12 +1468,12 @@
         }
 
         function toggleCheckoutBox() {
-            if (cart.length === 0) return;
+            if (getOrderingStatus().closed || cart.length === 0) return;
             document.getElementById('checkoutBox').classList.toggle('open');
         }
 
         function submitOrderPayment() {
-            if (cart.length === 0) return;
+            if (getOrderingStatus().closed || cart.length === 0) return;
             var name = document.getElementById('customerName').value.trim() || 'Gast';
             var method = document.getElementById('paymentMethod').value;
 
@@ -1286,7 +1486,7 @@
         }
 
         function sendCartViaWhatsApp() {
-            if (cart.length === 0) return;
+            if (getOrderingStatus().closed || cart.length === 0) return;
             var totalSum = 0;
             var lines = cart.map(function(item) {
                 var sub = item.price * item.qty;
@@ -1347,6 +1547,8 @@
         }
 
         renderCart();
+        applyOrderingScheduleState();
+        setInterval(applyOrderingScheduleState, 60000);
     </script>
     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
