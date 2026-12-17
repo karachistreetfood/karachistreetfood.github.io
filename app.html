@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#00240E">
+    <title>Karachi Street Food App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #001809;
+            --bg-green: #00401A;
+            --bg-card: rgba(0, 36, 14, 0.88);
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --text-dark: #00240E;
+            --border: rgba(212, 175, 55, 0.35);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: linear-gradient(155deg, #001809 0%, #00401A 55%, #00240E 100%);
+            color: var(--white);
+            min-height: 100vh;
+            padding-bottom: 84px;
+            position: relative;
+        }
+
+        .app-watermark {
+            position: fixed;
+            inset: 0;
+            background: url("watermark.logo.png") center center no-repeat;
+            background-size: min(420px, 70vw);
+            opacity: 0.14;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Top App Bar */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(0, 24, 9, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .app-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .app-brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--white);
+            padding: 2px;
+            border: 1.5px solid var(--gold);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .app-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+        .app-brand-title h1 { font-size: 1.02rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .app-brand-title span { font-size: 0.72rem; color: var(--gold); font-weight: 700; display: block; }
+
+        .app-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+        .pill-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: var(--white);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pill-btn.gold { background: var(--gold); color: var(--text-dark); border-color: var(--gold); }
+
+        .app-main {
+            position: relative;
+            z-index: 1;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 14px 14px 24px;
+        }
+
+        /* Status & Hours Banner */
+        .status-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .status-card i { color: var(--gold); }
+
+        .closed-alert {
+            display: none;
+            background: rgba(155, 22, 22, 0.95);
+            border: 1px solid #ff9494;
+            color: var(--white);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .closed-alert.show { display: block; }
+
+        /* Category Tabs */
+        .cat-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+        .cat-tabs::-webkit-scrollbar { display: none; }
+
+        .cat-tab {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .cat-tab.active { background: var(--gold); color: var(--text-dark); border-color: var(--gold); }
+
+        /* Order Apps Hub */
+        .section-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            color: var(--gold);
+            font-size: 1.12rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .order-apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .order-app-tile {
+            background: rgba(0, 24, 9, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .order-app-tile strong { font-size: 0.96rem; color: var(--white); }
+        .order-app-tile p { font-size: 0.8rem; color: rgba(255, 255, 255, 0.82); line-height: 1.4; }
+
+        .btn-app-action {
+            margin-top: auto;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-decoration: none;
+        }
+
+        .btn-app-wa { background: #25D366; color: var(--white); }
+        .btn-app-gold { background: var(--gold); color: var(--text-dark); }
+        .btn-app-outline { background: rgba(255, 255, 255, 0.08); color: var(--white); border: 1px solid rgba(212, 175, 55, 0.45); }
+
+        /* Menu Items Grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 14px;
+        }
+
+        .food-card {
+            background: rgba(0, 24, 9, 0.88);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .food-card img { width: 100%; height: 165px; object-fit: cover; display: block; }
+        .food-body { padding: 13px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+        .food-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .food-name { font-size: 0.96rem; font-weight: 800; }
+        .food-price { font-size: 0.92rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
+        .food-desc { font-size: 0.8rem; color: rgba(255, 255, 255, 0.82); line-height: 1.4; }
+
+        .app-select {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 9px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: #001809;
+            color: var(--white);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .food-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 4px; }
+
+        .add-btn {
+            background: var(--gold);
+            color: var(--text-dark);
+            border: none;
+            padding: 8px 13px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .add-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        /* Deals & Services & Feedback */
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+
+        .mini-card {
+            background: rgba(0, 24, 9, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .stars-row { color: var(--gold); font-size: 1.2rem; display: flex; gap: 6px; margin-bottom: 8px; }
+        .star-btn { background: none; border: none; color: rgba(255, 255, 255, 0.35); font-size: 1.35rem; cursor: pointer; }
+        .star-btn.active { color: var(--gold); }
+
+        .app-input, .app-textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: #001809;
+            color: var(--white);
+            font-size: 0.86rem;
+            margin-bottom: 9px;
+        }
+
+        /* Bottom Native App Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 120;
+            background: rgba(0, 24, 9, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 8px 6px;
+        }
+
+        .bottom-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.72rem;
+            font-weight: 800;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .bottom-btn i { font-size: 1.05rem; }
+        .bottom-btn.active, .bottom-btn:hover { color: var(--gold); }
+
+        /* Modal / Cart Sheet */
+        .sheet-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 200; align-items: flex-end; justify-content: center; }
+        .sheet-backdrop.open { display: flex; }
+
+        .sheet-panel {
+            width: 100%;
+            max-width: 540px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: #00240E;
+            border-top: 2px solid var(--gold);
+            border-radius: 22px 22px 0 0;
+            padding: 18px 16px 26px;
+        }
+
+        .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+        .sheet-head h3 { color: var(--gold); font-size: 1.08rem; font-weight: 800; }
+
+        .close-x { background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border); color: var(--white); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+
+        .cart-row { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+        .cart-row-top { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 800; margin-bottom: 6px; }
+        .cart-row-bot { display: flex; justify-content: space-between; align-items: center; }
+        .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+        .qty-btn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.12); color: var(--white); font-weight: 800; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="app-watermark" aria-hidden="true"></div>
+
+    <header class="app-header">
+        <div class="app-brand">
+            <div class="app-brand-logo"><img src="ksf.logo.PNG" alt="KSF"></div>
+            <div class="app-brand-title">
+                <h1>Karachi Street Food</h1>
+                <span><i class="fa-solid fa-star" style="color: var(--gold);"></i> <span id="appTopRating">5,0</span> &bull; Rinteln App</span>
+            </div>
+        </div>
+
+        <div class="app-top-actions">
+            <button type="button" class="pill-btn" id="appAuthBtn" onclick="openAuthSheet()">
+                <i class="fa-solid fa-user"></i> <span id="appAuthText">Login</span>
+            </button>
+            <button type="button" class="pill-btn gold" onclick="openCartSheet()">
+                <i class="fa-solid fa-cart-shopping"></i> <span id="appCartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="status-card">
+            <span><i class="fa-regular fa-clock"></i> So–Do: 10:00 - 00:00 | Fr–Sa: 10:00 - 02:00</span>
+            <span><i class="fa-solid fa-truck-fast"></i> Ab 15 € gratis (Rinteln)</span>
+        </div>
+
+        <div class="closed-alert" id="appClosedAlert">
+            Nächste Lieferung heute um 11:00 Uhr möglich
+        </div>
+
+        <!-- Order Apps Section -->
+        <section class="section-box" id="orderAppsSection">
+            <h2 class="section-title"><i class="fa-solid fa-mobile-screen-button"></i> Order Apps &amp; Direktbestellung</h2>
+            <div class="order-apps-grid">
+                <div class="order-app-tile">
+                    <strong>KSF App Cart &amp; Checkout</strong>
+                    <p>Wählen Sie Gerichte &amp; Deals direkt in der App und senden Sie Ihre Bestellung.</p>
+                    <button type="button" class="btn-app-action btn-app-gold order-btn" onclick="openCartSheet()">
+                        <i class="fa-solid fa-bag-shopping"></i> In-App bestellen
+                    </button>
+                </div>
+
+                <div class="order-app-tile">
+                    <strong>WhatsApp Order App</strong>
+                    <p>Schnelle Bestellung per WhatsApp mit Ihrer ausgewählten Einkaufsliste.</p>
+                    <button type="button" class="btn-app-action btn-app-wa order-btn" onclick="sendCartWhatsApp()">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp Order
+                    </button>
+                </div>
+
+                <div class="order-app-tile">
+                    <strong>Lieferando / Partner App</strong>
+                    <p>Sie können Ihren Warenkorb kopieren oder direkt auf WhatsApp anfragen, falls eine Partner-App genutzt wird.</p>
+                    <button type="button" class="btn-app-action btn-app-outline" onclick="copyOrderSummary()">
+                        <i class="fa-regular fa-copy"></i> <span id="copySummaryLabel">Bestellliste kopieren</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Tabs -->
+        <div class="cat-tabs">
+            <button type="button" class="cat-tab active" onclick="filterAppCategory('all', this)">Alle</button>
+            <button type="button" class="cat-tab" onclick="filterAppCategory('biryani', this)">Biryani</button>
+            <button type="button" class="cat-tab" onclick="filterAppCategory('rolls', this)">Rolls</button>
+            <button type="button" class="cat-tab" onclick="filterAppCategory('sides', this)">Sides</button>
+            <button type="button" class="cat-tab" onclick="filterAppCategory('desserts', this)">Desserts</button>
+        </div>
+
+        <!-- Menu Grid -->
+        <section class="section-box" id="appMenuSection">
+            <h2 class="section-title"><i class="fa-solid fa-utensils"></i> Speisekarte</h2>
+            <div class="items-grid" id="appMenuGrid"></div>
+        </section>
+
+        <!-- Deals Section -->
+        <section class="section-box" id="appDealsSection">
+            <h2 class="section-title"><i class="fa-solid fa-tags"></i> Deals</h2>
+            <div class="two-col" id="appDealsGrid"></div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section-box" id="appServicesSection">
+            <h2 class="section-title"><i class="fa-solid fa-concierge-bell"></i> Services</h2>
+            <div class="two-col">
+                <div class="mini-card">
+                    <strong style="color: var(--gold);">Party Services</strong>
+                    <p class="food-desc">Catering &amp; Street-Food-Pakete für Feiern in Rinteln und Umgebung.</p>
+                    <a class="btn-app-action btn-app-wa" href="https://wa.me/4915168684746?text=Hallo%20Karachi%20Street%20Food%2C%20Anfrage%20f%C3%BCr%20Party%20Services." target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> Party Service anfragen
+                    </a>
+                </div>
+                <div class="mini-card">
+                    <strong style="color: var(--gold);">Birthday Services</strong>
+                    <p class="food-desc">Individuelle Geburtstags-Pakete mit Biryani, Rolls &amp; Desserts.</p>
+                    <a class="btn-app-action btn-app-wa" href="https://wa.me/4915168684746?text=Hallo%20Karachi%20Street%20Food%2C%20Anfrage%20f%C3%BCr%20Birthday%20Services." target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> Birthday Service anfragen
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5-Star Feedback Section -->
+        <section class="section-box" id="appFeedbackSection">
+            <h2 class="section-title"><i class="fa-solid fa-star"></i> Feedback (<span id="appAvgDisplay">5,0 / 5</span>)</h2>
+            <form onsubmit="submitAppFeedback(event)">
+                <div class="stars-row" id="appStarPicker">
+                    <button type="button" class="star-btn active" data-s="1" onclick="pickAppStar(1)"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-s="2" onclick="pickAppStar(2)"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-s="3" onclick="pickAppStar(3)"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-s="4" onclick="pickAppStar(4)"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-s="5" onclick="pickAppStar(5)"><i class="fa-solid fa-star"></i></button>
+                </div>
+                <input type="text" class="app-input" id="fbName" placeholder="Ihr Name" required>
+                <textarea class="app-textarea" id="fbComment" placeholder="Ihr Feedback..." required></textarea>
+                <button type="submit" class="add-btn"><i class="fa-solid fa-paper-plane"></i> Bewerten</button>
+            </form>
+            <div class="two-col" id="fbList" style="margin-top: 12px;"></div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#orderAppsSection" class="bottom-btn active"><i class="fa-solid fa-mobile-screen-button"></i><span>Order Apps</span></a>
+        <a href="#appMenuSection" class="bottom-btn"><i class="fa-solid fa-utensils"></i><span>Menu</span></a>
+        <a href="#appDealsSection" class="bottom-btn"><i class="fa-solid fa-tags"></i><span>Deals</span></a>
+        <button type="button" class="bottom-btn" onclick="openCartSheet()"><i class="fa-solid fa-cart-shopping"></i><span>Cart (<span id="navCartNum">0</span>)</span></button>
+    </nav>
+
+    <!-- Cart Sheet -->
+    <div class="sheet-backdrop" id="cartSheet" onclick="closeSheetOnBackdrop(event, 'cartSheet')">
+        <div class="sheet-panel">
+            <div class="sheet-head">
+                <h3><i class="fa-solid fa-cart-shopping"></i> App Warenkorb</h3>
+                <button type="button" class="close-x" onclick="closeSheet('cartSheet')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cartSheetItems"></div>
+            <div style="margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px;">
+                <div style="display:flex; justify-content:space-between; font-weight:800; color:var(--gold); margin-bottom:8px;">
+                    <span>Gesamt</span>
+                    <span id="cartSheetTotal">0,00 €</span>
+                </div>
+                <p id="cartMinHint" style="font-size:0.78rem; color:#ffd966; margin-bottom:10px;">Mindestbestellwert: 15,00 € (Rinteln)</p>
+                <button type="button" class="btn-app-action btn-app-wa order-btn" style="width:100%; margin-bottom:8px;" onclick="sendCartWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> Per WhatsApp bestellen
+                </button>
+                <button type="button" class="btn-app-action btn-app-gold order-btn" style="width:100%;" onclick="confirmAppOrder()">
+                    <i class="fa-solid fa-check"></i> App-Bestellung absenden
+                </button>
+                <div id="appOrderDone" style="display:none; margin-top:10px; padding:10px; border-radius:10px; background:rgba(37,211,102,0.18); border:1px solid #25D366; font-size:0.84rem;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Sheet -->
+    <div class="sheet-backdrop" id="authSheet" onclick="closeSheetOnBackdrop(event, 'authSheet')">
+        <div class="sheet-panel">
+            <div class="sheet-head">
+                <h3><i class="fa-solid fa-user-shield"></i> Login / Registrieren</h3>
+                <button type="button" class="close-x" onclick="closeSheet('authSheet')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="registerAppUser(event)">
+                <input type="text" class="app-input" id="uName" placeholder="Vollständiger Name (Vor- &amp; Nachname)" required>
+                <input type="email" class="app-input" id="uEmail" placeholder="E-Mail-Adresse" required>
+                <input type="tel" class="app-input" id="uPhone" placeholder="Telefonnummer" required>
+                <input type="text" class="app-input" id="uAddress" placeholder="Adresse in Rinteln" required>
+                <button type="submit" class="btn-app-action btn-app-gold" style="width:100%;">Konto speichern &amp; fortfahren</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        var MENU_DATA = [
+            { id: 'm1', cat: 'biryani', name: 'Half Biryani', price: 10.00, img: 'Chickenbiryani.pic.png', desc: 'Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt & Gewürze' },
+            { id: 'm2', cat: 'biryani', name: 'Full Biryani', price: 12.00, img: 'Chickenbiryani.pic.png', desc: 'Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt & Gewürze' },
+            { id: 'm3', cat: 'biryani', name: 'Combo Biryani', price: 16.00, img: 'Chickenbiryani.pic.png', desc: 'Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt & Gewürze' },
+            { id: 'm4', cat: 'rolls', name: 'Hähnchen-Tikka-Rolle', price: 6.50, img: 'chickentikkaroll.pic.png.jpeg', desc: 'Paratha, Tikka-Hähnchen, Zwiebeln & grünes Chutney' },
+            { id: 'm5', cat: 'rolls', name: 'Hähnchen-Chutney-Rolle', price: 6.50, img: 'chickenchutneyroll.pic.png.jpeg', desc: 'Paratha, gewürztes Hähnchen & grünes Chutney' },
+            { id: 'm6', cat: 'rolls', name: 'Hähnchen-Fajita-Rolle', price: 6.50, img: 'chickenfajitaroll.pic.png.jpeg', desc: 'Paratha, Fajita-Hähnchen, Paprika & Zwiebeln' },
+            { id: 'm7', cat: 'sides', name: 'Raita', price: 2.00, img: 'Raita.pic.png.jpeg', desc: 'Joghurt-Dip mit Minze, Koriander & Kreuzkümmel' },
+            { id: 'm8', cat: 'sides', name: 'Shami Kebab (2 Stk.)', price: 4.50, img: 'shamikabab.pic.png.jpeg', desc: 'Würzige Bratlinge aus Rindfleisch, Linsen & Gewürzen' },
+            { id: 'm9', cat: 'desserts', name: 'Kheer (Milchreis)', price: 3.00, img: 'Kheer.pic.png', desc: 'Milchreis mit Kardamom, Mandeln & Pistazien', opts: [{ l: 'Klein — 3,00 €', v: 'Klein|3.00' }, { l: 'Mittel — 4,00 €', v: 'Mittel|4.00' }, { l: 'Groß — 5,00 €', v: 'Groß|5.00' }] },
+            { id: 'm10', cat: 'desserts', name: 'Gulab Jamun', price: 3.00, img: 'Gulabjamon.pic.png', desc: 'Milchbällchen in Rosenwasser-Kardamom-Sirup', opts: [{ l: '2 Stk. — 3,00 €', v: '2 Stk.|3.00' }, { l: '5 Stk. — 4,00 €', v: '5 Stk.|4.00' }] }
+        ];
+
+        var DEALS_DATA = [
+            { id: 'd1', title: 'Combo Deal: Chicken Biryani (Full) + Raita + Kheer or Gulab Jamun', price: 16.00 },
+            { id: 'd2', title: 'Deal Roll: Chicken Tikka Roll + Kheer or Gulab Jamun', price: 8.00 },
+            { id: 'd3', title: 'Deal Roll: Chicken Chutney Roll + Kheer or Gulab Jamun', price: 8.00 },
+            { id: 'd4', title: 'Deal Roll: Chicken Fajita Roll + Kheer or Gulab Jamun', price: 8.00 },
+            { id: 'd5', title: 'Shami Kebab (2 pcs) + Raita + Kheer or Gulab Jamun', price: 9.00 }
+        ];
+
+        var cart = [], currentCat = 'all', appUser = null, fbStars = 5;
+        function eur(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+
+        function filterAppCategory(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-tab').forEach(function(b) { b.classList.remove('active'); });
+            if (btn) btn.classList.add('active');
+            renderMenu();
+        }
+
+        function renderMenu() {
+            var list = currentCat === 'all' ? MENU_DATA : MENU_DATA.filter(function(i) { return i.cat === currentCat; });
+            document.getElementById('appMenuGrid').innerHTML = list.map(function(item) {
+                var selHtml = item.opts ? '<select class="app-select" id="sel-' + item.id + '">' + item.opts.map(function(o) { return '<option value="' + o.v + '">' + o.l + '</option>'; }).join('') + '</select>' : '';
+                var priceText = item.opts ? 'ab ' + eur(item.price) : eur(item.price);
+                return '<div class="food-card"><img src="' + item.img + '" alt="' + item.name + '"><div class="food-body"><div class="food-head"><span class="food-name">' + item.name + '</span><span class="food-price">' + priceText + '</span></div><p class="food-desc">' + item.desc + '</p>' + selHtml + '<div class="food-foot"><button type="button" class="add-btn order-btn" onclick="addMenuItem(\'' + item.id + '\')"><i class="fa-solid fa-plus"></i> Add</button></div></div></div>';
+            }).join('');
+            applyHours();
+        }
+
+        function renderDeals() {
+            document.getElementById('appDealsGrid').innerHTML = DEALS_DATA.map(function(d, idx) {
+                return '<div class="mini-card"><div class="food-head"><span class="food-name">' + d.title + '</span><span class="food-price">' + eur(d.price) + '</span></div><div class="food-foot"><select class="app-select" style="width:auto;" id="d-sel-' + idx + '"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="add-btn order-btn" onclick="addDealItem(' + idx + ')"><i class="fa-solid fa-plus"></i> Add</button></div></div>';
+            }).join('');
+            applyHours();
+        }
+
+        function addMenuItem(id) {
+            if (isClosed()) return;
+            var item = MENU_DATA.find(function(x) { return x.id === id; });
+            if (!item) return;
+            if (item.opts) {
+                var parts = document.getElementById('sel-' + id).value.split('|');
+                pushCart(item.id + '-' + parts[0], item.name + ' (' + parts[0] + ')', parseFloat(parts[1]));
+            } else {
+                pushCart(item.id, item.name, item.price);
+            }
+        }
+
+        function addDealItem(idx) {
+            if (isClosed()) return;
+            var d = DEALS_DATA[idx], dessert = document.getElementById('d-sel-' + idx).value;
+            pushCart(d.id + '-' + dessert, d.title + ' + ' + dessert, d.price);
+        }
+
+        function pushCart(id, title, price) {
+            var ex = cart.find(function(c) { return c.id === id; });
+            if (ex) ex.qty++; else cart.push({ id: id, title: title, price: price, qty: 1 });
+            renderCartSheet();
+        }
+
+        function modQty(i, d) { cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); renderCartSheet(); }
+
+        function renderCartSheet() {
+            var count = 0, sum = 0;
+            cart.forEach(function(c) { count += c.qty; sum += c.price * c.qty; });
+            document.getElementById('appCartCount').textContent = count;
+            document.getElementById('navCartNum').textContent = count;
+            document.getElementById('cartSheetTotal').textContent = eur(sum);
+            document.getElementById('cartMinHint').textContent = (sum > 0 && sum < 15) ? ('Noch ' + eur(15 - sum) + ' bis 15,00 € Mindestbestellwert') : 'Mindestbestellwert: 15,00 € (Kostenlose Lieferung in Rinteln)';
+            document.getElementById('cartSheetItems').innerHTML = cart.length ? cart.map(function(c, i) {
+                return '<div class="cart-row"><div class="cart-row-top"><span>' + c.title + '</span><span>' + eur(c.price * c.qty) + '</span></div><div class="cart-row-bot"><div class="qty-ctrl"><button type="button" class="qty-btn" onclick="modQty(' + i + ',-1)">-</button><span>' + c.qty + '</span><button type="button" class="qty-btn" onclick="modQty(' + i + ',1)">+</button></div></div></div>';
+            }).join('') : '<p style="font-size:0.86rem; color:rgba(255,255,255,0.75);">Warenkorb ist leer.</p>';
+        }
+
+        function ensureUser() {
+            if (!appUser) { openAuthSheet(); return false; }
+            return true;
+        }
+
+        function sendCartWhatsApp() {
+            if (isClosed() || !cart.length || !ensureUser()) return;
+            var sum = 0, lines = cart.map(function(c) { var s = c.price * c.qty; sum += s; return c.qty + 'x ' + c.title + ' - ' + eur(s); });
+            var txt = 'KSF App Bestellung\nKunde: ' + appUser.name + ' (' + appUser.phone + ', ' + appUser.address + ')\n' + lines.join('\n') + '\nGesamt: ' + eur(sum);
+            window.open('https://wa.me/4915168684746?text=' + encodeURIComponent(txt), '_blank');
+        }
+
+        function confirmAppOrder() {
+            if (isClosed() || !cart.length || !ensureUser()) return;
+            var el = document.getElementById('appOrderDone');
+            el.style.display = 'block';
+            el.textContent = 'Danke ' + appUser.name + '! Bestellung wurde erfasst.';
+            cart = []; renderCartSheet();
+        }
+
+        function copyOrderSummary() {
+            if (!cart.length) return;
+            var sum = 0, txt = cart.map(function(c) { var s = c.price * c.qty; sum += s; return c.qty + 'x ' + c.title + ' (' + eur(s) + ')'; }).join(', ') + ' | Gesamt: ' + eur(sum);
+            if (navigator.clipboard) navigator.clipboard.writeText(txt);
+            document.getElementById('copySummaryLabel').textContent = 'Kopiert!';
+            setTimeout(function() { document.getElementById('copySummaryLabel').textContent = 'Bestellliste kopieren'; }, 1800);
+        }
+
+        /* Auth */
+        function openAuthSheet() { document.getElementById('authSheet').classList.add('open'); }
+        function openCartSheet() { document.getElementById('cartSheet').classList.add('open'); }
+        function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+        function closeSheetOnBackdrop(e, id) { if (e.target === e.currentTarget) closeSheet(id); }
+
+        function registerAppUser(e) {
+            e.preventDefault();
+            var name = document.getElementById('uName').value.trim(), email = document.getElementById('uEmail').value.trim(),
+                phone = document.getElementById('uPhone').value.trim(), addr = document.getElementById('uAddress').value.trim();
+            var bad = ['fake', 'test', 'dummy', 'asdf', 'qwerty'], c = (name + email + addr).toLowerCase();
+            if (bad.some(function(w) { return c.indexOf(w) !== -1; }) || phone.replace(/\D/g, '').length < 7 || name.split(/\s+/).length < 2) {
+                alert('Bitte echte Daten eingeben.'); return;
+            }
+            appUser = { name: name, email: email, phone: phone, address: addr };
+            localStorage.setItem('ksf_app_user', JSON.stringify(appUser));
+            document.getElementById('appAuthText').textContent = name.split(' ')[0];
+            closeSheet('authSheet');
+        }
+
+        /* 5-Star Feedback */
+        var FB_KEY = 'ksf_app_fb_v1';
+        function getFbList() {
+            try { var d = JSON.parse(localStorage.getItem(FB_KEY) || 'null'); if (Array.isArray(d) && d.length) return d; } catch (e) {}
+            return [{ name: 'Karachi Street Food', stars: 5, comment: '5-Sterne-Startbewertung für unsere App & Küche in Rinteln.' }];
+        }
+        function pickAppStar(n) { fbStars = n; document.querySelectorAll('#appStarPicker .star-btn').forEach(function(b) { b.classList.toggle('active', parseInt(b.getAttribute('data-s'), 10) <= n); }); }
+        function renderFb() {
+            var list = getFbList(), sum = 0; list.forEach(function(x) { sum += Number(x.stars || 5); });
+            var avg = (sum / list.length).toFixed(1).replace('.', ',');
+            document.getElementById('appTopRating').textContent = avg;
+            document.getElementById('appAvgDisplay').textContent = avg + ' / 5';
+            document.getElementById('fbList').innerHTML = list.map(function(x) {
+                var st = ''; for (var i = 1; i <= 5; i++) st += '<i class="' + (i <= x.stars ? 'fa-solid' : 'fa-regular') + ' fa-star"></i>';
+                return '<div class="mini-card"><div class="food-head"><strong>' + x.name + '</strong><span style="color:var(--gold);">' + st + '</span></div><p class="food-desc">' + x.comment + '</p></div>';
+            }).join('');
+        }
+        function submitAppFeedback(e) {
+            e.preventDefault();
+            var n = document.getElementById('fbName').value.trim(), c = document.getElementById('fbComment').value.trim();
+            if (!n || !c) return;
+            var list = getFbList(); list.unshift({ name: n, stars: fbStars, comment: c });
+            localStorage.setItem(FB_KEY, JSON.stringify(list));
+            document.getElementById('fbName').value = ''; document.getElementById('fbComment').value = '';
+            pickAppStar(5); renderFb();
+        }
+
+        /* Hours: Sun-Thu 10:00-00:00 | Fri-Sat 10:00-02:00 */
+        function isClosed() {
+            var now = new Date(), day = now.getDay(), h = now.getHours(), isFriSat = (day === 5 || day === 6);
+            return (!isFriSat && h >= 0 && h < 10) || (isFriSat && h >= 2 && h < 10);
+        }
+        function applyHours() {
+            var closed = isClosed();
+            document.getElementById('appClosedAlert').classList.toggle('show', closed);
+            document.querySelectorAll('.order-btn').forEach(function(b) { b.disabled = closed; });
+        }
+
+        try {
+            var savedU = JSON.parse(localStorage.getItem('ksf_app_user') || 'null');
+            if (savedU) { appUser = savedU; document.getElementById('appAuthText').textContent = savedU.name.split(' ')[0]; }
+        } catch (e) {}
+
+        renderMenu(); renderDeals(); renderCartSheet(); renderFb(); applyHours(); setInterval(applyHours, 60000);
+    </script>
+</body>
+</html>
