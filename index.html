@@ -195,6 +195,17 @@
             border-color: var(--accent-gold);
         }
 
+        .btn-auth {
+            border: 1px solid var(--accent-gold);
+            background: rgba(212, 175, 55, 0.16);
+            color: var(--accent-gold);
+        }
+
+        .btn-auth:hover {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+        }
+
         .cart-badge {
             background: var(--pure-white);
             color: var(--text-dark);
@@ -215,6 +226,117 @@
         .lang-option { padding: 10px 14px; color: #fff; font-size: 0.88rem; cursor: pointer; display: block; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
         .lang-option:hover { background: var(--accent-gold); color: var(--text-dark); }
         #google_translate_element, .goog-te-banner-frame, .goog-te-gadget { display: none !important; }
+
+        /* Auth Modal (Login & Registration) */
+        .auth-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .auth-modal-backdrop.open { display: flex; }
+
+        .auth-modal-card {
+            width: min(440px, 96vw);
+            background: #00240E;
+            border: 1.5px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 24px 22px;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.75);
+            position: relative;
+        }
+
+        .auth-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .auth-modal-header h3 {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .auth-tab-btn {
+            padding: 9px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--pure-white);
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .auth-tab-btn.active {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            border-color: var(--accent-gold);
+        }
+
+        .auth-field {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(0, 18, 7, 0.92);
+            color: var(--pure-white);
+            margin-bottom: 11px;
+            font-size: 0.9rem;
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: 10px;
+            border: none;
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            font-weight: 800;
+            font-size: 0.94rem;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .auth-feedback {
+            margin-top: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 9px 12px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .auth-feedback.error {
+            display: block;
+            background: rgba(180, 30, 30, 0.3);
+            border: 1px solid #ff7b7b;
+            color: #ffd6d6;
+        }
+
+        .auth-feedback.success {
+            display: block;
+            background: rgba(37, 211, 102, 0.2);
+            border: 1px solid #25D366;
+            color: #d7ffe6;
+        }
 
         /* Left Slide-out Menu Drawer */
         .drawer-backdrop {
@@ -843,6 +965,32 @@
             margin-bottom: 10px;
         }
 
+        .account-lock-box {
+            font-size: 0.82rem;
+            color: #ffe3e3;
+            background: rgba(160, 25, 25, 0.25);
+            border: 1px solid #ff8a8a;
+            padding: 9px 11px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .account-lock-link {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 7px;
+            font-weight: 800;
+            font-size: 0.78rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
         .checkout-box {
             display: none;
             background: rgba(0, 0, 0, 0.35);
@@ -927,6 +1075,46 @@
     </div>
 
     <div class="page-fixed-watermark" aria-hidden="true"></div>
+
+    <!-- Login & Registration Modal -->
+    <div class="auth-modal-backdrop" id="authModalBackdrop" onclick="closeAuthModal(event)">
+        <div class="auth-modal-card" onclick="event.stopPropagation()">
+            <div class="auth-modal-header">
+                <h3><i class="fa-solid fa-user-shield"></i> Kundenkonto / Account</h3>
+                <button type="button" class="close-drawer-btn" onclick="closeAuthModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Login</button>
+                <button type="button" class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">Registrieren</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+                <input type="email" class="auth-field" id="loginEmail" placeholder="E-Mail-Adresse" required>
+                <input type="password" class="auth-field" id="loginPassword" placeholder="Passwort" required>
+                <button type="submit" class="auth-submit-btn">
+                    <i class="fa-solid fa-right-to-bracket"></i> Einloggen
+                </button>
+            </form>
+
+            <!-- Registration Form -->
+            <form id="registerForm" style="display: none;" onsubmit="handleRegisterSubmit(event)">
+                <input type="text" class="auth-field" id="regFullName" placeholder="Vollständiger Name (Vor- &amp; Nachname)" required>
+                <input type="email" class="auth-field" id="regEmail" placeholder="Gültige E-Mail-Adresse" required>
+                <input type="tel" class="auth-field" id="regPhone" placeholder="Telefonnummer (z. B. +49 151 ...)" required>
+                <input type="text" class="auth-field" id="regAddress" placeholder="Lieferadresse in Rinteln (Straße, Hausnummer)" required>
+                <input type="password" class="auth-field" id="regPassword" placeholder="Passwort (mind. 6 Zeichen)" minlength="6" required>
+                <button type="submit" class="auth-submit-btn">
+                    <i class="fa-solid fa-user-plus"></i> Konto erstellen &amp; einloggen
+                </button>
+            </form>
+
+            <div class="auth-feedback" id="authFeedback"></div>
+        </div>
+    </div>
 
     <!-- Left Menu Drawer (opens when Menu is clicked) -->
     <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeMenuDrawer()"></div>
@@ -1086,6 +1274,9 @@
                 <i class="fa-solid fa-cart-shopping"></i> Cart
                 <span class="cart-badge" id="headerCartCount">0</span>
             </button>
+            <button type="button" class="btn-nav btn-auth" id="headerAuthBtn" onclick="handleHeaderAuthClick()">
+                <i class="fa-solid fa-user"></i> <span id="headerAuthLabel">Login / Register</span>
+            </button>
             <div class="lang-dropdown-container">
                 <button type="button" class="btn-nav" onclick="toggleLangMenu(event)">
                     <i class="fa-solid fa-globe" style="color: var(--accent-gold);"></i> Sprache
@@ -1142,7 +1333,7 @@
 
         <!-- Delivery & Opening Info Bar -->
         <div class="delivery-info-bar">
-            <span class="info-pill"><i class="fa-regular fa-clock"></i> Mo–Fr: 10:00 - 00:00 Uhr | Sa–So: 10:00 - 02:00 Uhr</span>
+            <span class="info-pill"><i class="fa-regular fa-clock"></i> So–Do: 10:00 - 00:00 Uhr | Fr–Sa: 10:00 - 02:00 Uhr</span>
             <span class="info-pill highlight"><i class="fa-solid fa-basket-shopping"></i> Mindestbestellwert 15 €</span>
             <span class="info-pill"><i class="fa-solid fa-truck-fast"></i> Kostenlose Lieferung nur Stadtgebiet Rinteln</span>
         </div>
@@ -1451,6 +1642,11 @@
                 Mindestbestellwert: <strong>15,00 €</strong> (Kostenlose Lieferung nur Stadtgebiet Rinteln)
             </div>
 
+            <div class="account-lock-box" id="accountLockBox">
+                <span>Bitte einloggen oder registrieren, um zu bestellen.</span>
+                <button type="button" class="account-lock-link" onclick="openAuthModal('login')">Login / Register</button>
+            </div>
+
             <div class="checkout-box" id="checkoutBox">
                 <input type="text" class="checkout-input" id="customerName" placeholder="Ihr Name">
                 <input type="text" class="checkout-input" id="customerAddress" placeholder="Lieferadresse (Stadtgebiet Rinteln) / Abholung">
@@ -1477,7 +1673,7 @@
     </aside>
 
     <footer>
-        <p><strong>Karachi Street Food</strong> — Mo–Fr: 10:00 - 00:00 Uhr | Sa–So: 10:00 - 02:00 Uhr | Mindestbestellwert 15 € | Kostenlose Lieferung nur Stadtgebiet Rinteln</p>
+        <p><strong>Karachi Street Food</strong> — So–Do: 10:00 - 00:00 Uhr | Fr–Sa: 10:00 - 02:00 Uhr | Mindestbestellwert 15 € | Kostenlose Lieferung nur Stadtgebiet Rinteln</p>
         <p>WhatsApp: <a href="https://wa.me/4915168684746" target="_blank">+49 151 68684746</a> &bull; &copy; 2026 Karachi Street Food</p>
     </footer>
 
@@ -1575,6 +1771,190 @@
             }, 6000);
         })();
 
+        /* Customer Account System (Login & Registration with basic fake-entry guard) */
+        var USERS_STORAGE_KEY = 'ksf_registered_users_v1';
+        var SESSION_STORAGE_KEY = 'ksf_active_user_v1';
+        var currentUser = null;
+
+        function loadUsers() {
+            try {
+                return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+        }
+
+        function loadSessionUser() {
+            try {
+                return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || 'null');
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function setSessionUser(user) {
+            currentUser = user;
+            if (user) {
+                localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(user));
+            } else {
+                localStorage.removeItem(SESSION_STORAGE_KEY);
+            }
+            updateAuthUI();
+        }
+
+        function isSuspiciousFakeInput(name, email, phone, address, password) {
+            var blockedWords = ['fake', 'test', 'dummy', 'asdf', 'qwerty', 'admin', 'null', 'none', 'xyz'];
+            var combined = (name + ' ' + email + ' ' + address).toLowerCase();
+            for (var i = 0; i < blockedWords.length; i++) {
+                if (combined.indexOf(blockedWords[i]) !== -1) {
+                    return true;
+                }
+            }
+            var cleanPhone = phone.replace(/[^\d]/g, '');
+            if (cleanPhone.length < 7 || /^(\d)\1+$/.test(cleanPhone)) {
+                return true;
+            }
+            if (name.trim().split(/\s+/).length < 2 || name.trim().length < 5) {
+                return true;
+            }
+            if (address.trim().length < 6) {
+                return true;
+            }
+            if (/^(\d)\1+$/.test(password) || password.toLowerCase() === '123456') {
+                return true;
+            }
+            return false;
+        }
+
+        function openAuthModal(tab) {
+            switchAuthTab(tab || 'login');
+            document.getElementById('authFeedback').className = 'auth-feedback';
+            document.getElementById('authFeedback').textContent = '';
+            document.getElementById('authModalBackdrop').classList.add('open');
+        }
+
+        function closeAuthModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('authModalBackdrop').classList.remove('open');
+        }
+
+        function switchAuthTab(tab) {
+            var isLogin = (tab === 'login');
+            document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
+            document.getElementById('tabRegisterBtn').classList.toggle('active', !isLogin);
+            document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+            document.getElementById('authFeedback').className = 'auth-feedback';
+            document.getElementById('authFeedback').textContent = '';
+        }
+
+        function showAuthFeedback(type, message) {
+            var box = document.getElementById('authFeedback');
+            box.className = 'auth-feedback ' + type;
+            box.textContent = message;
+        }
+
+        function handleRegisterSubmit(event) {
+            event.preventDefault();
+            var fullName = document.getElementById('regFullName').value.trim();
+            var email = document.getElementById('regEmail').value.trim().toLowerCase();
+            var phone = document.getElementById('regPhone').value.trim();
+            var address = document.getElementById('regAddress').value.trim();
+            var password = document.getElementById('regPassword').value;
+
+            if (isSuspiciousFakeInput(fullName, email, phone, address, password)) {
+                showAuthFeedback('error', 'Bitte geben Sie echte Kontaktdaten (Vor- & Nachname, gültige Telefonnummer und Adresse) ein.');
+                return;
+            }
+
+            var users = loadUsers();
+            var exists = users.some(function(u) { return u.email === email; });
+            if (exists) {
+                showAuthFeedback('error', 'Diese E-Mail-Adresse ist bereits registriert. Bitte einloggen.');
+                return;
+            }
+
+            var newUser = {
+                fullName: fullName,
+                email: email,
+                phone: phone,
+                address: address,
+                password: password
+            };
+            users.push(newUser);
+            saveUsers(users);
+
+            var sessionProfile = {
+                fullName: newUser.fullName,
+                email: newUser.email,
+                phone: newUser.phone,
+                address: newUser.address
+            };
+            setSessionUser(sessionProfile);
+            showAuthFeedback('success', 'Registrierung erfolgreich! Sie sind jetzt eingeloggt.');
+
+            setTimeout(function() {
+                closeAuthModal();
+            }, 900);
+        }
+
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            var email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            var password = document.getElementById('loginPassword').value;
+            var users = loadUsers();
+
+            var found = users.find(function(u) {
+                return u.email === email && u.password === password;
+            });
+
+            if (!found) {
+                showAuthFeedback('error', 'E-Mail oder Passwort ist ungültig.');
+                return;
+            }
+
+            setSessionUser({
+                fullName: found.fullName,
+                email: found.email,
+                phone: found.phone,
+                address: found.address
+            });
+            showAuthFeedback('success', 'Willkommen zurück, ' + found.fullName + '!');
+
+            setTimeout(function() {
+                closeAuthModal();
+            }, 800);
+        }
+
+        function handleHeaderAuthClick() {
+            if (currentUser) {
+                setSessionUser(null);
+            } else {
+                openAuthModal('login');
+            }
+        }
+
+        function updateAuthUI() {
+            var labelEl = document.getElementById('headerAuthLabel');
+            var lockBox = document.getElementById('accountLockBox');
+            var nameInput = document.getElementById('customerName');
+            var addrInput = document.getElementById('customerAddress');
+
+            if (currentUser) {
+                labelEl.textContent = currentUser.fullName.split(' ')[0] + ' (Logout)';
+                if (lockBox) lockBox.style.display = 'none';
+                if (nameInput) nameInput.value = currentUser.fullName;
+                if (addrInput) addrInput.value = currentUser.address;
+            } else {
+                labelEl.textContent = 'Login / Register';
+                if (lockBox) lockBox.style.display = 'flex';
+            }
+        }
+
         var cart = [];
         var currentPromoSlide = 0;
 
@@ -1593,17 +1973,17 @@
             goToPromoSlide(currentPromoSlide + 1);
         }, 10000);
 
-        /* Ordering Cutoff Rules after Closing Time:
-           - Mon to Fri (days 1..5): 00:00 - 09:59 orders blocked -> "Nächste Lieferung heute um 11:00 Uhr möglich"
-           - Sat to Sun (days 6, 0): 02:00 - 09:59 orders blocked -> "Nächste Lieferung heute um 11:00 Uhr möglich"
+        /* Ordering Cutoff Rules:
+           - Sun to Thu (days 0, 1, 2, 3, 4): 10:00 - 00:00 open; 00:00 - 09:59 blocked -> "Nächste Lieferung heute um 11:00 Uhr möglich"
+           - Fri to Sat (days 5, 6): 10:00 - 02:00 open; 02:00 - 09:59 blocked -> "Nächste Lieferung heute um 11:00 Uhr möglich"
         */
         function getOrderingStatus() {
             var now = new Date();
-            var day = now.getDay();
+            var day = now.getDay(); // 0 = Sun, 1 = Mon, ..., 5 = Fri, 6 = Sat
             var hours = now.getHours();
-            var isWeekend = (day === 0 || day === 6);
+            var isFriOrSat = (day === 5 || day === 6);
 
-            if (!isWeekend) {
+            if (!isFriOrSat) {
                 if (hours >= 0 && hours < 10) {
                     return {
                         closed: true,
@@ -1810,14 +2190,26 @@
             document.getElementById('cartBackdrop').classList.remove('open');
         }
 
+        function ensureLoggedInForOrder() {
+            if (!currentUser) {
+                openAuthModal('login');
+                showAuthFeedback('error', 'Bitte zuerst einloggen oder registrieren, damit keine Fake-Bestellungen aufgegeben werden.');
+                return false;
+            }
+            return true;
+        }
+
         function toggleCheckoutBox() {
             if (getOrderingStatus().closed || cart.length === 0) return;
+            if (!ensureLoggedInForOrder()) return;
             document.getElementById('checkoutBox').classList.toggle('open');
         }
 
         function submitOrderPayment() {
             if (getOrderingStatus().closed || cart.length === 0) return;
-            var name = document.getElementById('customerName').value.trim() || 'Gast';
+            if (!ensureLoggedInForOrder()) return;
+
+            var name = document.getElementById('customerName').value.trim() || currentUser.fullName;
             var method = document.getElementById('paymentMethod').value;
 
             var msgBox = document.getElementById('orderSuccessMsg');
@@ -1830,13 +2222,16 @@
 
         function sendCartViaWhatsApp() {
             if (getOrderingStatus().closed || cart.length === 0) return;
+            if (!ensureLoggedInForOrder()) return;
+
             var totalSum = 0;
             var lines = cart.map(function(item) {
                 var sub = item.price * item.qty;
                 totalSum += sub;
                 return item.qty + 'x ' + item.title + (item.details ? ' (' + item.details + ')' : '') + ' - ' + formatEuro(sub);
             });
-            var text = 'Bestellung Karachi Street Food:\n' + lines.join('\n') + '\nGesamt: ' + formatEuro(totalSum);
+            var customerInfo = 'Kunde: ' + currentUser.fullName + ' | Tel: ' + currentUser.phone + ' | Adresse: ' + currentUser.address;
+            var text = 'Bestellung Karachi Street Food:\n' + customerInfo + '\n' + lines.join('\n') + '\nGesamt: ' + formatEuro(totalSum);
             window.open('https://wa.me/4915168684746?text=' + encodeURIComponent(text), '_blank');
         }
 
@@ -1844,6 +2239,7 @@
             if (event.key === 'Escape') {
                 closeMenuDrawer();
                 closeCartDrawer();
+                closeAuthModal();
             }
         });
 
@@ -1889,6 +2285,7 @@
             }
         }
 
+        setSessionUser(loadSessionUser());
         renderCart();
         applyOrderingScheduleState();
         setInterval(applyOrderingScheduleState, 60000);
