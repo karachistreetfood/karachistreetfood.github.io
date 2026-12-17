@@ -557,7 +557,7 @@
             padding-top: 6px;
         }
 
-        /* Separate Deals Section */
+        /* Deals Section Cards */
         .deals-standalone-section {
             background: rgba(0, 24, 9, 0.78);
             backdrop-filter: blur(8px);
@@ -567,12 +567,70 @@
             margin-top: 28px;
         }
 
-        .deals-placeholder-box {
-            border: 1px dashed rgba(212, 175, 55, 0.45);
-            border-radius: 12px;
-            padding: 18px;
-            color: rgba(255, 255, 255, 0.78);
-            font-size: 0.92rem;
+        .deals-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 680px) {
+            .deals-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .deal-offer-card {
+            background: rgba(0, 36, 14, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .deal-offer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .deal-offer-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--pure-white);
+        }
+
+        .deal-offer-price {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--accent-gold);
+            white-space: nowrap;
+        }
+
+        .deal-offer-items {
+            font-size: 0.86rem;
+            color: rgba(255, 255, 255, 0.86);
+            line-height: 1.45;
+        }
+
+        .deal-offer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 6px;
+        }
+
+        .deal-dessert-select {
+            padding: 7px 10px;
+            border-radius: 9px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: rgba(0, 24, 9, 0.95);
+            color: var(--pure-white);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .btn-add-cart {
@@ -1171,8 +1229,87 @@
         <!-- SEPARATE DEALS SECTION -->
         <section class="deals-standalone-section" id="dealsSection">
             <h2 class="menu-section-heading" style="margin-top: 0;"><i class="fa-solid fa-tags"></i> Deals</h2>
-            <div class="deals-placeholder-box">
-                Deals — hier werden später Ihre Deals angezeigt.
+
+            <div class="deals-grid">
+                <!-- Deal 1: Combo Biryani -->
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top">
+                        <span class="deal-offer-title">Combo Deal: Chicken Biryani (Full) + Raita + Kheer or Gulab Jamun</span>
+                        <span class="deal-offer-price">16,00 €</span>
+                    </div>
+                    <p class="deal-offer-items">Inklusive Full Chicken Biryani, Raita und wahlweise Kheer oder Gulab Jamun.</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal1Dessert">
+                            <option value="Kheer">Kheer</option>
+                            <option value="Gulab Jamun">Gulab Jamun</option>
+                        </select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('Combo Deal: Chicken Biryani (Full) + Raita', 'deal1Dessert', 16.00)">+ Cart</button>
+                    </div>
+                </div>
+
+                <!-- Deal 2: Chicken Tikka Roll -->
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top">
+                        <span class="deal-offer-title">Deal Roll: Chicken Tikka Roll + Kheer or Gulab Jamun</span>
+                        <span class="deal-offer-price">8,00 €</span>
+                    </div>
+                    <p class="deal-offer-items">Chicken Tikka Roll mit wahlweise Kheer oder Gulab Jamun.</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal2Dessert">
+                            <option value="Kheer">Kheer</option>
+                            <option value="Gulab Jamun">Gulab Jamun</option>
+                        </select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('Deal Roll: Chicken Tikka Roll', 'deal2Dessert', 8.00)">+ Cart</button>
+                    </div>
+                </div>
+
+                <!-- Deal 3: Chicken Chutney Roll -->
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top">
+                        <span class="deal-offer-title">Deal Roll: Chicken Chutney Roll + Kheer or Gulab Jamun</span>
+                        <span class="deal-offer-price">8,00 €</span>
+                    </div>
+                    <p class="deal-offer-items">Chicken Chutney Roll mit wahlweise Kheer oder Gulab Jamun.</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal3Dessert">
+                            <option value="Kheer">Kheer</option>
+                            <option value="Gulab Jamun">Gulab Jamun</option>
+                        </select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('Deal Roll: Chicken Chutney Roll', 'deal3Dessert', 8.00)">+ Cart</button>
+                    </div>
+                </div>
+
+                <!-- Deal 4: Chicken Fajita Roll -->
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top">
+                        <span class="deal-offer-title">Deal Roll: Chicken Fajita Roll + Kheer or Gulab Jamun</span>
+                        <span class="deal-offer-price">8,00 €</span>
+                    </div>
+                    <p class="deal-offer-items">Chicken Fajita Roll mit wahlweise Kheer oder Gulab Jamun.</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal4Dessert">
+                            <option value="Kheer">Kheer</option>
+                            <option value="Gulab Jamun">Gulab Jamun</option>
+                        </select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('Deal Roll: Chicken Fajita Roll', 'deal4Dessert', 8.00)">+ Cart</button>
+                    </div>
+                </div>
+
+                <!-- Deal 5: Shami Kebab -->
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top">
+                        <span class="deal-offer-title">Shami Kebab (2 pcs) + Raita + Kheer or Gulab Jamun</span>
+                        <span class="deal-offer-price">9,00 €</span>
+                    </div>
+                    <p class="deal-offer-items">2 Stück Shami Kebab mit Raita und wahlweise Kheer oder Gulab Jamun.</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal5Dessert">
+                            <option value="Kheer">Kheer</option>
+                            <option value="Gulab Jamun">Gulab Jamun</option>
+                        </select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('Shami Kebab (2 pcs) + Raita', 'deal5Dessert', 9.00)">+ Cart</button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1276,7 +1413,6 @@
                 }
             }
 
-            // Launch party pops & fireworks across the 6-second welcome
             createPartyBurst(window.innerWidth * 0.2, window.innerHeight * 0.35, 65);
             createPartyBurst(window.innerWidth * 0.8, window.innerHeight * 0.35, 65);
             createPartyBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 70);
@@ -1321,7 +1457,6 @@
             }
             animate();
 
-            // Close welcome popup window after 6 seconds
             setTimeout(function() {
                 overlay.classList.add('hide');
                 clearInterval(burstTimer);
@@ -1350,13 +1485,13 @@
             goToPromoSlide(currentPromoSlide + 1);
         }, 10000);
 
-        /* Ordering Cutoff Rules after Closing Time (same day after 00:00 -> "today 11:00am"):
+        /* Ordering Cutoff Rules after Closing Time:
            - Mon to Fri (days 1..5): 00:00 - 09:59 orders blocked -> "Next delivery will be possible today 11:00am"
            - Sat to Sun (days 6, 0): 02:00 - 09:59 orders blocked -> "Next delivery will be possible today 11:00am"
         */
         function getOrderingStatus() {
             var now = new Date();
-            var day = now.getDay(); // 0 = Sun, 1 = Mon, ..., 5 = Fri, 6 = Sat
+            var day = now.getDay();
             var hours = now.getHours();
             var isWeekend = (day === 0 || day === 6);
 
@@ -1442,6 +1577,19 @@
             if (getOrderingStatus().closed) return;
             var parts = document.getElementById('gulabSizeSelect').value.split('|');
             addSingleItem('Gulab Jamun (' + parts[0] + ')', parseFloat(parts[1]));
+        }
+
+        function addDealSelection(baseTitle, selectId, price) {
+            if (getOrderingStatus().closed) return;
+            var dessert = document.getElementById(selectId).value;
+            var fullTitle = baseTitle + ' + ' + dessert;
+            addToCart({
+                id: 'deal-' + fullTitle,
+                title: fullTitle,
+                details: 'Dessert: ' + dessert,
+                price: price
+            });
+            openCartDrawer();
         }
 
         function addSingleItem(name, price) {
