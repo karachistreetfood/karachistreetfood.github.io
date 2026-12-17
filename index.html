@@ -32,6 +32,98 @@
             top: 0 !important;
         }
 
+        /* Grand 6-Second Welcome Fireworks, Party Pop & Popup Window */
+        .welcome-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0, 64, 26, 0.78) 0%, rgba(0, 18, 7, 0.92) 100%);
+            backdrop-filter: blur(6px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+            overflow: hidden;
+        }
+
+        .welcome-overlay.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #fireworksCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .welcome-popup-window {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 48px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, rgba(0, 48, 20, 0.96), rgba(0, 20, 8, 0.98));
+            border: 2px solid var(--accent-gold);
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.75),
+                0 0 45px rgba(212, 175, 55, 0.45),
+                inset 0 0 24px rgba(212, 175, 55, 0.14);
+            animation: grandPopupEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            max-width: 92vw;
+        }
+
+        .welcome-badge-top {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.18);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: var(--accent-gold);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .welcome-popup-window .welcome-pop-emojis {
+            font-size: 3.1rem;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            display: block;
+            animation: popBounce 1.4s ease-in-out infinite;
+        }
+
+        .welcome-popup-window h2 {
+            font-size: clamp(2rem, 5.5vw, 3.1rem);
+            font-weight: 800;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .welcome-popup-window p {
+            font-size: 1.02rem;
+            color: rgba(255, 255, 255, 0.92);
+            font-weight: 600;
+        }
+
+        @keyframes grandPopupEnter {
+            0% { transform: scale(0.45) translateY(24px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        @keyframes popBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
         /* Fixed watermark that stays in place while page scrolls */
         .page-fixed-watermark {
             position: fixed;
@@ -134,9 +226,7 @@
             z-index: 200;
         }
 
-        .drawer-backdrop.open {
-            display: block;
-        }
+        .drawer-backdrop.open { display: block; }
 
         .left-menu-drawer {
             position: fixed;
@@ -153,9 +243,7 @@
             transition: left 0.3s ease;
         }
 
-        .left-menu-drawer.open {
-            left: 0;
-        }
+        .left-menu-drawer.open { left: 0; }
 
         .drawer-header {
             display: flex;
@@ -204,9 +292,7 @@
             margin-bottom: 18px;
         }
 
-        .drawer-category {
-            margin-bottom: 18px;
-        }
+        .drawer-category { margin-bottom: 18px; }
 
         .drawer-category-title {
             color: var(--accent-gold);
@@ -219,10 +305,7 @@
             gap: 8px;
         }
 
-        .drawer-items {
-            list-style: none;
-            padding-left: 4px;
-        }
+        .drawer-items { list-style: none; padding-left: 4px; }
 
         .drawer-item-row {
             display: flex;
@@ -234,15 +317,9 @@
             font-size: 0.88rem;
         }
 
-        .drawer-item-row:last-child {
-            border-bottom: none;
-        }
+        .drawer-item-row:last-child { border-bottom: none; }
 
-        .drawer-item-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
+        .drawer-item-info { display: flex; flex-direction: column; gap: 2px; }
 
         .drawer-item-price {
             color: var(--accent-gold);
@@ -262,10 +339,7 @@
             white-space: nowrap;
         }
 
-        .mini-cart-btn:hover {
-            background: var(--accent-gold);
-            color: var(--text-dark);
-        }
+        .mini-cart-btn:hover { background: var(--accent-gold); color: var(--text-dark); }
 
         .container { max-width: 1180px; margin: 0 auto; padding: 24px 22px 60px; width: 100%; }
 
@@ -279,13 +353,9 @@
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
         }
 
-        .timeline-showcase img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
+        .timeline-showcase img { width: 100%; height: auto; display: block; }
 
-        /* Slow Left-to-Right Sliding Price Banner */
+        /* Ultra-Smooth Slow Left-to-Right Sliding Price Banner */
         .promo-slider-wrapper {
             position: relative;
             overflow: hidden;
@@ -299,7 +369,8 @@
         .promo-slider-track {
             display: flex;
             width: 200%;
-            transition: transform 1.4s ease-in-out;
+            transition: transform 3.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
         }
 
         .promo-slide {
@@ -320,10 +391,7 @@
             font-size: 1rem;
         }
 
-        .promo-slide-left i {
-            color: var(--accent-gold);
-            font-size: 1.2rem;
-        }
+        .promo-slide-left i { color: var(--accent-gold); font-size: 1.2rem; }
 
         .promo-price-pill {
             background: var(--accent-gold);
@@ -348,6 +416,7 @@
             border: none;
             background: rgba(255, 255, 255, 0.35);
             cursor: pointer;
+            transition: width 0.8s ease, background-color 0.8s ease;
         }
 
         .promo-dot.active {
@@ -356,7 +425,7 @@
             border-radius: 999px;
         }
 
-        /* Delivery Closed / Next Delivery Display */
+        /* Delivery Closed / Today 11:00am Display */
         .closed-order-banner {
             display: none;
             background: rgba(140, 20, 20, 0.92);
@@ -373,9 +442,7 @@
             text-align: center;
         }
 
-        .closed-order-banner.active {
-            display: flex;
-        }
+        .closed-order-banner.active { display: flex; }
 
         /* Delivery & Opening Info Bar */
         .delivery-info-bar {
@@ -392,16 +459,8 @@
             font-size: 0.9rem;
         }
 
-        .info-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 700;
-        }
-
-        .info-pill i {
-            color: var(--accent-gold);
-        }
+        .info-pill { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+        .info-pill i { color: var(--accent-gold); }
 
         .info-pill.highlight {
             background: var(--accent-gold);
@@ -411,9 +470,7 @@
             font-weight: 800;
         }
 
-        .info-pill.highlight i {
-            color: var(--text-dark);
-        }
+        .info-pill.highlight i { color: var(--text-dark); }
 
         /* Section Titles */
         .menu-section-heading {
@@ -436,13 +493,8 @@
             margin-bottom: 14px;
         }
 
-        @media (min-width: 640px) {
-            .product-showcase-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (min-width: 1024px) {
-            .product-showcase-grid { grid-template-columns: repeat(3, 1fr); }
-        }
+        @media (min-width: 640px) { .product-showcase-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .product-showcase-grid { grid-template-columns: repeat(3, 1fr); } }
 
         .product-photo-card {
             background: rgba(0, 24, 9, 0.72);
@@ -456,10 +508,7 @@
             transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
-        .product-photo-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent-gold);
-        }
+        .product-photo-card:hover { transform: translateY(-4px); border-color: var(--accent-gold); }
 
         .product-photo-card img {
             width: 100%;
@@ -484,24 +533,9 @@
             gap: 10px;
         }
 
-        .product-photo-title {
-            font-weight: 800;
-            font-size: 1.04rem;
-            color: var(--pure-white);
-        }
-
-        .product-price-tag {
-            font-size: 0.98rem;
-            font-weight: 800;
-            color: var(--accent-gold);
-            white-space: nowrap;
-        }
-
-        .product-desc {
-            font-size: 0.85rem;
-            line-height: 1.45;
-            color: rgba(255, 255, 255, 0.84);
-        }
+        .product-photo-title { font-weight: 800; font-size: 1.04rem; color: var(--pure-white); }
+        .product-price-tag { font-size: 0.98rem; font-weight: 800; color: var(--accent-gold); white-space: nowrap; }
+        .product-desc { font-size: 0.85rem; line-height: 1.45; color: rgba(255, 255, 255, 0.84); }
 
         .variant-select {
             width: 100%;
@@ -575,24 +609,11 @@
             color: rgba(255, 255, 255, 0.88);
         }
 
-        .allergy-note-box strong {
-            color: var(--accent-gold);
-            display: block;
-            margin-bottom: 4px;
-        }
+        .allergy-note-box strong { color: var(--accent-gold); display: block; margin-bottom: 4px; }
 
         /* Cart Drawer & Checkout */
-        .cart-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            z-index: 300;
-        }
-
-        .cart-backdrop.open {
-            display: block;
-        }
+        .cart-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 300; }
+        .cart-backdrop.open { display: block; }
 
         .cart-drawer {
             position: fixed;
@@ -609,9 +630,7 @@
             transition: right 0.3s ease;
         }
 
-        .cart-drawer.open {
-            right: 0;
-        }
+        .cart-drawer.open { right: 0; }
 
         .cart-header {
             display: flex;
@@ -622,11 +641,7 @@
             margin-bottom: 16px;
         }
 
-        .cart-header h3 {
-            color: var(--accent-gold);
-            font-size: 1.25rem;
-            font-weight: 800;
-        }
+        .cart-header h3 { color: var(--accent-gold); font-size: 1.25rem; font-weight: 800; }
 
         .close-cart-btn {
             background: rgba(255, 255, 255, 0.1);
@@ -638,13 +653,7 @@
             cursor: pointer;
         }
 
-        .cart-items-scroll {
-            flex: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .cart-items-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
 
         .cart-item-card {
             background: rgba(0, 0, 0, 0.3);
@@ -653,29 +662,10 @@
             padding: 12px;
         }
 
-        .cart-item-title {
-            font-weight: 800;
-            font-size: 0.94rem;
-            margin-bottom: 4px;
-        }
-
-        .cart-item-sub {
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 8px;
-        }
-
-        .cart-item-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .qty-box {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .cart-item-title { font-weight: 800; font-size: 0.94rem; margin-bottom: 4px; }
+        .cart-item-sub { font-size: 0.8rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 8px; }
+        .cart-item-controls { display: flex; justify-content: space-between; align-items: center; }
+        .qty-box { display: inline-flex; align-items: center; gap: 8px; }
 
         .qty-btn {
             background: rgba(255, 255, 255, 0.14);
@@ -688,14 +678,7 @@
             cursor: pointer;
         }
 
-        .remove-btn {
-            background: transparent;
-            border: none;
-            color: #ff7b7b;
-            cursor: pointer;
-            font-size: 0.84rem;
-            font-weight: 700;
-        }
+        .remove-btn { background: transparent; border: none; color: #ff7b7b; cursor: pointer; font-size: 0.84rem; font-weight: 700; }
 
         .cart-footer {
             border-top: 1px solid rgba(212, 175, 55, 0.35);
@@ -731,9 +714,7 @@
             margin-bottom: 12px;
         }
 
-        .checkout-box.open {
-            display: block;
-        }
+        .checkout-box.open { display: block; }
 
         .checkout-input {
             width: 100%;
@@ -782,9 +763,7 @@
             margin-top: 10px;
         }
 
-        .order-success-msg.show {
-            display: block;
-        }
+        .order-success-msg.show { display: block; }
 
         footer {
             margin-top: auto; padding: 22px; background: rgba(0, 24, 9, 0.94);
@@ -793,14 +772,21 @@
             line-height: 1.6;
         }
 
-        footer a {
-            color: var(--accent-gold);
-            text-decoration: none;
-            font-weight: 700;
-        }
+        footer a { color: var(--accent-gold); text-decoration: none; font-weight: 700; }
     </style>
 </head>
 <body>
+
+    <!-- Grand 6-Second Welcome Fireworks + Party Pop + Popup Window -->
+    <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-label="Welcome to KSF">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="welcome-popup-window">
+            <span class="welcome-badge-top">Grand Welcome</span>
+            <span class="welcome-pop-emojis">🎉🎆🥳✨</span>
+            <h2>Welcome to KSF</h2>
+            <p>Karachi Street Food — Rinteln</p>
+        </div>
+    </div>
 
     <div class="page-fixed-watermark" aria-hidden="true"></div>
 
@@ -980,7 +966,7 @@
             <img src="timeline.pic" alt="Karachi Street Food Timeline">
         </div>
 
-        <!-- Slow Left-to-Right Sliding Banner: Delivery Price -> Combo Deal Price -->
+        <!-- Ultra-Smooth Slow Left-to-Right Sliding Banner: Delivery Price -> Combo Deal Price -->
         <div class="promo-slider-wrapper" aria-label="Angebote Slider">
             <div class="promo-slider-track" id="promoSliderTrack">
                 <div class="promo-slide">
@@ -1004,10 +990,10 @@
             </div>
         </div>
 
-        <!-- Closed Order Display (after closing hours) -->
+        <!-- Closed Order Display (after closing time -> Next delivery will be possible today 11:00am) -->
         <div class="closed-order-banner" id="closedOrderBanner" role="alert">
             <i class="fa-regular fa-clock"></i>
-            <span id="closedOrderMessage">Next delivery will be possible next day 11:00am</span>
+            <span id="closedOrderMessage">Next delivery will be possible today 11:00am</span>
         </div>
 
         <!-- Delivery & Opening Info Bar -->
@@ -1251,10 +1237,105 @@
     </footer>
 
     <script type="text/javascript">
+        /* Grand 6-Second Welcome Fireworks & Party Pop Animation */
+        (function startWelcomeFireworks() {
+            var overlay = document.getElementById('welcomeOverlay');
+            var canvas = document.getElementById('fireworksCanvas');
+            if (!overlay || !canvas) return;
+
+            var ctx = canvas.getContext('2d');
+            var particles = [];
+            var colors = ['#D4AF37', '#FFD700', '#FFFFFF', '#25D366', '#FF6B6B', '#4ECDC4', '#FF9F1C'];
+            var animId = null;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            function createPartyBurst(x, y, count) {
+                var total = count || 55;
+                for (var i = 0; i < total; i++) {
+                    var angle = (Math.PI * 2 * i) / total + (Math.random() * 0.25);
+                    var speed = 2.5 + Math.random() * 6.5;
+                    particles.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 1.2,
+                        alpha: 1,
+                        size: 3 + Math.random() * 4.5,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        decay: 0.009 + Math.random() * 0.011,
+                        isConfetti: Math.random() > 0.45,
+                        rot: Math.random() * Math.PI * 2,
+                        vRot: (Math.random() - 0.5) * 0.2
+                    });
+                }
+            }
+
+            // Launch party pops & fireworks across the 6-second welcome
+            createPartyBurst(window.innerWidth * 0.2, window.innerHeight * 0.35, 65);
+            createPartyBurst(window.innerWidth * 0.8, window.innerHeight * 0.35, 65);
+            createPartyBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 70);
+
+            var burstTimer = setInterval(function() {
+                createPartyBurst(
+                    window.innerWidth * (0.12 + Math.random() * 0.76),
+                    window.innerHeight * (0.15 + Math.random() * 0.55),
+                    52
+                );
+            }, 600);
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (var i = particles.length - 1; i >= 0; i--) {
+                    var p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.07;
+                    p.vx *= 0.992;
+                    p.rot += p.vRot;
+                    p.alpha -= p.decay;
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    if (p.isConfetti) {
+                        ctx.fillRect(-p.size, -p.size / 2, p.size * 2, p.size);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size * 0.75, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+                animId = requestAnimationFrame(animate);
+            }
+            animate();
+
+            // Close welcome popup window after 6 seconds
+            setTimeout(function() {
+                overlay.classList.add('hide');
+                clearInterval(burstTimer);
+                setTimeout(function() {
+                    if (animId) cancelAnimationFrame(animId);
+                    overlay.remove();
+                }, 950);
+            }, 6000);
+        })();
+
         var cart = [];
         var currentPromoSlide = 0;
 
-        /* Slow Left-to-Right Promo Slider: Delivery Price -> Combo Deal Price */
+        /* Ultra-Smooth Slow Left-to-Right Promo Slider: Delivery Price <-> Combo Deal Price */
         function goToPromoSlide(index) {
             currentPromoSlide = index % 2;
             var track = document.getElementById('promoSliderTrack');
@@ -1267,11 +1348,11 @@
 
         setInterval(function() {
             goToPromoSlide(currentPromoSlide + 1);
-        }, 7500);
+        }, 10000);
 
-        /* Ordering Cutoff Rules after Closing Time:
-           - Mon to Fri (days 1..5): after 00:00 (00:00 - 09:59) orders blocked -> "Next delivery will be possible next day 11:00am"
-           - Sat to Sun (days 6, 0): after 02:00 (02:00 - 09:59) orders blocked -> "Next delivery will be possible next day 11:00am"
+        /* Ordering Cutoff Rules after Closing Time (same day after 00:00 -> "today 11:00am"):
+           - Mon to Fri (days 1..5): 00:00 - 09:59 orders blocked -> "Next delivery will be possible today 11:00am"
+           - Sat to Sun (days 6, 0): 02:00 - 09:59 orders blocked -> "Next delivery will be possible today 11:00am"
         */
         function getOrderingStatus() {
             var now = new Date();
@@ -1283,14 +1364,14 @@
                 if (hours >= 0 && hours < 10) {
                     return {
                         closed: true,
-                        message: 'Next delivery will be possible next day 11:00am'
+                        message: 'Next delivery will be possible today 11:00am'
                     };
                 }
             } else {
                 if (hours >= 2 && hours < 10) {
                     return {
                         closed: true,
-                        message: 'Next delivery will be possible next day 11:00am'
+                        message: 'Next delivery will be possible today 11:00am'
                     };
                 }
             }
