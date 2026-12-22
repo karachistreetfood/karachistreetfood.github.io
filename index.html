@@ -60,6 +60,55 @@
         @keyframes grandPopupEnter { 0% { transform: scale(0.45) translateY(24px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
         @keyframes popBounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 
+        /* Opening Soon Slideshow Overlay (after Welcome Fireworks) */
+        .opening-soon-overlay {
+            display: none; position: fixed; inset: 0;
+            background: radial-gradient(circle at center, rgba(0, 48, 20, 0.94) 0%, rgba(0, 14, 6, 0.98) 100%);
+            backdrop-filter: blur(8px); z-index: 9990;
+            align-items: center; justify-content: center; padding: 20px;
+            opacity: 0; transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .opening-soon-overlay.show { display: flex; opacity: 1; }
+        .opening-soon-overlay.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+        .opening-soon-card {
+            width: min(640px, 95vw); border-radius: 26px; overflow: hidden;
+            background: linear-gradient(145deg, rgba(0, 44, 18, 0.98), rgba(0, 18, 7, 0.99));
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 28px 75px rgba(0, 0, 0, 0.8), 0 0 45px rgba(212, 175, 55, 0.35);
+            padding: 28px 26px 24px; text-align: center; position: relative;
+        }
+        .opening-soon-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(212, 175, 55, 0.18); border: 1px solid var(--accent-gold);
+            color: var(--accent-gold); padding: 6px 16px; border-radius: 999px;
+            font-size: 0.82rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .opening-soon-viewport { overflow: hidden; border-radius: 18px; border: 1px solid var(--glass-border); background: rgba(0, 24, 9, 0.75); }
+        .opening-soon-track { display: flex; width: 300%; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+        .opening-soon-slide {
+            width: calc(100% / 3); flex: 0 0 calc(100% / 3);
+            padding: 30px 22px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+        }
+        .opening-soon-slide h2 { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 800; color: var(--accent-gold); letter-spacing: 1px; }
+        .opening-soon-slide h3 { font-size: 1.15rem; font-weight: 800; color: var(--pure-white); }
+        .opening-soon-slide p { font-size: 0.96rem; color: rgba(255, 255, 255, 0.88); max-width: 480px; line-height: 1.5; }
+        .opening-soon-controls {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; margin-top: 18px; flex-wrap: wrap;
+        }
+        .opening-nav-group { display: inline-flex; align-items: center; gap: 8px; }
+        .opening-btn {
+            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--pure-white); padding: 9px 14px; border-radius: 12px;
+            font-weight: 800; font-size: 0.86rem; cursor: pointer;
+        }
+        .opening-btn:hover { background: var(--accent-gold); color: var(--text-dark); }
+        .opening-btn.primary { background: var(--accent-gold); color: var(--text-dark); border-color: var(--accent-gold); }
+        .opening-dots { display: inline-flex; gap: 8px; }
+        .opening-dot { width: 10px; height: 10px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.35); cursor: pointer; }
+        .opening-dot.active { background: var(--accent-gold); width: 24px; border-radius: 999px; }
+
         .page-fixed-watermark {
             position: fixed; inset: 0;
             background: url("watermark.logo.png") center center no-repeat;
@@ -368,6 +417,44 @@
         </div>
     </div>
 
+    <!-- Opening Soon Slideshow (Shown immediately after Welcome Fireworks) -->
+    <div class="opening-soon-overlay" id="openingSoonSlideshow" role="dialog" aria-modal="true" aria-label="Opening Soon Slideshow">
+        <div class="opening-soon-card">
+            <span class="opening-soon-pill"><i class="fa-solid fa-sparkles"></i> Karachi Street Food — Rinteln</span>
+            <div class="opening-soon-viewport">
+                <div class="opening-soon-track" id="openingSoonTrack">
+                    <div class="opening-soon-slide">
+                        <h2>Opening Soon</h2>
+                        <h3>Authentisches Street Food in Rinteln</h3>
+                        <p>Frisch zubereitetes Biryani, Rolls, Beilagen und Desserts — bald live für Sie.</p>
+                    </div>
+                    <div class="opening-soon-slide">
+                        <h2>Opening Soon</h2>
+                        <h3>Deals #101–#105</h3>
+                        <p>Combo Biryani, Roll Deals und Shami Kebab mit wahlweise Kheer oder Gulab Jamun.</p>
+                    </div>
+                    <div class="opening-soon-slide">
+                        <h2>Opening Soon</h2>
+                        <h3>Kostenlose Lieferung im Stadtgebiet Rinteln</h3>
+                        <p>Mindestbestellwert 15,00 € &bull; WhatsApp: +49 176 39234033</p>
+                    </div>
+                </div>
+            </div>
+            <div class="opening-soon-controls">
+                <div class="opening-nav-group">
+                    <button type="button" class="opening-btn" onclick="prevOpeningSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="opening-dots" id="openingDots">
+                        <button type="button" class="opening-dot active" aria-label="Opening slide 1" onclick="goToOpeningSlide(0)"></button>
+                        <button type="button" class="opening-dot" aria-label="Opening slide 2" onclick="goToOpeningSlide(1)"></button>
+                        <button type="button" class="opening-dot" aria-label="Opening slide 3" onclick="goToOpeningSlide(2)"></button>
+                    </div>
+                    <button type="button" class="opening-btn" onclick="nextOpeningSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <button type="button" class="opening-btn primary" onclick="closeOpeningSoonSlideshow()">Zum Menü / Skip</button>
+            </div>
+        </div>
+    </div>
+
     <div class="page-fixed-watermark" aria-hidden="true"></div>
 
     <!-- Login & Registration Modal -->
@@ -389,7 +476,7 @@
             <form id="registerForm" style="display: none;" onsubmit="handleRegisterSubmit(event)">
                 <input type="text" class="auth-field" id="regFullName" placeholder="Vollständiger Name (Vor- &amp; Nachname)" required>
                 <input type="email" class="auth-field" id="regEmail" placeholder="Gültige E-Mail-Adresse" required>
-                <input type="tel" class="auth-field" id="regPhone" placeholder="Telefonnummer (z. B. +49 151 ...)" required>
+                <input type="tel" class="auth-field" id="regPhone" placeholder="Telefonnummer (z. B. +49 176 ...)" required>
                 <input type="text" class="auth-field" id="regAddress" placeholder="Lieferadresse in Rinteln (Straße, Hausnummer)" required>
                 <input type="password" class="auth-field" id="regPassword" placeholder="Passwort (mind. 6 Zeichen)" minlength="6" required>
                 <button type="submit" class="auth-submit-btn"><i class="fa-solid fa-user-plus"></i> Konto erstellen &amp; einloggen</button>
@@ -585,8 +672,8 @@
         <section class="services-standalone-section" id="servicesSection">
             <h2 class="menu-section-heading" style="margin-top: 0;"><i class="fa-solid fa-concierge-bell"></i> Services</h2>
             <div class="services-grid">
-                <div class="service-offer-card"><span class="service-offer-title">Party Services</span><p class="service-offer-desc">Catering und Street-Food-Pakete für Partys, Feiern und Zusammenkünfte in Rinteln und Umgebung — individuell auf Gästezahl und Wünsche abgestimmt.</p><a class="btn-service-wa" href="https://wa.me/4915168684746?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Party%20Services%20erfahren." target="_blank"><i class="fa-brands fa-whatsapp"></i> Party Service anfragen</a></div>
-                <div class="service-offer-card"><span class="service-offer-title">Birthday Services</span><p class="service-offer-desc">Spezielle Angebote und Catering für Geburtstage — mit Biryani, Rolls, Beilagen und Desserts nach Vereinbarung.</p><a class="btn-service-wa" href="https://wa.me/4915168684746?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Birthday%20Services%20erfahren." target="_blank"><i class="fa-brands fa-whatsapp"></i> Birthday Service anfragen</a></div>
+                <div class="service-offer-card"><span class="service-offer-title">Party Services</span><p class="service-offer-desc">Catering und Street-Food-Pakete für Partys, Feiern und Zusammenkünfte in Rinteln und Umgebung — individuell auf Gästezahl und Wünsche abgestimmt.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Party%20Services%20erfahren." target="_blank"><i class="fa-brands fa-whatsapp"></i> Party Service anfragen</a></div>
+                <div class="service-offer-card"><span class="service-offer-title">Birthday Services</span><p class="service-offer-desc">Spezielle Angebote und Catering für Geburtstage — mit Biryani, Rolls, Beilagen und Desserts nach Vereinbarung.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Birthday%20Services%20erfahren." target="_blank"><i class="fa-brands fa-whatsapp"></i> Birthday Service anfragen</a></div>
             </div>
         </section>
 
@@ -653,21 +740,56 @@
                 <button type="button" class="btn-pay-now order-action-btn" onclick="submitOrderPayment()"><i class="fa-solid fa-lock"></i> Jetzt bezahlen &amp; bestellen</button>
             </div>
             <button type="button" class="btn-pay-now order-action-btn" onclick="toggleCheckoutBox()"><i class="fa-solid fa-credit-card"></i> Zur Bezahlung</button>
-            <button type="button" class="btn-wa-cart order-action-btn" onclick="sendCartViaWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Bestellung per WhatsApp (+49 151 68684746)</button>
+            <button type="button" class="btn-wa-cart order-action-btn" onclick="sendCartViaWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Bestellung per WhatsApp (+49 176 39234033)</button>
             <div class="order-success-msg" id="orderSuccessMsg"></div>
         </div>
     </aside>
 
     <footer>
         <p><strong>Karachi Street Food</strong> — So–Do: 10:00 - 00:00 Uhr | Fr–Sa: 10:00 - 02:00 Uhr | Mindestbestellwert 15 € | Kostenlose Lieferung nur Stadtgebiet Rinteln</p>
-        <p>WhatsApp: <a href="https://wa.me/4915168684746" target="_blank">+49 151 68684746</a> &bull; &copy; 2026 Karachi Street Food</p>
+        <p>WhatsApp: <a href="https://wa.me/4917639234033" target="_blank">+49 176 39234033</a> &bull; &copy; 2026 Karachi Street Food</p>
     </footer>
 
     <script>
-        /* Welcome Fireworks (6s) */
+        /* Opening Soon Slideshow Controls */
+        var openingIdx = 0, openingSlideCount = 3, openingTimer = null, openingStarted = false;
+        function goToOpeningSlide(i) {
+            openingIdx = ((i % openingSlideCount) + openingSlideCount) % openingSlideCount;
+            var track = document.getElementById('openingSoonTrack');
+            if (track) track.style.transform = 'translateX(-' + (openingIdx * (100 / openingSlideCount)) + '%)';
+            document.querySelectorAll('#openingDots .opening-dot').forEach(function(dot, idx) {
+                dot.classList.toggle('active', idx === openingIdx);
+            });
+        }
+        function nextOpeningSlide() { goToOpeningSlide(openingIdx + 1); }
+        function prevOpeningSlide() { goToOpeningSlide(openingIdx - 1); }
+        function closeOpeningSoonSlideshow() {
+            var el = document.getElementById('openingSoonSlideshow');
+            if (!el) return;
+            clearInterval(openingTimer);
+            el.classList.add('hide');
+            setTimeout(function() { el.classList.remove('show'); }, 650);
+        }
+        function startOpeningSoonSlideshow() {
+            if (openingStarted) return;
+            openingStarted = true;
+            var el = document.getElementById('openingSoonSlideshow');
+            if (!el) return;
+            goToOpeningSlide(0);
+            el.classList.add('show');
+            openingTimer = setInterval(function() {
+                if (openingIdx < openingSlideCount - 1) {
+                    nextOpeningSlide();
+                } else {
+                    closeOpeningSoonSlideshow();
+                }
+            }, 2600);
+        }
+
+        /* Welcome Fireworks (6s) -> Opening Soon Slideshow */
         (function() {
             var overlay = document.getElementById('welcomeOverlay'), canvas = document.getElementById('fireworksCanvas');
-            if (!overlay || !canvas) return;
+            if (!overlay || !canvas) { startOpeningSoonSlideshow(); return; }
             var ctx = canvas.getContext('2d'), particles = [], colors = ['#D4AF37', '#FFD700', '#FFFFFF', '#25D366', '#FF6B6B', '#4ECDC4'];
             function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
             resize(); window.addEventListener('resize', resize);
@@ -691,7 +813,12 @@
                 id = requestAnimationFrame(loop);
             }
             loop();
-            setTimeout(function() { overlay.classList.add('hide'); clearInterval(t); setTimeout(function() { cancelAnimationFrame(id); overlay.remove(); }, 950); }, 6000);
+            setTimeout(function() {
+                overlay.classList.add('hide');
+                clearInterval(t);
+                startOpeningSoonSlideshow();
+                setTimeout(function() { cancelAnimationFrame(id); overlay.remove(); }, 950);
+            }, 6000);
         })();
 
         /* 5-Star Feedback System (starts at 5.0/5) */
@@ -842,7 +969,7 @@
             if (getOrderingStatus().closed || !cart.length || !requireAuth()) return;
             var sum = 0, lines = cart.map(function(c) { var s = c.price * c.qty; sum += s; return c.qty + 'x ' + c.title + ' - ' + euro(s); });
             var text = 'Bestellung Karachi Street Food:\nKunde: ' + currentUser.fullName + ' | Tel: ' + currentUser.phone + ' | Adresse: ' + currentUser.address + '\n' + lines.join('\n') + '\nGesamt: ' + euro(sum);
-            window.open('https://wa.me/4915168684746?text=' + encodeURIComponent(text), '_blank');
+            window.open('https://wa.me/4917639234033?text=' + encodeURIComponent(text), '_blank');
         }
 
         /* Translate */
@@ -855,7 +982,7 @@
             document.getElementById('langMenu').classList.remove('show');
         }
         window.addEventListener('click', function(e) { if (!e.target.closest('.lang-dropdown-container')) document.getElementById('langMenu').classList.remove('show'); });
-        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeMenuDrawer(); closeCartDrawer(); closeAuthModal(); } });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeMenuDrawer(); closeCartDrawer(); closeAuthModal(); closeOpeningSoonSlideshow(); } });
 
         try { setSessionUser(JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')); } catch (e) { setSessionUser(null); }
         renderFeedback(); renderCart(); applySchedule(); setInterval(applySchedule, 60000);
