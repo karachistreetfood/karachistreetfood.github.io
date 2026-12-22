@@ -426,12 +426,12 @@
                     <div class="opening-soon-slide">
                         <h2>Opening Soon</h2>
                         <h3>Authentisches Street Food in Rinteln</h3>
-                        <p>Frisch zubereitetes Biryani (Small 400gm &amp; Big 700gm), Rolls, Beilagen und Desserts — bald live für Sie.</p>
+                        <p>Frisch zubereitetes Biryani (Small 400gm &amp; Big 700gm), Rolls, Beilagen, Drinks und Desserts — bald live für Sie.</p>
                     </div>
                     <div class="opening-soon-slide">
                         <h2>Opening Soon</h2>
                         <h3>Deals #101–#105</h3>
-                        <p>Combo Biryani (Big 700gm), Roll Deals und Shami Kebab mit wahlweise Kheer oder Gulab Jamun.</p>
+                        <p>Combo Biryani (Big 700gm) + Coca-Cola (17,75 €), Roll Deals und Shami Kebab mit wahlweise Kheer oder Gulab Jamun.</p>
                     </div>
                     <div class="opening-soon-slide">
                         <h2>Opening Soon</h2>
@@ -530,6 +530,13 @@
         </div>
 
         <div class="drawer-category">
+            <div class="drawer-category-title"><i class="fa-solid fa-bottle-water"></i> Drinks / Getränke</div>
+            <ul class="drawer-items">
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#11 Coca-Cola Can (330ml) inkl. Pfand</span><span class="drawer-item-price">2,25 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#11 Coca-Cola Can (330ml, inkl. Pfand)', 2.25)">+ Cart</button></li>
+            </ul>
+        </div>
+
+        <div class="drawer-category">
             <div class="drawer-category-title"><i class="fa-solid fa-ice-cream"></i> Desserts / Nachspeisen</div>
             <ul class="drawer-items">
                 <li class="drawer-item-row"><div class="drawer-item-info"><span>#09 Kheer — Klein</span><span class="drawer-item-price">3,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#09 Kheer (Klein)', 3.00)">+ Cart</button></li>
@@ -585,8 +592,8 @@
                     <span class="promo-price-pill">Kostenlos (ab 15,00 €)</span>
                 </div>
                 <div class="promo-slide">
-                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#101 Combo Deal: Big Chicken Biryani (700gm) + Raita + Kheer or Gulab Jamun</span></div>
-                    <span class="promo-price-pill">16,00 €</span>
+                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#101 Combo Deal: Big Chicken Biryani (700gm) + Raita + Coca-Cola (330ml, inkl. Pfand) + Kheer or Gulab Jamun</span></div>
+                    <span class="promo-price-pill">17,75 €</span>
                 </div>
                 <div class="promo-slide">
                     <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#102 Deal Roll: Chicken Tikka Roll + Kheer or Gulab Jamun</span></div>
@@ -622,7 +629,7 @@
 
         <div class="delivery-info-bar">
             <span class="info-pill"><i class="fa-regular fa-clock"></i> So–Do: 10:00 - 00:00 Uhr | Fr–Sa: 10:00 - 02:00 Uhr</span>
-            <span class="info-pill highlight"><i class="fa-solid fa-basket-shopping"></i> Mindestbestellwert 15 €</span>
+            <span class="info-pill highlight"><i class="fa-solid fa-basket-shopping"></i> Mindestbestellwert 15,00 €</span>
             <span class="info-pill"><i class="fa-solid fa-truck-fast"></i> Kostenlose Lieferung nur Stadtgebiet Rinteln</span>
         </div>
 
@@ -649,6 +656,19 @@
             <div class="product-photo-card"><img src="shamikabab.pic.png.jpeg" alt="#08 Shami Kebab"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#08 Shami Kebab (2 Stk.)</span><span class="product-price-tag">4,50 €</span></div><p class="product-desc">Würzige Bratlinge aus Rindfleisch, Kichererbsenlinsen &amp; traditionellen Gewürzen</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#08 Shami Kebab (2 Stk.)', 4.50)">+ Cart</button></div></div></div>
         </div>
 
+        <!-- DRINKS -->
+        <h2 class="menu-section-heading" id="drinksSection"><i class="fa-solid fa-bottle-water"></i> Drinks / Getränke</h2>
+        <div class="product-showcase-grid">
+            <div class="product-photo-card">
+                <img src="coca cola.jpeg" alt="#11 Coca-Cola Can (330ml)">
+                <div class="product-card-body">
+                    <div class="product-title-row"><span class="product-photo-title">#11 Coca-Cola Can (330ml)</span><span class="product-price-tag">2,25 €</span></div>
+                    <p class="product-desc">Dose 330ml, inkl. Pfand</p>
+                    <div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#11 Coca-Cola Can (330ml, inkl. Pfand)', 2.25)">+ Cart</button></div>
+                </div>
+            </div>
+        </div>
+
         <!-- DESSERTS -->
         <h2 class="menu-section-heading"><i class="fa-solid fa-ice-cream"></i> Desserts / Nachspeisen</h2>
         <div class="product-showcase-grid">
@@ -660,7 +680,7 @@
         <section class="deals-standalone-section" id="dealsSection">
             <h2 class="menu-section-heading" style="margin-top: 0;"><i class="fa-solid fa-tags"></i> Deals (#101–#105)</h2>
             <div class="deals-grid">
-                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#101 Combo Deal: Big Chicken Biryani (700gm) + Raita + Kheer or Gulab Jamun</span><span class="deal-offer-price">16,00 €</span></div><p class="deal-offer-items">Inklusive Big Chicken Biryani (700gm), Raita und wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal1Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#101 Combo Deal: Big Chicken Biryani (700gm) + Raita', 'deal1Dessert', 16.00)">+ Cart</button></div></div>
+                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#101 Combo Deal: Big Chicken Biryani (700gm) + Raita + Coca-Cola (330ml, inkl. Pfand) + Kheer or Gulab Jamun</span><span class="deal-offer-price">17,75 €</span></div><p class="deal-offer-items">Inklusive Big Chicken Biryani (700gm), Raita, Coca-Cola Can (330ml, inkl. Pfand) und wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal1Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#101 Combo Deal: Big Chicken Biryani (700gm) + Raita + Coca-Cola (330ml, inkl. Pfand)', 'deal1Dessert', 17.75)">+ Cart</button></div></div>
                 <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#102 Deal Roll: Chicken Tikka Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Tikka Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal2Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#102 Deal Roll: Chicken Tikka Roll', 'deal2Dessert', 8.00)">+ Cart</button></div></div>
                 <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#103 Deal Roll: Chicken Chutney Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Chutney Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal3Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#103 Deal Roll: Chicken Chutney Roll', 'deal3Dessert', 8.00)">+ Cart</button></div></div>
                 <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#104 Deal Roll: Chicken Fajita Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Fajita Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal4Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#104 Deal Roll: Chicken Fajita Roll', 'deal4Dessert', 8.00)">+ Cart</button></div></div>
@@ -673,7 +693,7 @@
             <h2 class="menu-section-heading" style="margin-top: 0;"><i class="fa-solid fa-concierge-bell"></i> Services</h2>
             <div class="services-grid">
                 <div class="service-offer-card"><span class="service-offer-title">Party Services</span><p class="service-offer-desc">Catering und Street-Food-Pakete für Partys, Feiern und Zusammenkünfte in Rinteln und Umgebung — individuell auf Gästezahl und Wünsche abgestimmt.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Party%20Services%20erfahren." target="_blank"><i class="fa-brands fa-whatsapp"></i> Party Service anfragen</a></div>
-                <div class="service-offer-card"><span class="service-offer-title">Birthday Services</span><p class="service-offer-desc">Spezielle Angebote und Catering für Geburtstage — mit Biryani (Small 400gm &amp; Big 700gm), Rolls, Beilagen und Desserts nach Vereinbarung.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Birthday%20Services%20erfahren." target="_blank"><i class="fa-brands fa-whatsapp"></i> Birthday Service anfragen</a></div>
+                <div class="service-offer-card"><span class="service-offer-title">Birthday Services</span><p class="service-offer-desc">Spezielle Angebote und Catering für Geburtstage — mit Biryani (Small 400gm &amp; Big 700gm), Rolls, Beilagen, Drinks und Desserts nach Vereinbarung.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Birthday%20Services%20erfahren." target="_blank"><i class="fa-brands fa-whatsapp"></i> Birthday Service anfragen</a></div>
             </div>
         </section>
 
@@ -746,7 +766,7 @@
     </aside>
 
     <footer>
-        <p><strong>Karachi Street Food</strong> — So–Do: 10:00 - 00:00 Uhr | Fr–Sa: 10:00 - 02:00 Uhr | Mindestbestellwert 15 € | Kostenlose Lieferung nur Stadtgebiet Rinteln</p>
+        <p><strong>Karachi Street Food</strong> — So–Do: 10:00 - 00:00 Uhr | Fr–Sa: 10:00 - 02:00 Uhr | Mindestbestellwert 15,00 € | Kostenlose Lieferung nur Stadtgebiet Rinteln</p>
         <p>WhatsApp: <a href="https://wa.me/4917639234033" target="_blank">+49 176 39234033</a> &bull; &copy; 2026 Karachi Street Food</p>
     </footer>
 
