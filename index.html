@@ -310,7 +310,7 @@
         }
         .product-photo-footer { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 6px; }
 
-        .deals-standalone-section, .services-standalone-section, .feedback-standalone-section {
+        .deals-standalone-section, .services-standalone-section, .feedback-standalone-section, .social-qr-section {
             background: rgba(0, 24, 9, 0.78); border: 1px solid var(--glass-border);
             border-radius: 18px; padding: 20px; margin-top: 28px;
         }
@@ -328,6 +328,10 @@
         .deal-selectors-stack { display: flex; flex-direction: column; gap: 8px; }
         .deal-offer-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 6px; flex-wrap: wrap; }
         .deal-dessert-select { padding: 7px 10px; border-radius: 9px; border: 1px solid rgba(212, 175, 55, 0.5); background: rgba(0, 24, 9, 0.95); color: var(--pure-white); font-size: 0.84rem; font-weight: 700; flex: 1; min-width: 140px; }
+
+        .social-qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 12px; }
+        .social-qr-card { background: rgba(0, 36, 14, 0.85); border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 14px; padding: 14px; text-align: center; }
+        .social-qr-img { width: 130px; height: 130px; object-fit: contain; background: #fff; padding: 6px; border-radius: 10px; margin: 0 auto 10px; display: block; }
 
         .btn-service-wa {
             margin-top: auto; align-self: flex-start; background: #25D366; color: #ffffff;
@@ -526,7 +530,7 @@
             <div class="drawer-category-title"><i class="fa-solid fa-mortar-pestle"></i> Beilagen / Sides</div>
             <ul class="drawer-items">
                 <li class="drawer-item-row"><div class="drawer-item-info"><span>#07 Raita</span><span class="drawer-item-price">2,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#07 Raita', 2.00)">+ Cart</button></li>
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#08 Shami Kebab (2 Stk.)</span><span class="drawer-item-price">4,50 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#08 Shami Kebab (2 Stk.)', 4.50)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#08 Shami Kebab (2 Stk.)</span><span class="drawer-item-price">5,50 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#08 Shami Kebab (2 Stk.)', 5.50)">+ Cart</button></li>
             </ul>
         </div>
 
@@ -585,7 +589,7 @@
     <main class="container">
         <div class="timeline-showcase"><img src="timeline.pic" alt="Karachi Street Food Timeline"></div>
 
-        <!-- Promo Slider: Delivery + All Deals (#101-#106) 1 by 1 -->
+        <!-- Promo Slider: Delivery + All Deals (#101-#106, #106 & #102 swapped) 1 by 1 -->
         <div class="promo-slider-wrapper" aria-label="Deals Slideshow">
             <div class="promo-slider-track" id="promoSliderTrack">
                 <div class="promo-slide">
@@ -597,8 +601,8 @@
                     <span class="promo-price-pill">17,75 €</span>
                 </div>
                 <div class="promo-slide">
-                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#102 Deal Roll: Chicken Tikka Roll + Kheer or Gulab Jamun</span></div>
-                    <span class="promo-price-pill">8,00 €</span>
+                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#106 Roll Combo Deal: 2 Rolls + Kheer oder Gulab Jamun + Coca-Cola (330ml, inkl. Pfand)</span></div>
+                    <span class="promo-price-pill">17,25 €</span>
                 </div>
                 <div class="promo-slide">
                     <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#103 Deal Roll: Chicken Chutney Roll + Kheer or Gulab Jamun</span></div>
@@ -613,18 +617,18 @@
                     <span class="promo-price-pill">9,00 €</span>
                 </div>
                 <div class="promo-slide">
-                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#106 Roll Combo Deal: 2 Rolls + Kheer oder Gulab Jamun + Coca-Cola (330ml, inkl. Pfand)</span></div>
-                    <span class="promo-price-pill">17,25 €</span>
+                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#102 Deal Roll: Chicken Tikka Roll + Kheer or Gulab Jamun</span></div>
+                    <span class="promo-price-pill">8,00 €</span>
                 </div>
             </div>
             <div class="promo-dots" id="promoDots">
                 <button type="button" class="promo-dot active" aria-label="Slide 1: Delivery" onclick="goToPromoSlide(0)"></button>
                 <button type="button" class="promo-dot" aria-label="Slide 2: Deal #101" onclick="goToPromoSlide(1)"></button>
-                <button type="button" class="promo-dot" aria-label="Slide 3: Deal #102" onclick="goToPromoSlide(2)"></button>
+                <button type="button" class="promo-dot" aria-label="Slide 3: Deal #106" onclick="goToPromoSlide(2)"></button>
                 <button type="button" class="promo-dot" aria-label="Slide 4: Deal #103" onclick="goToPromoSlide(3)"></button>
                 <button type="button" class="promo-dot" aria-label="Slide 5: Deal #104" onclick="goToPromoSlide(4)"></button>
                 <button type="button" class="promo-dot" aria-label="Slide 6: Deal #105" onclick="goToPromoSlide(5)"></button>
-                <button type="button" class="promo-dot" aria-label="Slide 7: Deal #106" onclick="goToPromoSlide(6)"></button>
+                <button type="button" class="promo-dot" aria-label="Slide 7: Deal #102" onclick="goToPromoSlide(6)"></button>
             </div>
         </div>
 
@@ -659,7 +663,7 @@
         <h2 class="menu-section-heading"><i class="fa-solid fa-mortar-pestle"></i> Beilagen / Sides</h2>
         <div class="product-showcase-grid">
             <div class="product-photo-card"><img src="Raita.pic.png.jpeg" alt="#07 Raita"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#07 Raita</span><span class="product-price-tag">2,00 €</span></div><p class="product-desc">Joghurt-Dip mit Minze, Koriander &amp; Kreuzkümmel</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#07 Raita', 2.00)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="shamikabab.pic.png.jpeg" alt="#08 Shami Kebab"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#08 Shami Kebab (2 Stk.)</span><span class="product-price-tag">4,50 €</span></div><p class="product-desc">Würzige Bratlinge aus Rindfleisch, Kichererbsenlinsen &amp; traditionellen Gewürzen</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#08 Shami Kebab (2 Stk.)', 4.50)">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="shamikabab.pic.png.jpeg" alt="#08 Shami Kebab"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#08 Shami Kebab (2 Stk.)</span><span class="product-price-tag">5,50 €</span></div><p class="product-desc">Würzige Bratlinge aus Rindfleisch, Kichererbsenlinsen &amp; traditionellen Gewürzen</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#08 Shami Kebab (2 Stk.)', 5.50)">+ Cart</button></div></div></div>
         </div>
 
         <!-- DRINKS -->
@@ -682,15 +686,11 @@
             <div class="product-photo-card"><img src="Gulabjamon.pic.png" alt="#11 Gulab Jamun"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#11 Gulab Jamun</span><span class="product-price-tag" id="gulabPriceLabel">ab 3,00 €</span></div><p class="product-desc">Frittierte Milchbällchen in Rosenwasser-Kardamom-Sirup</p><select class="variant-select" id="gulabSizeSelect" onchange="updateGulabPrice()"><option value="2 Stk.|3.00">2 Stk. — 3,00 €</option><option value="5 Stk.|4.00">5 Stk. — 4,00 €</option></select><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSelectedGulab()">+ Cart</button></div></div></div>
         </div>
 
-        <!-- DEALS (#101 - #106) -->
+        <!-- DEALS (#101 - #106, #106 & #102 swapped) -->
         <section class="deals-standalone-section" id="dealsSection">
             <h2 class="menu-section-heading" style="margin-top: 0;"><i class="fa-solid fa-tags"></i> Deals (#101–#106)</h2>
             <div class="deals-grid">
                 <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#101 Combo Deal: Big Chicken Biryani (700gm) + Raita + Coca-Cola (330ml, inkl. Pfand) + Kheer or Gulab Jamun</span><span class="deal-offer-price">17,75 €</span></div><p class="deal-offer-items">Inklusive Big Chicken Biryani (700gm), Raita, Coca-Cola Can (330ml, inkl. Pfand) und wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal1Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#101 Combo Deal: Big Chicken Biryani (700gm) + Raita + Coca-Cola (330ml, inkl. Pfand)', 'deal1Dessert', 17.75)">+ Cart</button></div></div>
-                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#102 Deal Roll: Chicken Tikka Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Tikka Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal2Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#102 Deal Roll: Chicken Tikka Roll', 'deal2Dessert', 8.00)">+ Cart</button></div></div>
-                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#103 Deal Roll: Chicken Chutney Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Chutney Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal3Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#103 Deal Roll: Chicken Chutney Roll', 'deal3Dessert', 8.00)">+ Cart</button></div></div>
-                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#104 Deal Roll: Chicken Fajita Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Fajita Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal4Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#104 Deal Roll: Chicken Fajita Roll', 'deal4Dessert', 8.00)">+ Cart</button></div></div>
-                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#105 Shami Kebab (2 pcs) + Raita + Kheer or Gulab Jamun</span><span class="deal-offer-price">9,00 €</span></div><p class="deal-offer-items">2 Stück Shami Kebab mit Raita und wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal5Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#105 Shami Kebab (2 pcs) + Raita', 'deal5Dessert', 9.00)">+ Cart</button></div></div>
                 <div class="deal-offer-card">
                     <div class="deal-offer-top">
                         <span class="deal-offer-title">#106 Roll Combo Deal: 2 Rolls + Kheer oder Gulab Jamun + Coca-Cola (330ml, inkl. Pfand)</span>
@@ -717,6 +717,10 @@
                         <button type="button" class="btn-add-cart order-action-btn" onclick="addRollComboDeal()">+ Cart</button>
                     </div>
                 </div>
+                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#103 Deal Roll: Chicken Chutney Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Chutney Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal3Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#103 Deal Roll: Chicken Chutney Roll', 'deal3Dessert', 8.00)">+ Cart</button></div></div>
+                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#104 Deal Roll: Chicken Fajita Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Fajita Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal4Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#104 Deal Roll: Chicken Fajita Roll', 'deal4Dessert', 8.00)">+ Cart</button></div></div>
+                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#105 Shami Kebab (2 pcs) + Raita + Kheer or Gulab Jamun</span><span class="deal-offer-price">9,00 €</span></div><p class="deal-offer-items">2 Stück Shami Kebab mit Raita und wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal5Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#105 Shami Kebab (2 pcs) + Raita', 'deal5Dessert', 9.00)">+ Cart</button></div></div>
+                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#102 Deal Roll: Chicken Tikka Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Tikka Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal2Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#102 Deal Roll: Chicken Tikka Roll', 'deal2Dessert', 8.00)">+ Cart</button></div></div>
             </div>
         </section>
 
@@ -758,6 +762,33 @@
             </form>
 
             <div class="feedback-list" id="feedbackListContainer"></div>
+        </section>
+
+        <!-- SOCIAL MEDIA & QR CODES -->
+        <section class="social-qr-section" id="socialSection">
+            <h2 class="menu-section-heading" style="margin-top: 0; justify-content: center;">
+                <i class="fa-solid fa-qrcode"></i> Social Media &amp; QR Codes
+            </h2>
+            <div class="social-qr-grid">
+                <div class="social-qr-card">
+                    <img src="tiktok-qr.png" alt="TikTok QR Code" class="social-qr-img">
+                    <a href="https://www.tiktok.com/@YOUR_HANDLE" target="_blank" rel="noopener" class="btn-nav" style="justify-content: center; width: 100%;">
+                        <i class="fa-brands fa-tiktok"></i> TikTok
+                    </a>
+                </div>
+                <div class="social-qr-card">
+                    <img src="insta-qr.png" alt="Instagram QR Code" class="social-qr-img">
+                    <a href="https://www.instagram.com/YOUR_HANDLE" target="_blank" rel="noopener" class="btn-nav" style="justify-content: center; width: 100%;">
+                        <i class="fa-brands fa-instagram"></i> Instagram
+                    </a>
+                </div>
+                <div class="social-qr-card">
+                    <img src="fb-qr.png" alt="Facebook QR Code" class="social-qr-img">
+                    <a href="https://www.facebook.com/YOUR_PAGE" target="_blank" rel="noopener" class="btn-nav" style="justify-content: center; width: 100%;">
+                        <i class="fa-brands fa-facebook"></i> Facebook
+                    </a>
+                </div>
+            </div>
         </section>
 
         <div class="allergy-note-box">
