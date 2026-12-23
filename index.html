@@ -60,7 +60,7 @@
         @keyframes grandPopupEnter { 0% { transform: scale(0.45) translateY(24px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
         @keyframes popBounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 
-        /* Opening Soon Slideshow Overlay (after Welcome Fireworks) */
+        /* Opening Soon Slideshow Overlay */
         .opening-soon-overlay {
             display: none; position: fixed; inset: 0;
             background: radial-gradient(circle at center, rgba(0, 48, 20, 0.94) 0%, rgba(0, 14, 6, 0.98) 100%);
@@ -165,16 +165,26 @@
         .lang-option:hover { background: var(--accent-gold); color: var(--text-dark); }
         #google_translate_element, .goog-te-banner-frame, .goog-te-gadget { display: none !important; }
 
-        /* Auth Modal */
-        .auth-modal-backdrop {
+        /* Auth & Legal Modals */
+        .auth-modal-backdrop, .legal-modal-backdrop {
             display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
             backdrop-filter: blur(4px); z-index: 500; align-items: center; justify-content: center; padding: 18px;
         }
-        .auth-modal-backdrop.open { display: flex; }
+        .auth-modal-backdrop.open, .legal-modal-backdrop.open { display: flex; }
         .auth-modal-card {
             width: min(440px, 96vw); background: #00240E; border: 1.5px solid var(--accent-gold);
             border-radius: 20px; padding: 24px 22px; box-shadow: 0 24px 55px rgba(0, 0, 0, 0.75);
         }
+        .legal-modal-card {
+            width: min(760px, 96vw); max-height: 85vh; overflow-y: auto;
+            background: #00240E; border: 1.5px solid var(--accent-gold);
+            border-radius: 20px; padding: 26px 24px; box-shadow: 0 24px 55px rgba(0, 0, 0, 0.8);
+            color: rgba(255, 255, 255, 0.92); line-height: 1.65;
+        }
+        .legal-modal-card h1, .legal-modal-card h2 { color: var(--accent-gold); margin: 14px 0 6px; }
+        .legal-modal-card h1 { margin-top: 0; font-size: 1.45rem; }
+        .legal-modal-card h2 { font-size: 1.1rem; }
+        .legal-modal-card p { margin-bottom: 10px; font-size: 0.92rem; }
         .auth-modal-header {
             display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(212, 175, 55, 0.3);
@@ -245,7 +255,7 @@
         .timeline-showcase { margin: 0 auto 18px; border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); background: rgba(0, 24, 9, 0.45); }
         .timeline-showcase img { width: 100%; height: auto; display: block; }
 
-        /* 7-Slide Promo Slider (Delivery + #101-#106) */
+        /* 7-Slide Promo Slider */
         .promo-slider-wrapper {
             position: relative; overflow: hidden; border-radius: 16px;
             border: 1px solid var(--accent-gold); background: rgba(0, 24, 9, 0.86); margin-bottom: 18px;
@@ -407,7 +417,9 @@
         .order-success-msg.show { display: block; }
 
         footer { margin-top: auto; padding: 22px; background: rgba(0, 24, 9, 0.94); border-top: 1px solid rgba(212, 175, 55, 0.25); text-align: center; font-size: 0.85rem; color: rgba(255,255,255,0.82); line-height: 1.6; }
-        footer a { color: var(--accent-gold); text-decoration: none; font-weight: 700; }
+        footer a { color: var(--accent-gold); text-decoration: none; font-weight: 700; cursor: pointer; }
+        footer a:hover { text-decoration: underline; }
+        .footer-legal-links { margin-top: 6px; display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
     </style>
 </head>
 <body>
@@ -423,7 +435,7 @@
         </div>
     </div>
 
-    <!-- Opening Soon Slideshow (Shown immediately after Welcome Fireworks) -->
+    <!-- Opening Soon Slideshow -->
     <div class="opening-soon-overlay" id="openingSoonSlideshow" role="dialog" aria-modal="true" aria-label="Opening Soon Slideshow">
         <div class="opening-soon-card">
             <span class="opening-soon-pill"><i class="fa-solid fa-sparkles"></i> Karachi Street Food — Rinteln</span>
@@ -488,6 +500,60 @@
                 <button type="submit" class="auth-submit-btn"><i class="fa-solid fa-user-plus"></i> Konto erstellen &amp; einloggen</button>
             </form>
             <div class="auth-feedback" id="authFeedback"></div>
+        </div>
+    </div>
+
+    <!-- Impressum Modal -->
+    <div class="legal-modal-backdrop" id="impressumModal" onclick="closeLegalModal(event, 'impressumModal')">
+        <div class="legal-modal-card" onclick="event.stopPropagation()">
+            <div class="auth-modal-header">
+                <h3><i class="fa-solid fa-scale-balanced"></i> Impressum</h3>
+                <button type="button" class="close-drawer-btn" onclick="closeLegalModal(null, 'impressumModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <h1>Impressum</h1>
+            <p>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz):</p>
+            <p>
+                <strong>Karachi Street Food</strong><br>
+                Inhaber / Verantwortliche Person: Mohsin Alam<br>
+                Danziger Str. 21<br>
+                31737 Rinteln, Deutschland
+            </p>
+            <h2>Kontakt</h2>
+            <p>
+                Telefon / WhatsApp: +49 176 39234033<br>
+                E-Mail: mohsin.empired@outlook.com<br>
+                Website: https://karachistreetfood.de
+            </p>
+            <p><a onclick="closeLegalModal(null, 'impressumModal')">← Zurück zur Startseite</a></p>
+        </div>
+    </div>
+
+    <!-- Datenschutzerklärung Modal -->
+    <div class="legal-modal-backdrop" id="datenschutzModal" onclick="closeLegalModal(event, 'datenschutzModal')">
+        <div class="legal-modal-card" onclick="event.stopPropagation()">
+            <div class="auth-modal-header">
+                <h3><i class="fa-solid fa-shield-halved"></i> Datenschutzerklärung</h3>
+                <button type="button" class="close-drawer-btn" onclick="closeLegalModal(null, 'datenschutzModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <h1>Datenschutzerklärung</h1>
+            <h2>1. Verantwortlicher</h2>
+            <p>
+                Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br>
+                <strong>Karachi Street Food</strong>, Mohsin Alam, Danziger Str. 21, 31737 Rinteln, Telefon: +49 176 39234033, E-Mail: mohsin.empired@outlook.com.
+            </p>
+            <h2>2. Hosting (GitHub Pages)</h2>
+            <p>
+                Diese Website wird über GitHub Pages gehostet. Beim Aufruf der Seite können technisch erforderliche Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt) verarbeitet werden.
+            </p>
+            <h2>3. Kontaktaufnahme per WhatsApp</h2>
+            <p>
+                Wenn Sie uns über WhatsApp (+49 176 39234033) kontaktieren, werden Ihre Angaben zur Bearbeitung Ihrer Anfrage verarbeitet.
+            </p>
+            <h2>4. Zahlungsabwicklung (Stripe / PayPal)</h2>
+            <p>
+                Bei Nutzung von Zahlungslinks (z. B. Stripe oder PayPal) erfolgt die Zahlungsabwicklung direkt über den jeweiligen Zahlungsdienstleister nach dessen Datenschutzbestimmungen.
+            </p>
+            <p><a onclick="closeLegalModal(null, 'datenschutzModal')">← Zurück zur Startseite</a></p>
         </div>
     </div>
 
@@ -590,7 +656,7 @@
     <main class="container">
         <div class="timeline-showcase"><img src="timeline.pic" alt="Karachi Street Food Timeline"></div>
 
-        <!-- Promo Slider: Delivery + All Deals (#101-#106, #106 & #102 swapped) 1 by 1 -->
+        <!-- Promo Slider -->
         <div class="promo-slider-wrapper" aria-label="Deals Slideshow">
             <div class="promo-slider-track" id="promoSliderTrack">
                 <div class="promo-slide">
@@ -687,7 +753,7 @@
             <div class="product-photo-card"><img src="Gulabjamon.pic.png" alt="#11 Gulab Jamun"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#11 Gulab Jamun</span><span class="product-price-tag" id="gulabPriceLabel">ab 3,00 €</span></div><p class="product-desc">Frittierte Milchbällchen in Rosenwasser-Kardamom-Sirup</p><select class="variant-select" id="gulabSizeSelect" onchange="updateGulabPrice()"><option value="2 Stk.|3.00">2 Stk. — 3,00 €</option><option value="5 Stk.|4.00">5 Stk. — 4,00 €</option></select><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSelectedGulab()">+ Cart</button></div></div></div>
         </div>
 
-        <!-- DEALS (#101 - #106, #106 & #102 swapped) -->
+        <!-- DEALS -->
         <section class="deals-standalone-section" id="dealsSection">
             <h2 class="menu-section-heading" style="margin-top: 0;"><i class="fa-solid fa-tags"></i> Deals (#101–#106)</h2>
             <div class="deals-grid">
@@ -828,6 +894,10 @@
     <footer>
         <p><strong>Karachi Street Food</strong> — So–Do: 10:00 - 00:00 Uhr | Fr–Sa: 10:00 - 02:00 Uhr | Mindestbestellwert 15,00 € | Kostenlose Lieferung nur Stadtgebiet Rinteln</p>
         <p>WhatsApp: <a href="https://wa.me/4917639234033" target="_blank" rel="noopener">+49 176 39234033</a> &bull; &copy; 2026 Karachi Street Food</p>
+        <div class="footer-legal-links">
+            <a onclick="openLegalModal('impressumModal')">Impressum</a>
+            <a onclick="openLegalModal('datenschutzModal')">Datenschutzerklärung</a>
+        </div>
     </footer>
 
     <script>
@@ -837,6 +907,17 @@
             return String(str || '').replace(/[&<>"']/g, function(m) {
                 return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
             });
+        }
+
+        /* Legal Modals */
+        function openLegalModal(id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.add('open');
+        }
+        function closeLegalModal(e, id) {
+            if (e && e.target !== e.currentTarget) return;
+            var el = document.getElementById(id);
+            if (el) el.classList.remove('open');
         }
 
         /* Opening Soon Slideshow Controls */
@@ -909,7 +990,7 @@
             }, 6000);
         })();
 
-        /* 5-Star Feedback System (starts at 5.0/5) */
+        /* 5-Star Feedback System */
         var FEEDBACK_KEY = 'ksf_feedback_v1', selectedStars = 5;
         function loadFeedback() {
             try { var s = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || 'null'); if (Array.isArray(s) && s.length) return s; } catch (e) {}
@@ -986,7 +1067,7 @@
         }
         function handleHeaderAuthClick() { if (currentUser) setSessionUser(null); else openAuthModal('login'); }
 
-        /* Promo Slider (1 by 1 across all 7 slides) */
+        /* Promo Slider */
         var slideIdx = 0, promoSlideCount = 7;
         function goToPromoSlide(i) {
             slideIdx = ((i % promoSlideCount) + promoSlideCount) % promoSlideCount;
@@ -997,7 +1078,7 @@
         }
         setInterval(function() { goToPromoSlide(slideIdx + 1); }, 4500);
 
-        /* Operating Hours: Sun-Thu 10:00-00:00 | Fri-Sat 10:00-02:00 */
+        /* Operating Hours */
         function getOrderingStatus() {
             var now = new Date(), day = now.getDay(), h = now.getHours(), isFriSat = (day === 5 || day === 6);
             if ((!isFriSat && h >= 0 && h < 10) || (isFriSat && h >= 2 && h < 10)) {
@@ -1088,7 +1169,12 @@
             document.getElementById('langMenu').classList.remove('show');
         }
         window.addEventListener('click', function(e) { if (!e.target.closest('.lang-dropdown-container')) document.getElementById('langMenu').classList.remove('show'); });
-        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeMenuDrawer(); closeCartDrawer(); closeAuthModal(); closeOpeningSoonSlideshow(); } });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeMenuDrawer(); closeCartDrawer(); closeAuthModal(); closeOpeningSoonSlideshow();
+                closeLegalModal(null, 'impressumModal'); closeLegalModal(null, 'datenschutzModal');
+            }
+        });
 
         try { setSessionUser(JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')); } catch (e) { setSessionUser(null); }
         renderFeedback(); renderCart(); applySchedule(); setInterval(applySchedule, 60000);
