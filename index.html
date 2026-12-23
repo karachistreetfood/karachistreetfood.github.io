@@ -400,6 +400,7 @@
         .checkout-box { display: none; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--accent-gold); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
         .checkout-box.open { display: block; }
         .checkout-input { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.4); background: rgba(0, 24, 9, 0.9); color: var(--pure-white); margin-bottom: 10px; font-size: 0.9rem; }
+        .cod-badge { background: rgba(212, 175, 55, 0.14); border: 1px solid var(--accent-gold); border-radius: 8px; padding: 9px 11px; margin-bottom: 10px; font-size: 0.86rem; font-weight: 800; color: var(--accent-gold); }
         .btn-pay-now { width: 100%; background: var(--accent-gold); color: var(--text-dark); border: none; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 0.94rem; cursor: pointer; margin-bottom: 8px; }
         .btn-wa-cart { width: 100%; background: #25D366; color: #fff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
         .order-success-msg { display: none; background: rgba(37, 211, 102, 0.16); border: 1px solid #25D366; color: #d7ffe6; padding: 12px; border-radius: 10px; font-size: 0.88rem; margin-top: 10px; }
@@ -728,8 +729,8 @@
         <section class="services-standalone-section" id="servicesSection">
             <h2 class="menu-section-heading" style="margin-top: 0;"><i class="fa-solid fa-concierge-bell"></i> Services</h2>
             <div class="services-grid">
-                <div class="service-offer-card"><span class="service-offer-title">Party Services</span><p class="service-offer-desc">Catering und Street-Food-Pakete für Partys, Feiern und Zusammenkünfte in Rinteln und Umgebung — individuell auf Gästezahl und Wünsche abgestimmt.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Party%20Services%20erfahren." target="_blank"><i class="fa-brands fa-whatsapp"></i> Party Service anfragen</a></div>
-                <div class="service-offer-card"><span class="service-offer-title">Birthday Services</span><p class="service-offer-desc">Spezielle Angebote und Catering für Geburtstage — mit Biryani (Small 400gm &amp; Big 700gm), Rolls, Beilagen, Drinks und Desserts nach Vereinbarung.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Birthday%20Services%20erfahren." target="_blank"><i class="fa-brands fa-whatsapp"></i> Birthday Service anfragen</a></div>
+                <div class="service-offer-card"><span class="service-offer-title">Party Services</span><p class="service-offer-desc">Catering und Street-Food-Pakete für Partys, Feiern und Zusammenkünfte in Rinteln und Umgebung — individuell auf Gästezahl und Wünsche abgestimmt.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Party%20Services%20erfahren." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Party Service anfragen</a></div>
+                <div class="service-offer-card"><span class="service-offer-title">Birthday Services</span><p class="service-offer-desc">Spezielle Angebote und Catering für Geburtstage — mit Biryani (Small 400gm &amp; Big 700gm), Rolls, Beilagen, Drinks und Desserts nach Vereinbarung.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Birthday%20Services%20erfahren." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Birthday Service anfragen</a></div>
             </div>
         </section>
 
@@ -797,7 +798,7 @@
         </div>
     </main>
 
-    <!-- Cart Drawer -->
+    <!-- Cart Drawer (Cash on Delivery Only) -->
     <div class="cart-backdrop" id="cartBackdrop" onclick="closeCartDrawer()"></div>
     <aside class="cart-drawer" id="cartDrawer">
         <div class="cart-header">
@@ -815,14 +816,10 @@
             <div class="checkout-box" id="checkoutBox">
                 <input type="text" class="checkout-input" id="customerName" placeholder="Ihr Name">
                 <input type="text" class="checkout-input" id="customerAddress" placeholder="Lieferadresse (Stadtgebiet Rinteln) / Abholung">
-                <select class="checkout-input" id="paymentMethod">
-                    <option value="Barzahlung">Barzahlung</option>
-                    <option value="Karte / Online-Zahlung">Karte / Online-Zahlung</option>
-                    <option value="PayPal">PayPal</option>
-                </select>
-                <button type="button" class="btn-pay-now order-action-btn" onclick="submitOrderPayment()"><i class="fa-solid fa-lock"></i> Jetzt bezahlen &amp; bestellen</button>
+                <div class="cod-badge"><i class="fa-solid fa-money-bill-wave"></i> Zahlung: Cash on Delivery (Barzahlung)</div>
+                <button type="button" class="btn-pay-now order-action-btn" onclick="submitOrderPayment()"><i class="fa-solid fa-check"></i> Bestellung bestätigen (Barzahlung)</button>
             </div>
-            <button type="button" class="btn-pay-now order-action-btn" onclick="toggleCheckoutBox()"><i class="fa-solid fa-credit-card"></i> Zur Bezahlung</button>
+            <button type="button" class="btn-pay-now order-action-btn" onclick="toggleCheckoutBox()"><i class="fa-solid fa-money-bill-wave"></i> Zur Bezahlung (Barzahlung)</button>
             <button type="button" class="btn-wa-cart order-action-btn" onclick="sendCartViaWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Bestellung per WhatsApp (+49 176 39234033)</button>
             <div class="order-success-msg" id="orderSuccessMsg"></div>
         </div>
@@ -830,10 +827,18 @@
 
     <footer>
         <p><strong>Karachi Street Food</strong> — So–Do: 10:00 - 00:00 Uhr | Fr–Sa: 10:00 - 02:00 Uhr | Mindestbestellwert 15,00 € | Kostenlose Lieferung nur Stadtgebiet Rinteln</p>
-        <p>WhatsApp: <a href="https://wa.me/4917639234033" target="_blank">+49 176 39234033</a> &bull; &copy; 2026 Karachi Street Food</p>
+        <p>WhatsApp: <a href="https://wa.me/4917639234033" target="_blank" rel="noopener">+49 176 39234033</a> &bull; &copy; 2026 Karachi Street Food</p>
     </footer>
 
     <script>
+        var PAYMENT_METHOD = 'Cash on Delivery (Barzahlung)';
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, function(m) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+            });
+        }
+
         /* Opening Soon Slideshow Controls */
         var openingIdx = 0, openingSlideCount = 3, openingTimer = null, openingStarted = false;
         function goToOpeningSlide(i) {
@@ -923,7 +928,7 @@
             document.getElementById('avgRatingStars').innerHTML = starsHtml(Math.round(sum / list.length));
             document.getElementById('ratingCountLabel').textContent = list.length + (list.length === 1 ? ' Bewertung (5-Sterne-Start)' : ' Bewertungen');
             document.getElementById('feedbackListContainer').innerHTML = list.map(function(i) {
-                return '<div class="feedback-item-card"><div class="feedback-item-top"><span class="feedback-author">' + i.name + '</span><span class="feedback-stars">' + starsHtml(i.stars) + '</span></div><p class="feedback-comment">' + i.comment + '</p></div>';
+                return '<div class="feedback-item-card"><div class="feedback-item-top"><span class="feedback-author">' + escapeHtml(i.name) + '</span><span class="feedback-stars">' + starsHtml(Number(i.stars || 5)) + '</span></div><p class="feedback-comment">' + escapeHtml(i.comment) + '</p></div>';
             }).join('');
         }
         function handleFeedbackSubmit(e) {
@@ -1051,7 +1056,7 @@
             document.getElementById('cartTotalAmount').textContent = euro(sum);
             document.getElementById('minOrderWarning').innerHTML = (sum > 0 && sum < 15) ? ('Noch <strong>' + euro(15 - sum) + '</strong> bis <strong>15,00 €</strong> Mindestbestellwert.') : (sum >= 15 ? '<i class="fa-solid fa-circle-check"></i> Mindestbestellwert erreicht!' : 'Mindestbestellwert: <strong>15,00 €</strong> (Kostenlose Lieferung nur Stadtgebiet Rinteln)');
             document.getElementById('cartItemsContainer').innerHTML = cart.length ? cart.map(function(c, i) {
-                return '<div class="cart-item-card"><div class="cart-item-title">' + c.title + '</div>' + (c.details ? '<div class="cart-item-sub">' + c.details + '</div>' : '') + '<div class="cart-item-controls"><div class="qty-box"><button type="button" class="qty-btn" onclick="changeQty(' + i + ',-1)">-</button><span>' + c.qty + '</span><button type="button" class="qty-btn" onclick="changeQty(' + i + ',1)">+</button></div><span style="color:var(--accent-gold);font-weight:800;">' + euro(c.price * c.qty) + '</span><button type="button" class="remove-btn" onclick="removeItem(' + i + ')">Löschen</button></div></div>';
+                return '<div class="cart-item-card"><div class="cart-item-title">' + escapeHtml(c.title) + '</div>' + (c.details ? '<div class="cart-item-sub">' + escapeHtml(c.details) + '</div>' : '') + '<div class="cart-item-controls"><div class="qty-box"><button type="button" class="qty-btn" onclick="changeQty(' + i + ',-1)">-</button><span>' + c.qty + '</span><button type="button" class="qty-btn" onclick="changeQty(' + i + ',1)">+</button></div><span style="color:var(--accent-gold);font-weight:800;">' + euro(c.price * c.qty) + '</span><button type="button" class="remove-btn" onclick="removeItem(' + i + ')">Löschen</button></div></div>';
             }).join('') : '<p style="color:rgba(255,255,255,0.75);font-size:0.92rem;">Ihr Cart ist leer.</p>';
         }
         function requireAuth() { if (!currentUser) { openAuthModal('login'); showAuthMsg('error', 'Bitte zuerst einloggen oder registrieren.'); return false; } return true; }
@@ -1059,14 +1064,18 @@
         function submitOrderPayment() {
             if (getOrderingStatus().closed || !cart.length || !requireAuth()) return;
             var msg = document.getElementById('orderSuccessMsg');
-            msg.textContent = 'Vielen Dank, ' + (document.getElementById('customerName').value.trim() || currentUser.fullName) + '! Ihre Bestellung wurde erfasst.';
-            msg.classList.add('show'); cart = []; renderCart();
+            msg.textContent = 'Vielen Dank, ' + (document.getElementById('customerName').value.trim() || currentUser.fullName) + '! Zahlungsart: ' + PAYMENT_METHOD + '. Ihre Bestellung wurde erfasst.';
+            msg.classList.add('show');
+            sendCartViaWhatsApp();
+            cart = []; renderCart();
         }
         function sendCartViaWhatsApp() {
             if (getOrderingStatus().closed || !cart.length || !requireAuth()) return;
             var sum = 0, lines = cart.map(function(c) { var s = c.price * c.qty; sum += s; return c.qty + 'x ' + c.title + ' - ' + euro(s); });
-            var text = 'Bestellung Karachi Street Food:\nKunde: ' + currentUser.fullName + ' | Tel: ' + currentUser.phone + ' | Adresse: ' + currentUser.address + '\n' + lines.join('\n') + '\nGesamt: ' + euro(sum);
-            window.open('https://wa.me/4917639234033?text=' + encodeURIComponent(text), '_blank');
+            var name = document.getElementById('customerName').value.trim() || currentUser.fullName;
+            var addr = document.getElementById('customerAddress').value.trim() || currentUser.address;
+            var text = 'Bestellung Karachi Street Food:\nKunde: ' + name + ' | Tel: ' + currentUser.phone + ' | Adresse: ' + addr + '\nZahlung: ' + PAYMENT_METHOD + '\n' + lines.join('\n') + '\nGesamt: ' + euro(sum);
+            window.open('https://wa.me/4917639234033?text=' + encodeURIComponent(text), '_blank', 'noopener');
         }
 
         /* Translate */
