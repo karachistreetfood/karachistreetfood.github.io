@@ -83,11 +83,65 @@
 
         .container { max-width: 1180px; margin: 0 auto; padding: 24px 22px 60px; width: 100%; }
 
+        /* Timeline Photo Carousel (Right to Left every 5s) */
         .timeline-showcase {
-            margin: 0 auto 18px; border-radius: 18px; overflow: hidden;
-            border: 1px solid var(--glass-border); background: rgba(0, 24, 9, 0.55);
+            position: relative;
+            margin: 0 auto 18px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1.5px solid var(--accent-gold);
+            background: rgba(0, 24, 9, 0.65);
         }
-        .timeline-showcase img { width: 100%; height: auto; display: block; }
+        .timeline-track {
+            display: flex;
+            width: 300%;
+            transform: translateX(0%);
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .timeline-slide {
+            width: 33.3333%;
+            flex: 0 0 33.3333%;
+            position: relative;
+        }
+        .timeline-slide img {
+            width: 100%;
+            max-height: 430px;
+            object-fit: cover;
+            display: block;
+        }
+        .timeline-caption {
+            position: absolute;
+            left: 14px;
+            bottom: 14px;
+            background: rgba(0, 24, 9, 0.88);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+        .timeline-dots {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            display: flex;
+            gap: 8px;
+            z-index: 4;
+        }
+        .timeline-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+        }
+        .timeline-dot.active {
+            background: var(--accent-gold);
+            width: 24px;
+            border-radius: 999px;
+        }
 
         .promo-slider-wrapper {
             position: relative; overflow: hidden; border-radius: 16px;
@@ -279,20 +333,17 @@
         .modal-card { width: min(680px, 95vw); max-height: 85vh; overflow-y: auto; background: #00240E; border: 1.5px solid var(--accent-gold); border-radius: 18px; padding: 22px; line-height: 1.6; }
         .modal-card h2, .modal-card h3 { color: var(--accent-gold); margin-bottom: 8px; }
 
-        .welcome-popup-card {
-            width: min(460px, 95vw);
-            background: linear-gradient(160deg, #003516, #001c0b);
-            border: 2px solid var(--accent-gold);
-            border-radius: 20px;
-            padding: 26px 22px;
+        /* پرانے کوڈ جیسا سادہ Welcome Popup */
+        .welcome-box {
+            width: min(410px, 92vw);
+            background: #00240E;
+            border: 1.5px solid var(--accent-gold);
+            border-radius: 16px;
+            padding: 20px;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
         }
-        .welcome-popup-card img { width: 78px; height: 78px; border-radius: 50%; background: #fff; padding: 5px; object-fit: contain; margin: 0 auto 12px; display: block; border: 2px solid var(--accent-gold); }
-        .welcome-popup-card h2 { color: var(--accent-gold); font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; }
-        .welcome-popup-card p { font-size: 0.96rem; margin-bottom: 14px; color: rgba(255,255,255,0.92); }
-        .welcome-phone-box { background: rgba(212,175,55,0.16); border: 1px solid var(--accent-gold); border-radius: 12px; padding: 10px 14px; font-weight: 800; color: var(--accent-gold); margin-bottom: 16px; font-size: 1.02rem; }
-        .welcome-actions { display: flex; flex-direction: column; gap: 10px; }
+        .welcome-box h3 { color: var(--accent-gold); margin-bottom: 8px; font-size: 1.2rem; }
+        .welcome-box p { font-size: 0.94rem; margin-bottom: 14px; }
 
         .allergy-note-box { margin-top: 28px; padding: 15px 18px; border-radius: 14px; background: rgba(0,24,9,0.78); border: 1px solid var(--glass-border); text-align: center; font-size: 0.86rem; }
         footer { margin-top: auto; padding: 20px; background: rgba(0,24,9,0.96); border-top: 1px solid var(--glass-border); text-align: center; font-size: 0.85rem; }
@@ -302,21 +353,12 @@
 <body>
     <div class="page-fixed-watermark" aria-hidden="true"></div>
 
-    <!-- Welcome Popup -->
+    <!-- پرانے انداز کا سادہ Welcome Popup -->
     <div class="modal-backdrop open" id="welcomeModal" onclick="closeModal(event,'welcomeModal')">
-        <div class="welcome-popup-card" onclick="event.stopPropagation()">
-            <img src="ksf.logo.PNG" alt="Karachi Street Food Logo">
-            <h2>Willkommen bei Karachi Street Food</h2>
-            <p><strong>Wir liefern jetzt!</strong> Frische Biryani- &amp; Rolls-Deals direkt in Rinteln.</p>
-            <div class="welcome-phone-box">
-                <i class="fa-brands fa-whatsapp"></i> Jetzt bestellen: +49176 39234033
-            </div>
-            <div class="welcome-actions">
-                <a class="btn-wa-cart" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20wir%20liefer%20jetzt%20%E2%80%94%20ich%20m%C3%B6chte%20bestellen.">
-                    <i class="fa-brands fa-whatsapp"></i> Jetzt bestellen (+49176 39234033)
-                </a>
-                <button type="button" class="btn-pay-now" onclick="closeModal(null,'welcomeModal')">Speisekarte &amp; Deals ansehen</button>
-            </div>
+        <div class="welcome-box" onclick="event.stopPropagation()">
+            <h3>Karachi Street Food</h3>
+            <p>Wir liefern jetzt — Bestellen: +49176 39234033</p>
+            <button type="button" class="btn-pay-now" onclick="closeModal(null,'welcomeModal')">OK</button>
         </div>
     </div>
 
@@ -337,7 +379,28 @@
     </header>
 
     <main class="container">
-        <div class="timeline-showcase"><img src="timeline.pic" alt="Karachi Street Food Timeline"></div>
+        <!-- Timeline Carousel: biryani.deal.jpeg -> roll.deal.jpeg -> timeline.pic (Right to Left every 5s) -->
+        <div class="timeline-showcase" id="timelineCarousel">
+            <div class="timeline-track" id="timelineTrack">
+                <div class="timeline-slide">
+                    <img src="biryani.deal.jpeg" alt="Biryani Deal" onerror="this.onerror=null;this.src='timeline.pic';">
+                    <span class="timeline-caption">Biryani Deal — Wir liefern jetzt (+49176 39234033)</span>
+                </div>
+                <div class="timeline-slide">
+                    <img src="roll.deal.jpeg" alt="Rolls Deal" onerror="this.onerror=null;this.src='timeline.pic';">
+                    <span class="timeline-caption">Rolls Deal — Wir liefern jetzt (+49176 39234033)</span>
+                </div>
+                <div class="timeline-slide">
+                    <img src="timeline.pic" alt="Karachi Street Food Timeline" onerror="this.onerror=null;this.src='timeline.pic.jpeg';">
+                    <span class="timeline-caption">Karachi Street Food — Rinteln</span>
+                </div>
+            </div>
+            <div class="timeline-dots" id="timelineDots">
+                <button type="button" class="timeline-dot active" onclick="goTimeline(0)" aria-label="Slide 1"></button>
+                <button type="button" class="timeline-dot" onclick="goTimeline(1)" aria-label="Slide 2"></button>
+                <button type="button" class="timeline-dot" onclick="goTimeline(2)" aria-label="Slide 3"></button>
+            </div>
+        </div>
 
         <div class="promo-slider-wrapper">
             <div class="promo-slider-track" id="promoTrack">
@@ -455,7 +518,6 @@
         </div>
     </main>
 
-    <!-- Left Menu & Deals Drawer -->
     <div class="backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
     <aside class="drawer drawer-left" id="leftDrawer">
         <div class="drawer-header"><h3>Speisekarte &amp; Deals</h3><button type="button" class="close-btn" onclick="closeAllDrawers()">X</button></div>
@@ -465,7 +527,6 @@
         <div id="leftDrawerItems"></div>
     </aside>
 
-    <!-- Right Cart Drawer -->
     <aside class="drawer drawer-right" id="rightDrawer">
         <div class="drawer-header"><h3>Warenkorb</h3><button type="button" class="close-btn" onclick="closeAllDrawers()">X</button></div>
         <div class="cart-scroll" id="cartItems"></div>
@@ -530,7 +591,7 @@
             ["#11 Coca-Cola Can (330ml)", 2.25], ["#12 Kheer (Klein)", 3], ["#13 Gulab Jamun (1 Stk.)", 2]
         ];
 
-        let cart = [], promoIdx = 0, stars = 5, currentUser = null;
+        let cart = [], promoIdx = 0, timelineIdx = 0, stars = 5, currentUser = null;
 
         function init() {
             document.getElementById('lockBanner').classList.toggle('active', PRE_OPENING_LOCK);
@@ -554,7 +615,14 @@
 
             renderFeedback();
             renderCart();
+            setInterval(() => goTimeline((timelineIdx + 1) % 3), 5000);
             setInterval(() => goPromo((promoIdx + 1) % 4), 4500);
+        }
+
+        function goTimeline(i) {
+            timelineIdx = i;
+            document.getElementById('timelineTrack').style.transform = `translateX(-${i * 33.3333}%)`;
+            document.querySelectorAll('#timelineDots .timeline-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
         }
 
         function openWelcomePopup() {
