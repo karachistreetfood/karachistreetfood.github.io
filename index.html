@@ -216,11 +216,27 @@
         .product-photo-footer, .deal-offer-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; flex-wrap: wrap; }
 
         .section-box {
+            position: relative;
+            overflow: hidden;
             background: rgba(0, 24, 9, 0.65);
             backdrop-filter: blur(3px);
             border: 1px solid var(--glass-border);
             border-radius: 18px; padding: 20px; margin-top: 28px;
         }
+        .section-box > * { position: relative; z-index: 2; }
+
+        /* ڈیلز ایریا کے درمیان واضح واٹر مارک */
+        .deals-center-watermark {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: url("ksf.logo.PNG") center center no-repeat;
+            background-size: min(340px, 55vw);
+            opacity: 0.34;
+            filter: contrast(1.22) brightness(1.12) drop-shadow(0 0 14px rgba(0, 0, 0, 0.65));
+        }
+
         .deals-banner-callout {
             background: rgba(212, 175, 55, 0.16);
             border: 1px solid var(--accent-gold);
@@ -242,14 +258,14 @@
             align-items: stretch;
         }
         .offer-card {
-            background: rgba(0, 36, 14, 0.82); border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(0, 36, 14, 0.78); border: 1px solid rgba(212, 175, 55, 0.45);
             border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 9px;
         }
         .offer-card.slot-left { grid-column: 1; }
         .offer-card.slot-right { grid-column: 3; }
         .offer-card.featured-deal-111 {
             border: 2px solid var(--accent-gold);
-            background: rgba(0, 52, 20, 0.92);
+            background: rgba(0, 52, 20, 0.88);
         }
         .deal-picker-row {
             display: grid;
@@ -318,6 +334,19 @@
         .backdrop, .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 220; align-items: center; justify-content: center; padding: 16px; }
         .backdrop.open, .modal-backdrop.open { display: flex; }
 
+        /* Fireworks Canvas over Grand Welcome Popup */
+        #fireworksCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 245;
+            display: none;
+        }
+        #fireworksCanvas.active { display: block; }
+        #welcomeModal { z-index: 250; }
+
         .drawer {
             position: fixed; top: 0; width: min(390px, 94vw); height: 100vh;
             background: #00240E; border: 1px solid var(--accent-gold); z-index: 300;
@@ -352,6 +381,7 @@
             border-radius: 16px;
             padding: 20px;
             text-align: center;
+            box-shadow: 0 0 36px rgba(212, 175, 55, 0.35);
         }
         .welcome-box h3 { color: var(--accent-gold); margin-bottom: 8px; font-size: 1.2rem; }
         .welcome-box p { font-size: 0.94rem; margin-bottom: 14px; }
@@ -363,12 +393,13 @@
 </head>
 <body>
     <div class="page-fixed-watermark" aria-hidden="true"></div>
+    <canvas id="fireworksCanvas" class="active"></canvas>
 
-    <div class="modal-backdrop open" id="welcomeModal" onclick="closeModal(event,'welcomeModal')">
+    <div class="modal-backdrop open" id="welcomeModal" onclick="closeWelcomeModal(event)">
         <div class="welcome-box" onclick="event.stopPropagation()">
             <h3>Karachi Street Food</h3>
             <p>Wir liefern jetzt — Bestellen: +49176 39234033</p>
-            <button type="button" class="btn-pay-now" onclick="closeModal(null,'welcomeModal')">OK</button>
+            <button type="button" class="btn-pay-now" onclick="closeWelcomeModal()">OK</button>
         </div>
     </div>
 
@@ -414,7 +445,7 @@
         <div class="promo-slider-wrapper">
             <div class="promo-slider-track" id="promoTrack">
                 <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-truck-fast"></i> Wir liefern jetzt — Bestellen: +49176 39234033</span><span class="promo-price-pill">ab 15,00 €</span></div>
-                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Deal #111: 2x Rolls nach Wahl (Mix &amp; Match)</span><span class="promo-price-pill">12,50 €</span></div>
+                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Deal #111: 2x Rolls + Dessert + Coca-Cola (330ml inkl. Pfand)</span><span class="promo-price-pill">16,75 €</span></div>
                 <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Biryani Deal (#101 Combo Chicken Biryani 700g + Raita + Dessert)</span><span class="promo-price-pill">16,00 €</span></div>
                 <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Rolls Deal (#103–#107 Combo Rollen + Dessert + Cola)</span><span class="promo-price-pill">ab 10,00 €</span></div>
             </div>
@@ -479,41 +510,48 @@
         </div>
 
         <section class="section-box" id="dealsSection">
+            <div class="deals-center-watermark" aria-hidden="true"></div>
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-tags"></i> Combo Deals &amp; Angebote (#101–#111)</h2>
             <div class="deals-banner-callout">
                 <span><i class="fa-solid fa-truck-fast"></i> Wir liefern jetzt — Bestellen: +49176 39234033</span>
                 <a class="btn-service-wa" style="margin-top:0;" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20wir%20liefer%20jetzt%20%E2%80%94%20Bestellung%20%2B49176%2039234033."><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
             </div>
 
-            <!-- Deal #111: Double Rolls Custom Box -->
+            <!-- Deal #111 Special Deal: 1. Roll, 2. Roll, Dessert, Coca-Cola (330ml inkl. Pfand) — 16,75 € -->
             <div class="offer-card featured-deal-111" style="margin-bottom:16px;">
                 <div class="offer-top">
-                    <span>#111 Double Rolls Deal (2 Rollen frei wählbar)</span>
-                    <span class="offer-price">12,50 €</span>
+                    <span>#111 Special Deal (2 Rollen + Dessert + Coca-Cola)</span>
+                    <span class="offer-price">16,75 €</span>
                 </div>
-                <p class="product-desc">Wählen Sie Ihre 2 Lieblingsrollen (Mix &amp; Match) und optional ein Dessert für den Warenkorb.</p>
+                <p class="product-desc">1. Roll + 2. Roll + Dessert + Coca-Cola (330ml inkl. Pfand)</p>
                 <div class="deal-picker-row">
                     <select class="deal-dessert-select" id="deal111Roll1">
-                        <option value="#03 Hähnchen-Tikka-Rolle">Rolle 1: #03 Hähnchen-Tikka-Rolle</option>
-                        <option value="#04 Hähnchen-Chutney-Rolle">Rolle 1: #04 Hähnchen-Chutney-Rolle</option>
-                        <option value="#05 Hähnchen-Fajita-Rolle">Rolle 1: #05 Hähnchen-Fajita-Rolle</option>
-                        <option value="#06 Omelett-Rolle">Rolle 1: #06 Omelett-Rolle</option>
-                        <option value="#07 Chicken Mozzarella Rolle">Rolle 1: #07 Chicken Mozzarella Rolle</option>
+                        <option value="#03 Hähnchen-Tikka-Rolle">1. Roll: #03 Hähnchen-Tikka-Rolle</option>
+                        <option value="#04 Hähnchen-Chutney-Rolle">1. Roll: #04 Hähnchen-Chutney-Rolle</option>
+                        <option value="#05 Hähnchen-Fajita-Rolle">1. Roll: #05 Hähnchen-Fajita-Rolle</option>
+                        <option value="#06 Omelett-Rolle">1. Roll: #06 Omelett-Rolle</option>
+                        <option value="#07 Chicken Mozzarella Rolle">1. Roll: #07 Chicken Mozzarella Rolle</option>
                     </select>
                     <select class="deal-dessert-select" id="deal111Roll2">
-                        <option value="#04 Hähnchen-Chutney-Rolle">Rolle 2: #04 Hähnchen-Chutney-Rolle</option>
-                        <option value="#03 Hähnchen-Tikka-Rolle">Rolle 2: #03 Hähnchen-Tikka-Rolle</option>
-                        <option value="#05 Hähnchen-Fajita-Rolle">Rolle 2: #05 Hähnchen-Fajita-Rolle</option>
-                        <option value="#06 Omelett-Rolle">Rolle 2: #06 Omelett-Rolle</option>
-                        <option value="#07 Chicken Mozzarella Rolle">Rolle 2: #07 Chicken Mozzarella Rolle</option>
+                        <option value="#04 Hähnchen-Chutney-Rolle">2. Roll: #04 Hähnchen-Chutney-Rolle</option>
+                        <option value="#03 Hähnchen-Tikka-Rolle">2. Roll: #03 Hähnchen-Tikka-Rolle</option>
+                        <option value="#05 Hähnchen-Fajita-Rolle">2. Roll: #05 Hähnchen-Fajita-Rolle</option>
+                        <option value="#06 Omelett-Rolle">2. Roll: #06 Omelett-Rolle</option>
+                        <option value="#07 Chicken Mozzarella Rolle">2. Roll: #07 Chicken Mozzarella Rolle</option>
+                    </select>
+                </div>
+                <div class="deal-picker-row">
+                    <select class="deal-dessert-select" id="deal111Dessert">
+                        <option value="Kheer">3. Dessert: Kheer</option>
+                        <option value="Gulab Jamun">3. Dessert: Gulab Jamun</option>
+                    </select>
+                    <select class="deal-dessert-select" id="deal111Drink">
+                        <option value="Coca-Cola (330ml inkl. Pfand)">4. Coca-Cola (330ml inkl. Pfand)</option>
+                        <option value="Coca-Cola Zero (330ml inkl. Pfand)">4. Coca-Cola Zero (330ml inkl. Pfand)</option>
                     </select>
                 </div>
                 <div class="deal-offer-footer">
-                    <select class="deal-dessert-select" id="deal111Extra" style="max-width:260px;margin-bottom:0;">
-                        <option value="Ohne Extra">Ohne Extra</option>
-                        <option value="Mit Kheer">Mit Kheer</option>
-                        <option value="Mit Gulab Jamun">Mit Gulab Jamun</option>
-                    </select>
+                    <span class="offer-price">Preis: 16,75 €</span>
                     <button type="button" class="btn-add-cart order-btn" onclick="addDeal111()">+ Deal #111 in Cart</button>
                 </div>
             </div>
@@ -636,6 +674,81 @@
 
         let cart = [], promoIdx = 0, timelineIdx = 0, stars = 5, currentUser = null;
 
+        /* Fireworks over Grand Welcome Popup */
+        const fwCanvas = document.getElementById('fireworksCanvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let fwParticles = [], fwAnimId = null, fwLaunchTimer = null, fwActive = false;
+
+        function resizeFireworks() {
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+
+        function spawnFireworkBurst() {
+            const colors = ['#D4AF37', '#FFD700', '#FF6B6B', '#4ECDC4', '#FFFFFF', '#FFA500'];
+            const cx = fwCanvas.width * (0.18 + Math.random() * 0.64);
+            const cy = fwCanvas.height * (0.16 + Math.random() * 0.44);
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 36; i++) {
+                const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.15;
+                const speed = 2.2 + Math.random() * 4.5;
+                fwParticles.push({
+                    x: cx, y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: 0.015 + Math.random() * 0.018,
+                    color
+                });
+            }
+        }
+
+        function loopFireworks() {
+            if (!fwActive) return;
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            for (let i = fwParticles.length - 1; i >= 0; i--) {
+                const p = fwParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.06;
+                p.alpha -= p.decay;
+                if (p.alpha <= 0) {
+                    fwParticles.splice(i, 1);
+                    continue;
+                }
+                fwCtx.globalAlpha = Math.max(0, p.alpha);
+                fwCtx.fillStyle = p.color;
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, 2.8, 0, Math.PI * 2);
+                fwCtx.fill();
+            }
+            fwCtx.globalAlpha = 1;
+            fwAnimId = requestAnimationFrame(loopFireworks);
+        }
+
+        function startFireworks() {
+            resizeFireworks();
+            fwActive = true;
+            fwCanvas.classList.add('active');
+            spawnFireworkBurst();
+            setTimeout(spawnFireworkBurst, 350);
+            clearInterval(fwLaunchTimer);
+            fwLaunchTimer = setInterval(spawnFireworkBurst, 950);
+            cancelAnimationFrame(fwAnimId);
+            loopFireworks();
+        }
+
+        function stopFireworks() {
+            fwActive = false;
+            clearInterval(fwLaunchTimer);
+            cancelAnimationFrame(fwAnimId);
+            fwParticles = [];
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            fwCanvas.classList.remove('active');
+        }
+
+        window.addEventListener('resize', resizeFireworks);
+
         function init() {
             document.getElementById('lockBanner').classList.toggle('active', PRE_OPENING_LOCK);
             document.querySelectorAll('.order-btn').forEach(b => b.disabled = PRE_OPENING_LOCK);
@@ -648,7 +761,7 @@
                 return `<div class="offer-card ${slotClass}"><div class="offer-top"><span>${d.title}</span><span class="offer-price">${euro(d.price)}</span></div><p class="product-desc">${d.desc}</p><div class="deal-offer-footer">${sel}<button type="button" class="btn-add-cart order-btn" ${PRE_OPENING_LOCK ? 'disabled' : ''} onclick="addDeal(${i})">+ Cart</button></div></div>`;
             }).join('');
 
-            const deal111DrawerRow = `<div class="drawer-item-row"><div><strong>#111 Double Rolls Deal</strong><br><small style="color:var(--accent-gold)">12,50 € (2 Rollen wählbar)</small></div><a href="#dealsSection" class="mini-cart-btn" onclick="closeAllDrawers()">Wählen</a></div>`;
+            const deal111DrawerRow = `<div class="drawer-item-row"><div><strong>#111 Special Deal</strong><br><small style="color:var(--accent-gold)">16,75 € (2 Rollen + Dessert + Cola)</small></div><a href="#dealsSection" class="mini-cart-btn" onclick="closeAllDrawers()">Wählen</a></div>`;
             document.getElementById('leftDrawerDeals').innerHTML = deal111DrawerRow + DEALS.slice(0, 7).map((d, i) =>
                 `<div class="drawer-item-row"><div><strong>${d.title}</strong><br><small style="color:var(--accent-gold)">${euro(d.price)}</small></div><button type="button" class="mini-cart-btn order-btn" ${PRE_OPENING_LOCK ? 'disabled' : ''} onclick="addDeal(${i})">+ Cart</button></div>`
             ).join('');
@@ -659,6 +772,7 @@
 
             renderFeedback();
             renderCart();
+            startFireworks();
             setInterval(() => goTimeline((timelineIdx + 1) % 3), 5000);
             setInterval(() => goPromo((promoIdx + 1) % 4), 4500);
         }
@@ -667,9 +781,10 @@
             if (PRE_OPENING_LOCK) return;
             const r1 = document.getElementById('deal111Roll1').value;
             const r2 = document.getElementById('deal111Roll2').value;
-            const extra = document.getElementById('deal111Extra').value;
-            const title = `#111 Double Rolls Deal (${r1} + ${r2}${extra !== 'Ohne Extra' ? ' + ' + extra : ''})`;
-            addCart(title, 12.50);
+            const dessert = document.getElementById('deal111Dessert').value;
+            const drink = document.getElementById('deal111Drink').value;
+            const title = `#111 Special Deal (${r1} + ${r2} + ${dessert} + ${drink})`;
+            addCart(title, 16.75);
         }
 
         function goTimeline(i) {
@@ -680,6 +795,14 @@
 
         function openWelcomePopup() {
             document.getElementById('welcomeModal').classList.add('open');
+            startFireworks();
+        }
+
+        function closeWelcomeModal(e) {
+            if (!e || e.target === e.currentTarget) {
+                document.getElementById('welcomeModal').classList.remove('open');
+                stopFireworks();
+            }
         }
 
         function goPromo(i) {
