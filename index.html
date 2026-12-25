@@ -83,7 +83,6 @@
 
         .container { max-width: 1180px; margin: 0 auto; padding: 24px 22px 60px; width: 100%; }
 
-        /* Timeline Photo Carousel (Right to Left every 5s) */
         .timeline-showcase {
             position: relative;
             margin: 0 auto 18px;
@@ -248,6 +247,16 @@
         }
         .offer-card.slot-left { grid-column: 1; }
         .offer-card.slot-right { grid-column: 3; }
+        .offer-card.featured-deal-111 {
+            border: 2px solid var(--accent-gold);
+            background: rgba(0, 52, 20, 0.92);
+        }
+        .deal-picker-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .deal-picker-row .deal-dessert-select { margin-bottom: 0; }
 
         .offer-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; }
         .offer-price { color: var(--accent-gold); white-space: nowrap; }
@@ -286,6 +295,9 @@
             .services-grid,
             .feedback-list,
             .social-qr-grid {
+                grid-template-columns: 1fr;
+            }
+            .deal-picker-row {
                 grid-template-columns: 1fr;
             }
             .product-photo-card.slot-left,
@@ -333,7 +345,6 @@
         .modal-card { width: min(680px, 95vw); max-height: 85vh; overflow-y: auto; background: #00240E; border: 1.5px solid var(--accent-gold); border-radius: 18px; padding: 22px; line-height: 1.6; }
         .modal-card h2, .modal-card h3 { color: var(--accent-gold); margin-bottom: 8px; }
 
-        /* پرانے کوڈ جیسا سادہ Welcome Popup */
         .welcome-box {
             width: min(410px, 92vw);
             background: #00240E;
@@ -353,7 +364,6 @@
 <body>
     <div class="page-fixed-watermark" aria-hidden="true"></div>
 
-    <!-- پرانے انداز کا سادہ Welcome Popup -->
     <div class="modal-backdrop open" id="welcomeModal" onclick="closeModal(event,'welcomeModal')">
         <div class="welcome-box" onclick="event.stopPropagation()">
             <h3>Karachi Street Food</h3>
@@ -379,7 +389,6 @@
     </header>
 
     <main class="container">
-        <!-- Timeline Carousel: biryani.deal.jpeg -> roll.deal.jpeg -> timeline.pic (Right to Left every 5s) -->
         <div class="timeline-showcase" id="timelineCarousel">
             <div class="timeline-track" id="timelineTrack">
                 <div class="timeline-slide">
@@ -405,9 +414,9 @@
         <div class="promo-slider-wrapper">
             <div class="promo-slider-track" id="promoTrack">
                 <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-truck-fast"></i> Wir liefern jetzt — Bestellen: +49176 39234033</span><span class="promo-price-pill">ab 15,00 €</span></div>
+                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Deal #111: 2x Rolls nach Wahl (Mix &amp; Match)</span><span class="promo-price-pill">12,50 €</span></div>
                 <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Biryani Deal (#101 Combo Chicken Biryani 700g + Raita + Dessert)</span><span class="promo-price-pill">16,00 €</span></div>
                 <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Rolls Deal (#103–#107 Combo Rollen + Dessert + Cola)</span><span class="promo-price-pill">ab 10,00 €</span></div>
-                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> #108 Paratha Deal &bull; #109 Shami Kebab &bull; #110 Gulab Jamun</span><span class="promo-price-pill">Deals</span></div>
             </div>
             <div class="promo-dots" id="promoDots">
                 <button type="button" class="promo-dot active" onclick="goPromo(0)"></button>
@@ -470,11 +479,45 @@
         </div>
 
         <section class="section-box" id="dealsSection">
-            <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-tags"></i> Combo Deals &amp; Angebote — Biryani Deal &amp; Rolls Deal</h2>
+            <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-tags"></i> Combo Deals &amp; Angebote (#101–#111)</h2>
             <div class="deals-banner-callout">
                 <span><i class="fa-solid fa-truck-fast"></i> Wir liefern jetzt — Bestellen: +49176 39234033</span>
                 <a class="btn-service-wa" style="margin-top:0;" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20wir%20liefer%20jetzt%20%E2%80%94%20Bestellung%20%2B49176%2039234033."><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
             </div>
+
+            <!-- Deal #111: Double Rolls Custom Box -->
+            <div class="offer-card featured-deal-111" style="margin-bottom:16px;">
+                <div class="offer-top">
+                    <span>#111 Double Rolls Deal (2 Rollen frei wählbar)</span>
+                    <span class="offer-price">12,50 €</span>
+                </div>
+                <p class="product-desc">Wählen Sie Ihre 2 Lieblingsrollen (Mix &amp; Match) und optional ein Dessert für den Warenkorb.</p>
+                <div class="deal-picker-row">
+                    <select class="deal-dessert-select" id="deal111Roll1">
+                        <option value="#03 Hähnchen-Tikka-Rolle">Rolle 1: #03 Hähnchen-Tikka-Rolle</option>
+                        <option value="#04 Hähnchen-Chutney-Rolle">Rolle 1: #04 Hähnchen-Chutney-Rolle</option>
+                        <option value="#05 Hähnchen-Fajita-Rolle">Rolle 1: #05 Hähnchen-Fajita-Rolle</option>
+                        <option value="#06 Omelett-Rolle">Rolle 1: #06 Omelett-Rolle</option>
+                        <option value="#07 Chicken Mozzarella Rolle">Rolle 1: #07 Chicken Mozzarella Rolle</option>
+                    </select>
+                    <select class="deal-dessert-select" id="deal111Roll2">
+                        <option value="#04 Hähnchen-Chutney-Rolle">Rolle 2: #04 Hähnchen-Chutney-Rolle</option>
+                        <option value="#03 Hähnchen-Tikka-Rolle">Rolle 2: #03 Hähnchen-Tikka-Rolle</option>
+                        <option value="#05 Hähnchen-Fajita-Rolle">Rolle 2: #05 Hähnchen-Fajita-Rolle</option>
+                        <option value="#06 Omelett-Rolle">Rolle 2: #06 Omelett-Rolle</option>
+                        <option value="#07 Chicken Mozzarella Rolle">Rolle 2: #07 Chicken Mozzarella Rolle</option>
+                    </select>
+                </div>
+                <div class="deal-offer-footer">
+                    <select class="deal-dessert-select" id="deal111Extra" style="max-width:260px;margin-bottom:0;">
+                        <option value="Ohne Extra">Ohne Extra</option>
+                        <option value="Mit Kheer">Mit Kheer</option>
+                        <option value="Mit Gulab Jamun">Mit Gulab Jamun</option>
+                    </select>
+                    <button type="button" class="btn-add-cart order-btn" onclick="addDeal111()">+ Deal #111 in Cart</button>
+                </div>
+            </div>
+
             <div class="deals-grid" id="dealsGrid"></div>
         </section>
 
@@ -521,7 +564,7 @@
     <div class="backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
     <aside class="drawer drawer-left" id="leftDrawer">
         <div class="drawer-header"><h3>Speisekarte &amp; Deals</h3><button type="button" class="close-btn" onclick="closeAllDrawers()">X</button></div>
-        <div class="drawer-group-title"><i class="fa-solid fa-tags"></i> Deals (Biryani &amp; Rolls)</div>
+        <div class="drawer-group-title"><i class="fa-solid fa-tags"></i> Deals (Biryani, Rolls &amp; #111)</div>
         <div id="leftDrawerDeals"></div>
         <div class="drawer-group-title"><i class="fa-solid fa-utensils"></i> Speisekarte</div>
         <div id="leftDrawerItems"></div>
@@ -605,7 +648,8 @@
                 return `<div class="offer-card ${slotClass}"><div class="offer-top"><span>${d.title}</span><span class="offer-price">${euro(d.price)}</span></div><p class="product-desc">${d.desc}</p><div class="deal-offer-footer">${sel}<button type="button" class="btn-add-cart order-btn" ${PRE_OPENING_LOCK ? 'disabled' : ''} onclick="addDeal(${i})">+ Cart</button></div></div>`;
             }).join('');
 
-            document.getElementById('leftDrawerDeals').innerHTML = DEALS.slice(0, 7).map((d, i) =>
+            const deal111DrawerRow = `<div class="drawer-item-row"><div><strong>#111 Double Rolls Deal</strong><br><small style="color:var(--accent-gold)">12,50 € (2 Rollen wählbar)</small></div><a href="#dealsSection" class="mini-cart-btn" onclick="closeAllDrawers()">Wählen</a></div>`;
+            document.getElementById('leftDrawerDeals').innerHTML = deal111DrawerRow + DEALS.slice(0, 7).map((d, i) =>
                 `<div class="drawer-item-row"><div><strong>${d.title}</strong><br><small style="color:var(--accent-gold)">${euro(d.price)}</small></div><button type="button" class="mini-cart-btn order-btn" ${PRE_OPENING_LOCK ? 'disabled' : ''} onclick="addDeal(${i})">+ Cart</button></div>`
             ).join('');
 
@@ -617,6 +661,15 @@
             renderCart();
             setInterval(() => goTimeline((timelineIdx + 1) % 3), 5000);
             setInterval(() => goPromo((promoIdx + 1) % 4), 4500);
+        }
+
+        function addDeal111() {
+            if (PRE_OPENING_LOCK) return;
+            const r1 = document.getElementById('deal111Roll1').value;
+            const r2 = document.getElementById('deal111Roll2').value;
+            const extra = document.getElementById('deal111Extra').value;
+            const title = `#111 Double Rolls Deal (${r1} + ${r2}${extra !== 'Ohne Extra' ? ' + ' + extra : ''})`;
+            addCart(title, 12.50);
         }
 
         function goTimeline(i) {
