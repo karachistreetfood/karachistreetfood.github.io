@@ -15,7 +15,7 @@
             --accent-gold: #D4AF37;
             --pure-white: #FFFFFF;
             --text-dark: #00240E;
-            --glass-border: rgba(212, 175, 55, 0.35);
+            --glass-border: rgba(212, 175, 55, 0.42);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -30,18 +30,25 @@
             position: relative;
         }
 
+        /* واضح اور پڑھنے کے قابل واٹر مارک */
         .page-fixed-watermark {
-            position: fixed; inset: 0;
-            background: url("ksf.logo.PNG") center center no-repeat;
-            background-size: min(440px, 70vw);
-            opacity: 0.14; pointer-events: none; z-index: 0;
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.14) 0%, rgba(0, 36, 14, 0.08) 42%, rgba(0, 24, 9, 0.45) 78%),
+                url("ksf.logo.PNG") center center no-repeat;
+            background-size: 100% 100%, min(520px, 78vw);
+            opacity: 0.36;
+            filter: contrast(1.18) brightness(1.08) drop-shadow(0 0 18px rgba(0, 0, 0, 0.55));
+            pointer-events: none;
+            z-index: 0;
         }
 
         header, main, footer { position: relative; z-index: 2; }
 
         header {
             padding: 15px 26px;
-            background: rgba(0, 36, 14, 0.95);
+            background: rgba(0, 36, 14, 0.96);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--glass-border);
             display: flex; justify-content: space-between; align-items: center;
@@ -67,7 +74,7 @@
 
         .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .btn-nav {
-            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
             color: var(--pure-white); padding: 9px 15px; border-radius: 20px;
             text-decoration: none; font-size: 0.86rem; font-weight: 700;
             display: inline-flex; align-items: center; gap: 7px; transition: 0.25s; cursor: pointer;
@@ -79,13 +86,13 @@
 
         .timeline-showcase {
             margin: 0 auto 18px; border-radius: 18px; overflow: hidden;
-            border: 1px solid var(--glass-border); background: rgba(0, 24, 9, 0.5);
+            border: 1px solid var(--glass-border); background: rgba(0, 24, 9, 0.55);
         }
         .timeline-showcase img { width: 100%; height: auto; display: block; }
 
         .promo-slider-wrapper {
             position: relative; overflow: hidden; border-radius: 16px;
-            border: 1px solid var(--accent-gold); background: rgba(0, 24, 9, 0.88); margin-bottom: 18px;
+            border: 1px solid var(--accent-gold); background: rgba(0, 24, 9, 0.82); margin-bottom: 18px;
         }
         .promo-slider-track {
             display: flex; width: 400%;
@@ -110,7 +117,7 @@
         .closed-order-banner.active { display: flex; }
 
         .delivery-info-bar {
-            background: rgba(0, 24, 9, 0.8); border: 1px solid var(--glass-border); border-radius: 15px;
+            background: rgba(0, 24, 9, 0.72); border: 1px solid var(--glass-border); border-radius: 15px;
             padding: 13px 18px; margin-bottom: 24px; display: flex; flex-wrap: wrap;
             justify-content: space-between; align-items: center; gap: 10px; font-size: 0.88rem;
         }
@@ -121,11 +128,12 @@
 
         .menu-section-heading {
             color: var(--accent-gold); font-size: 1.32rem; font-weight: 800;
-            margin: 28px 0 15px; padding-bottom: 8px; border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+            margin: 28px 0 15px; padding-bottom: 8px; border-bottom: 1px solid rgba(212, 175, 55, 0.42);
             display: flex; align-items: center; gap: 10px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
         }
 
-        /* Left 1 | Center Empty | Right 1 layout for every product row */
+        /* بائیں 1 | درمیان خالی | دائیں 1 ترتیب */
         .product-showcase-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -133,7 +141,8 @@
             align-items: stretch;
         }
         .product-photo-card {
-            background: rgba(0, 24, 9, 0.78);
+            background: rgba(0, 24, 9, 0.72);
+            backdrop-filter: blur(4px);
             border: 1px solid var(--glass-border);
             border-radius: 18px;
             overflow: hidden;
@@ -148,15 +157,17 @@
         .product-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
         .product-photo-title { font-weight: 800; font-size: 1.02rem; }
         .product-price-tag { font-size: 0.96rem; font-weight: 800; color: var(--accent-gold); white-space: nowrap; }
-        .product-desc { font-size: 0.85rem; line-height: 1.45; color: rgba(255,255,255,0.85); }
+        .product-desc { font-size: 0.85rem; line-height: 1.45; color: rgba(255,255,255,0.88); }
         .variant-select, .deal-dessert-select, .checkout-input, .auth-field, .feedback-input, .feedback-textarea {
             width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.45);
-            background: rgba(0, 18, 7, 0.94); color: var(--pure-white); font-size: 0.88rem; margin-bottom: 8px;
+            background: rgba(0, 18, 7, 0.92); color: var(--pure-white); font-size: 0.88rem; margin-bottom: 8px;
         }
         .product-photo-footer, .deal-offer-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; flex-wrap: wrap; }
 
         .section-box {
-            background: rgba(0, 24, 9, 0.8); border: 1px solid var(--glass-border);
+            background: rgba(0, 24, 9, 0.65);
+            backdrop-filter: blur(3px);
+            border: 1px solid var(--glass-border);
             border-radius: 18px; padding: 20px; margin-top: 28px;
         }
         .deals-grid, .services-grid, .feedback-list {
@@ -166,7 +177,7 @@
             align-items: stretch;
         }
         .offer-card {
-            background: rgba(0, 36, 14, 0.88); border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(0, 36, 14, 0.82); border: 1px solid rgba(212, 175, 55, 0.45);
             border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 9px;
         }
         .offer-card.slot-left { grid-column: 1; }
@@ -195,7 +206,7 @@
             align-items: stretch;
         }
         .social-qr-card {
-            background: rgba(0, 36, 14, 0.88);
+            background: rgba(0, 36, 14, 0.82);
             border: 1px solid rgba(212, 175, 55, 0.45);
             border-radius: 14px; padding: 14px; text-align: center;
         }
@@ -226,7 +237,6 @@
         .star-picker-btn.active { color: var(--accent-gold); }
         .feedback-stars { color: var(--accent-gold); }
 
-        /* Drawers & Modals */
         .backdrop, .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 220; align-items: center; justify-content: center; padding: 16px; }
         .backdrop.open, .modal-backdrop.open { display: flex; }
 
@@ -256,8 +266,8 @@
         .modal-card { width: min(680px, 95vw); max-height: 85vh; overflow-y: auto; background: #00240E; border: 1.5px solid var(--accent-gold); border-radius: 18px; padding: 22px; line-height: 1.6; }
         .modal-card h2, .modal-card h3 { color: var(--accent-gold); margin-bottom: 8px; }
 
-        .allergy-note-box { margin-top: 28px; padding: 15px 18px; border-radius: 14px; background: rgba(0,24,9,0.75); border: 1px solid var(--glass-border); text-align: center; font-size: 0.86rem; }
-        footer { margin-top: auto; padding: 20px; background: rgba(0,24,9,0.95); border-top: 1px solid var(--glass-border); text-align: center; font-size: 0.85rem; }
+        .allergy-note-box { margin-top: 28px; padding: 15px 18px; border-radius: 14px; background: rgba(0,24,9,0.78); border: 1px solid var(--glass-border); text-align: center; font-size: 0.86rem; }
+        footer { margin-top: auto; padding: 20px; background: rgba(0,24,9,0.96); border-top: 1px solid var(--glass-border); text-align: center; font-size: 0.85rem; }
         footer a { color: var(--accent-gold); margin: 0 8px; cursor: pointer; text-decoration: underline; }
     </style>
 </head>
@@ -309,14 +319,12 @@
             <span class="info-pill"><i class="fa-solid fa-truck-fast"></i> Kostenlose Lieferung nur Stadtgebiet Rinteln</span>
         </div>
 
-        <!-- #01–#02 Biryani (Left / Center Empty / Right) -->
         <h2 class="menu-section-heading"><i class="fa-solid fa-bowl-rice"></i> Biryani / Hähnchen-Biryani</h2>
         <div class="product-showcase-grid">
             <div class="product-photo-card slot-left"><img src="chickenbiryanismall.jpeg" alt="#01 Hähnchen-Biryani Klein"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#01 Hähnchen-Biryani (Klein - 400g)</span><span class="product-price-tag">10,00 €</span></div><p class="product-desc">Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt &amp; Gewürze. Inkl. Raita.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#01 Hähnchen-Biryani (Klein - 400g)', 10)">+ Cart</button></div></div></div>
             <div class="product-photo-card slot-right"><img src="chickenbiryanibig.jpeg" alt="#02 Hähnchen-Biryani Groß"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#02 Hähnchen-Biryani (Groß - 700g)</span><span class="product-price-tag">12,00 €</span></div><p class="product-desc">Große Portion traditioneller Biryani mit saftigen Hähnchenstücken &amp; Raita.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#02 Hähnchen-Biryani (Groß - 700g)', 12)">+ Cart</button></div></div></div>
         </div>
 
-        <!-- #03–#07 Rolls (Alternating Left / Center Empty / Right) -->
         <h2 class="menu-section-heading"><i class="fa-solid fa-fire-burner"></i> Rolls (Paratha Rollen)</h2>
         <div class="product-showcase-grid">
             <div class="product-photo-card slot-left"><img src="chickentikkaroll.jpeg" alt="#03 Hähnchen-Tikka-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#03 Hähnchen-Tikka-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha, Tikka-Hähnchen, Zwiebeln &amp; grünes Chutney.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#03 Hähnchen-Tikka-Rolle', 6.5)">+ Cart</button></div></div></div>
@@ -326,7 +334,6 @@
             <div class="product-photo-card slot-left"><img src="chickenmozzarellaroll.jpeg" alt="#07 Chicken Mozzarella Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#07 Chicken Mozzarella Rolle</span><span class="product-price-tag">7,50 €</span></div><p class="product-desc">Paratha, Hähnchen, Mozzarella-Käse, Zwiebeln &amp; Gewürze.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#07 Chicken Mozzarella Rolle', 7.5)">+ Cart</button></div></div></div>
         </div>
 
-        <!-- #08–#11 Sides (Alternating Left / Center Empty / Right) -->
         <h2 class="menu-section-heading"><i class="fa-solid fa-mortar-pestle"></i> Beilagen &amp; Extras / Sides</h2>
         <div class="product-showcase-grid">
             <div class="product-photo-card slot-left"><img src="paratha.jpeg" alt="#08 Plain Paratha"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#08 Plain Paratha (1 Stk.)</span><span class="product-price-tag">2,50 €</span></div><p class="product-desc">Knuspriges, in Schichten gebackenes Fladenbrot.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#08 Plain Paratha (1 Stk.)', 2.5)">+ Cart</button></div></div></div>
@@ -335,7 +342,6 @@
             <div class="product-photo-card slot-right"><img src="cocacolaligh.jpeg" alt="#11 Coca-Cola Can"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#11 Coca-Cola Can (330ml)</span><span class="product-price-tag">2,25 €</span></div><p class="product-desc">Erfrischendes Dosengetränk (inkl. Pfand).</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#11 Coca-Cola Can (330ml)', 2.25)">+ Cart</button></div></div></div>
         </div>
 
-        <!-- #12–#13 Desserts (Left / Center Empty / Right) -->
         <h2 class="menu-section-heading"><i class="fa-solid fa-ice-cream"></i> Desserts / Nachspeisen</h2>
         <div class="product-showcase-grid">
             <div class="product-photo-card slot-left">
@@ -354,13 +360,11 @@
             <div class="product-photo-card slot-right"><img src="gulabjamon.jpeg" alt="#13 Gulab Jamun"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#13 Gulab Jamun (1 Stk.)</span><span class="product-price-tag">2,00 €</span></div><p class="product-desc">Frittiertes Milchbällchen in Rosenwasser-Kardamom-Sirup.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#13 Gulab Jamun (1 Stk.)', 2)">+ Cart</button></div></div></div>
         </div>
 
-        <!-- Deals #101–#110 -->
         <section class="section-box" id="dealsSection">
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-tags"></i> Combo Deals &amp; Angebote (#101–#110)</h2>
             <div class="deals-grid" id="dealsGrid"></div>
         </section>
 
-        <!-- Services -->
         <section class="section-box" id="servicesSection">
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-concierge-bell"></i> Services</h2>
             <div class="services-grid">
@@ -369,7 +373,6 @@
             </div>
         </section>
 
-        <!-- Feedback -->
         <section class="section-box" id="feedbackSection">
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-star"></i> Feedback &amp; Bewertung</h2>
             <form onsubmit="submitFeedback(event)" style="margin-bottom:16px;">
@@ -387,7 +390,6 @@
             <div class="feedback-list" id="fbList"></div>
         </section>
 
-        <!-- QR Codes -->
         <section class="section-box">
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-qrcode"></i> Social Media &amp; QR Codes</h2>
             <div class="social-qr-grid">
@@ -403,14 +405,12 @@
         </div>
     </main>
 
-    <!-- Left Menu Drawer -->
     <div class="backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
     <aside class="drawer drawer-left" id="leftDrawer">
         <div class="drawer-header"><h3>Speisekarte</h3><button type="button" class="close-btn" onclick="closeAllDrawers()">X</button></div>
         <div id="leftDrawerItems"></div>
     </aside>
 
-    <!-- Right Cart Drawer -->
     <aside class="drawer drawer-right" id="rightDrawer">
         <div class="drawer-header"><h3>Warenkorb</h3><button type="button" class="close-btn" onclick="closeAllDrawers()">X</button></div>
         <div class="cart-scroll" id="cartItems"></div>
@@ -423,7 +423,6 @@
         <button type="button" class="btn-wa-cart order-btn" onclick="sendWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Per WhatsApp bestellen</button>
     </aside>
 
-    <!-- Auth & Legal Modals -->
     <div class="modal-backdrop" id="authModal" onclick="closeModal(event,'authModal')">
         <div class="modal-card" onclick="event.stopPropagation()">
             <div class="drawer-header"><h3>Kundenkonto</h3><button type="button" class="close-btn" onclick="closeModal(null,'authModal')">X</button></div>
