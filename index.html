@@ -30,7 +30,6 @@
             position: relative;
         }
 
-        /* واضح اور پڑھنے کے قابل واٹر مارک */
         .page-fixed-watermark {
             position: fixed;
             inset: 0;
@@ -133,7 +132,6 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
         }
 
-        /* بائیں 1 | درمیان خالی | دائیں 1 ترتیب */
         .product-showcase-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -169,6 +167,20 @@
             backdrop-filter: blur(3px);
             border: 1px solid var(--glass-border);
             border-radius: 18px; padding: 20px; margin-top: 28px;
+        }
+        .deals-banner-callout {
+            background: rgba(212, 175, 55, 0.16);
+            border: 1px solid var(--accent-gold);
+            color: var(--pure-white);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-weight: 800;
         }
         .deals-grid, .services-grid, .feedback-list {
             display: grid;
@@ -237,7 +249,7 @@
         .star-picker-btn.active { color: var(--accent-gold); }
         .feedback-stars { color: var(--accent-gold); }
 
-        .backdrop, .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 220; align-items: center; justify-content: center; padding: 16px; }
+        .backdrop, .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 220; align-items: center; justify-content: center; padding: 16px; }
         .backdrop.open, .modal-backdrop.open { display: flex; }
 
         .drawer {
@@ -252,6 +264,7 @@
 
         .drawer-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--glass-border); }
         .drawer-header h3 { color: var(--accent-gold); font-weight: 800; }
+        .drawer-group-title { color: var(--accent-gold); font-size: 0.94rem; font-weight: 800; margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 1px solid rgba(212,175,55,0.3); }
         .close-btn { background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
         .drawer-item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.14); font-size: 0.88rem; }
         .mini-cart-btn { background: rgba(212,175,55,0.18); color: var(--accent-gold); border: 1px solid var(--glass-border); padding: 5px 10px; border-radius: 8px; font-weight: 800; cursor: pointer; }
@@ -261,10 +274,25 @@
         .qty-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid var(--glass-border); width: 26px; height: 26px; border-radius: 6px; font-weight: 800; cursor: pointer; }
 
         .btn-pay-now { width: 100%; background: var(--accent-gold); color: var(--text-dark); border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; margin-bottom: 8px; }
-        .btn-wa-cart { width: 100%; background: #25D366; color: #fff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+        .btn-wa-cart { width: 100%; background: #25D366; color: #fff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
 
         .modal-card { width: min(680px, 95vw); max-height: 85vh; overflow-y: auto; background: #00240E; border: 1.5px solid var(--accent-gold); border-radius: 18px; padding: 22px; line-height: 1.6; }
         .modal-card h2, .modal-card h3 { color: var(--accent-gold); margin-bottom: 8px; }
+
+        .welcome-popup-card {
+            width: min(460px, 95vw);
+            background: linear-gradient(160deg, #003516, #001c0b);
+            border: 2px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 26px 22px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+        .welcome-popup-card img { width: 78px; height: 78px; border-radius: 50%; background: #fff; padding: 5px; object-fit: contain; margin: 0 auto 12px; display: block; border: 2px solid var(--accent-gold); }
+        .welcome-popup-card h2 { color: var(--accent-gold); font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; }
+        .welcome-popup-card p { font-size: 0.96rem; margin-bottom: 14px; color: rgba(255,255,255,0.92); }
+        .welcome-phone-box { background: rgba(212,175,55,0.16); border: 1px solid var(--accent-gold); border-radius: 12px; padding: 10px 14px; font-weight: 800; color: var(--accent-gold); margin-bottom: 16px; font-size: 1.02rem; }
+        .welcome-actions { display: flex; flex-direction: column; gap: 10px; }
 
         .allergy-note-box { margin-top: 28px; padding: 15px 18px; border-radius: 14px; background: rgba(0,24,9,0.78); border: 1px solid var(--glass-border); text-align: center; font-size: 0.86rem; }
         footer { margin-top: auto; padding: 20px; background: rgba(0,24,9,0.96); border-top: 1px solid var(--glass-border); text-align: center; font-size: 0.85rem; }
@@ -273,6 +301,24 @@
 </head>
 <body>
     <div class="page-fixed-watermark" aria-hidden="true"></div>
+
+    <!-- Welcome Popup -->
+    <div class="modal-backdrop open" id="welcomeModal" onclick="closeModal(event,'welcomeModal')">
+        <div class="welcome-popup-card" onclick="event.stopPropagation()">
+            <img src="ksf.logo.PNG" alt="Karachi Street Food Logo">
+            <h2>Willkommen bei Karachi Street Food</h2>
+            <p><strong>Wir liefern jetzt!</strong> Frische Biryani- &amp; Rolls-Deals direkt in Rinteln.</p>
+            <div class="welcome-phone-box">
+                <i class="fa-brands fa-whatsapp"></i> Jetzt bestellen: +49176 39234033
+            </div>
+            <div class="welcome-actions">
+                <a class="btn-wa-cart" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20wir%20liefer%20jetzt%20%E2%80%94%20ich%20m%C3%B6chte%20bestellen.">
+                    <i class="fa-brands fa-whatsapp"></i> Jetzt bestellen (+49176 39234033)
+                </a>
+                <button type="button" class="btn-pay-now" onclick="closeModal(null,'welcomeModal')">Speisekarte &amp; Deals ansehen</button>
+            </div>
+        </div>
+    </div>
 
     <header>
         <div class="brand-logo-container">
@@ -284,7 +330,7 @@
             <a href="#feedbackSection" class="header-rating-badge"><i class="fa-solid fa-star"></i> <span id="headerRatingText">5,0 / 5</span></a>
         </div>
         <div class="header-actions">
-            <button type="button" class="btn-nav menu-trigger" onclick="toggleDrawer('leftDrawer', true)"><i class="fa-solid fa-bars"></i> Menu</button>
+            <button type="button" class="btn-nav menu-trigger" onclick="toggleDrawer('leftDrawer', true)"><i class="fa-solid fa-bars"></i> Menu &amp; Deals</button>
             <button type="button" class="btn-nav" onclick="toggleDrawer('rightDrawer', true)"><i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-badge" id="cartCount">0</span></button>
             <button type="button" class="btn-nav" id="authBtn" onclick="handleAuthBtn()"><i class="fa-solid fa-user"></i> <span id="authLabel">Login</span></button>
         </div>
@@ -295,9 +341,9 @@
 
         <div class="promo-slider-wrapper">
             <div class="promo-slider-track" id="promoTrack">
-                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-truck-fast"></i> Kostenlose Lieferung (Stadtgebiet Rinteln)</span><span class="promo-price-pill">ab 15,00 €</span></div>
-                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> #101 Combo Chicken Biryani (700g) + Raita + Dessert</span><span class="promo-price-pill">16,00 €</span></div>
-                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> #103–#105 Combo Rollen Deals + Dessert + Cola</span><span class="promo-price-pill">11,50 €</span></div>
+                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-truck-fast"></i> Wir liefern jetzt — Bestellen: +49176 39234033</span><span class="promo-price-pill">ab 15,00 €</span></div>
+                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Biryani Deal (#101 Combo Chicken Biryani 700g + Raita + Dessert)</span><span class="promo-price-pill">16,00 €</span></div>
+                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Rolls Deal (#103–#107 Combo Rollen + Dessert + Cola)</span><span class="promo-price-pill">ab 10,00 €</span></div>
                 <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> #108 Paratha Deal &bull; #109 Shami Kebab &bull; #110 Gulab Jamun</span><span class="promo-price-pill">Deals</span></div>
             </div>
             <div class="promo-dots" id="promoDots">
@@ -316,7 +362,7 @@
         <div class="delivery-info-bar">
             <span class="info-pill"><i class="fa-regular fa-clock"></i> So–Do: 10:00 - 00:00 | Fr–Sa: 10:00 - 02:00</span>
             <span class="info-pill highlight"><i class="fa-solid fa-basket-shopping"></i> Mindestbestellwert 15,00 €</span>
-            <span class="info-pill"><i class="fa-solid fa-truck-fast"></i> Kostenlose Lieferung nur Stadtgebiet Rinteln</span>
+            <span class="info-pill"><i class="fa-solid fa-truck-fast"></i> Wir liefern jetzt — Bestellen: +49176 39234033</span>
         </div>
 
         <h2 class="menu-section-heading"><i class="fa-solid fa-bowl-rice"></i> Biryani / Hähnchen-Biryani</h2>
@@ -361,7 +407,11 @@
         </div>
 
         <section class="section-box" id="dealsSection">
-            <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-tags"></i> Combo Deals &amp; Angebote (#101–#110)</h2>
+            <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-tags"></i> Combo Deals &amp; Angebote — Biryani Deal &amp; Rolls Deal</h2>
+            <div class="deals-banner-callout">
+                <span><i class="fa-solid fa-truck-fast"></i> Wir liefern jetzt — Bestellen: +49176 39234033</span>
+                <a class="btn-service-wa" style="margin-top:0;" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20wir%20liefer%20jetzt%20%E2%80%94%20Bestellung%20%2B49176%2039234033."><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            </div>
             <div class="deals-grid" id="dealsGrid"></div>
         </section>
 
@@ -405,12 +455,17 @@
         </div>
     </main>
 
+    <!-- Left Menu & Deals Drawer -->
     <div class="backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
     <aside class="drawer drawer-left" id="leftDrawer">
-        <div class="drawer-header"><h3>Speisekarte</h3><button type="button" class="close-btn" onclick="closeAllDrawers()">X</button></div>
+        <div class="drawer-header"><h3>Speisekarte &amp; Deals</h3><button type="button" class="close-btn" onclick="closeAllDrawers()">X</button></div>
+        <div class="drawer-group-title"><i class="fa-solid fa-tags"></i> Deals (Biryani &amp; Rolls)</div>
+        <div id="leftDrawerDeals"></div>
+        <div class="drawer-group-title"><i class="fa-solid fa-utensils"></i> Speisekarte</div>
         <div id="leftDrawerItems"></div>
     </aside>
 
+    <!-- Right Cart Drawer -->
     <aside class="drawer drawer-right" id="rightDrawer">
         <div class="drawer-header"><h3>Warenkorb</h3><button type="button" class="close-btn" onclick="closeAllDrawers()">X</button></div>
         <div class="cart-scroll" id="cartItems"></div>
@@ -441,6 +496,7 @@
     <footer>
         <p><strong>Karachi Street Food</strong> &bull; Mohsin Alam &bull; Danziger Str. 21, 31737 Rinteln &bull; +49 176 39234033</p>
         <div>
+            <a onclick="openWelcomePopup()">Welcome Popup</a>
             <a onclick="openLegal('impressum')">Impressum</a>
             <a onclick="openLegal('datenschutz')">Datenschutzerklärung</a>
         </div>
@@ -453,13 +509,13 @@
         const euro = n => Number(n).toFixed(2).replace('.', ',') + ' €';
 
         const DEALS = [
-            { title: "#101 Combo Chicken Biryani (700g)", price: 16.00, desc: "Biryani + Raita + Dessert", dessert: true },
-            { title: "#102 Combo Chicken Biryani (700g) + Cola", price: 17.75, desc: "Biryani + Raita + Dessert + Cola 330ml", dessert: true },
-            { title: "#103 Combo Hähnchen-Tikka-Rolle", price: 11.50, desc: "Rolle + Dessert + Cola 330ml", dessert: true },
-            { title: "#104 Combo Hähnchen-Chutney-Rolle", price: 11.50, desc: "Rolle + Dessert + Cola 330ml", dessert: true },
-            { title: "#105 Combo Hähnchen-Fajita-Rolle", price: 11.50, desc: "Rolle + Dessert + Cola 330ml", dessert: true },
-            { title: "#106 Combo Omelett-Rolle", price: 10.00, desc: "Rolle + Dessert + Cola 330ml", dessert: true },
-            { title: "#107 Combo Chicken Mozzarella Rolle", price: 12.50, desc: "Rolle + Dessert + Cola 330ml", dessert: true },
+            { title: "Biryani Deal — #101 Combo Chicken Biryani (700g)", price: 16.00, desc: "Biryani + Raita + Dessert", dessert: true },
+            { title: "Biryani Deal — #102 Combo Chicken Biryani (700g) + Cola", price: 17.75, desc: "Biryani + Raita + Dessert + Cola 330ml", dessert: true },
+            { title: "Rolls Deal — #103 Combo Hähnchen-Tikka-Rolle", price: 11.50, desc: "Rolle + Dessert + Cola 330ml", dessert: true },
+            { title: "Rolls Deal — #104 Combo Hähnchen-Chutney-Rolle", price: 11.50, desc: "Rolle + Dessert + Cola 330ml", dessert: true },
+            { title: "Rolls Deal — #105 Combo Hähnchen-Fajita-Rolle", price: 11.50, desc: "Rolle + Dessert + Cola 330ml", dessert: true },
+            { title: "Rolls Deal — #106 Combo Omelett-Rolle", price: 10.00, desc: "Rolle + Dessert + Cola 330ml", dessert: true },
+            { title: "Rolls Deal — #107 Combo Chicken Mozzarella Rolle", price: 12.50, desc: "Rolle + Dessert + Cola 330ml", dessert: true },
             { title: "#108 Plain Paratha Deal (2 Stk.)", price: 4.00, desc: "2 knusprige Paratha-Fladenbrote" },
             { title: "#109 Shami Kebab Deal (2 Stk.)", price: 7.00, desc: "2 Shami Kebabs" },
             { title: "#110 Gulab Jamun Deal", price: 3.50, desc: "2 Stk. (3,50 €) oder 5 Stk. (6,00 €)", variants: ["2 Stk.|3.50", "5 Stk.|6.00"] }
@@ -488,6 +544,10 @@
                 return `<div class="offer-card ${slotClass}"><div class="offer-top"><span>${d.title}</span><span class="offer-price">${euro(d.price)}</span></div><p class="product-desc">${d.desc}</p><div class="deal-offer-footer">${sel}<button type="button" class="btn-add-cart order-btn" ${PRE_OPENING_LOCK ? 'disabled' : ''} onclick="addDeal(${i})">+ Cart</button></div></div>`;
             }).join('');
 
+            document.getElementById('leftDrawerDeals').innerHTML = DEALS.slice(0, 7).map((d, i) =>
+                `<div class="drawer-item-row"><div><strong>${d.title}</strong><br><small style="color:var(--accent-gold)">${euro(d.price)}</small></div><button type="button" class="mini-cart-btn order-btn" ${PRE_OPENING_LOCK ? 'disabled' : ''} onclick="addDeal(${i})">+ Cart</button></div>`
+            ).join('');
+
             document.getElementById('leftDrawerItems').innerHTML = QUICK_MENU.map(([n, p]) =>
                 `<div class="drawer-item-row"><div><strong>${n}</strong><br><small style="color:var(--accent-gold)">${euro(p)}</small></div><button type="button" class="mini-cart-btn order-btn" ${PRE_OPENING_LOCK ? 'disabled' : ''} onclick="addCart('${n}',${p})">+ Cart</button></div>`
             ).join('');
@@ -495,6 +555,10 @@
             renderFeedback();
             renderCart();
             setInterval(() => goPromo((promoIdx + 1) % 4), 4500);
+        }
+
+        function openWelcomePopup() {
+            document.getElementById('welcomeModal').classList.add('open');
         }
 
         function goPromo(i) {
@@ -518,9 +582,11 @@
             if (PRE_OPENING_LOCK) return;
             const d = DEALS[i];
             let title = d.title, price = d.price;
-            if (d.dessert) title += ` + ${document.getElementById('dd_' + i).value}`;
-            if (d.variants) {
-                const [sz, p] = document.getElementById('dv_' + i).value.split('|');
+            const dd = document.getElementById('dd_' + i);
+            const dv = document.getElementById('dv_' + i);
+            if (d.dessert && dd) title += ` + ${dd.value}`;
+            if (d.variants && dv) {
+                const [sz, p] = dv.value.split('|');
                 title = `${d.title} (${sz})`; price = parseFloat(p);
             }
             addCart(title, price);
@@ -583,7 +649,7 @@
             const name = document.getElementById('custName').value.trim() || 'Kunde';
             const addr = document.getElementById('custAddr').value.trim() || 'Rinteln';
             const lines = cart.map(x => `${x.qty}x ${x.title} (${euro(x.price * x.qty)})`).join('\n');
-            const msg = `Bestellung Karachi Street Food:\nName: ${name}\nAdresse: ${addr}\nZahlung: Cash on Delivery\n${lines}\nGesamt: ${euro(total)}`;
+            const msg = `Wir liefern jetzt — Bestellung Karachi Street Food (+49176 39234033):\nName: ${name}\nAdresse: ${addr}\nZahlung: Cash on Delivery\n${lines}\nGesamt: ${euro(total)}`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
         }
 
