@@ -153,31 +153,43 @@
             border-radius: 999px;
         }
 
-        .promo-slider-wrapper {
-            position: relative; overflow: hidden; border-radius: 16px;
-            border: 1px solid var(--accent-gold); background: rgba(0, 24, 9, 0.82); margin-bottom: 18px;
+        /* Single continuous slide: Eröffnet in Kürze / Opening Soon */
+        .promo-single-banner {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid var(--accent-gold);
+            background: rgba(0, 24, 9, 0.86);
+            margin-bottom: 18px;
+            padding: 15px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
         }
-        .promo-slider-track {
-            display: flex; width: 400%;
-            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        .promo-marquee-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 0.98rem;
+            white-space: nowrap;
+            animation: slidePulse 3.2s ease-in-out infinite alternate;
         }
-        .promo-slide {
-            width: 25%; flex: 0 0 25%; padding: 15px 22px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        .promo-marquee-track i { color: var(--accent-gold); }
+        @keyframes slidePulse {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(12px); }
         }
-        .promo-slide-left { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.96rem; }
-        .promo-slide-left i { color: var(--accent-gold); }
-        .promo-price-pill { background: var(--accent-gold); color: var(--text-dark); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 0.88rem; }
-        .promo-dots { display: flex; justify-content: center; gap: 8px; padding-bottom: 10px; }
-        .promo-dot { width: 9px; height: 9px; border-radius: 50%; border: none; background: rgba(255,255,255,0.35); cursor: pointer; }
-        .promo-dot.active { background: var(--accent-gold); width: 22px; border-radius: 999px; }
-
-        .closed-order-banner {
-            display: none; background: rgba(140, 20, 20, 0.92); border: 1px solid #ff8a8a;
-            color: #fff; border-radius: 15px; padding: 14px 20px; margin-bottom: 18px;
-            font-weight: 800; align-items: center; justify-content: center; gap: 10px; text-align: center;
+        .promo-price-pill {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.88rem;
         }
-        .closed-order-banner.active { display: flex; }
 
         .delivery-info-bar {
             background: rgba(0, 24, 9, 0.72); border: 1px solid var(--glass-border); border-radius: 15px;
@@ -300,7 +312,6 @@
             text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
         }
 
-        /* Contact Page Section */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -447,7 +458,7 @@
     <div class="modal-backdrop open" id="welcomeModal" onclick="closeWelcomeModal(event)">
         <div class="welcome-box" onclick="event.stopPropagation()">
             <h3>Karachi Street Food</h3>
-            <p id="welcomeText">Wir liefern jetzt — Bestellen: +49176 39234033</p>
+            <p id="welcomeText">Eröffnet in Kürze / Opening Soon — Bestellen: +49176 39234033</p>
             <button type="button" class="btn-pay-now" onclick="closeWelcomeModal()">OK</button>
         </div>
     </div>
@@ -500,24 +511,12 @@
             </div>
         </div>
 
-        <div class="promo-slider-wrapper">
-            <div class="promo-slider-track" id="promoTrack">
-                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-truck-fast"></i> <span class="i18n-promo-1">Wir liefern jetzt — Bestellen: +49176 39234033</span></span><span class="promo-price-pill">ab 15,00 €</span></div>
-                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> <span class="i18n-promo-2">Deal #111: 2x Rolls + Dessert + Coca-Cola (330ml inkl. Pfand)</span></span><span class="promo-price-pill">16,75 €</span></div>
-                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Biryani Deal (#101 Combo Chicken Biryani 700g + Raita + Dessert)</span><span class="promo-price-pill">16,00 €</span></div>
-                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Rolls Deal (#103–#107 Combo Rollen + Dessert + Cola)</span><span class="promo-price-pill">ab 10,00 €</span></div>
+        <div class="promo-single-banner">
+            <div class="promo-marquee-track">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span id="openingSlideText">Eröffnet in Kürze / Opening Soon</span>
             </div>
-            <div class="promo-dots" id="promoDots">
-                <button type="button" class="promo-dot active" onclick="goPromo(0)"></button>
-                <button type="button" class="promo-dot" onclick="goPromo(1)"></button>
-                <button type="button" class="promo-dot" onclick="goPromo(2)"></button>
-                <button type="button" class="promo-dot" onclick="goPromo(3)"></button>
-            </div>
-        </div>
-
-        <div class="closed-order-banner active" id="lockBanner">
-            <i class="fa-solid fa-lock"></i>
-            <span id="lockBannerText">Bestellungen sind derzeit gesperrt — Opening Soon (noch nicht eröffnet).</span>
+            <span class="promo-price-pill">Deal #111: 16,75 €</span>
         </div>
 
         <div class="delivery-info-bar">
@@ -572,7 +571,7 @@
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-tags"></i> Combo Deals &amp; Angebote (#101–#111)</h2>
             <div class="deals-banner-callout">
                 <span><i class="fa-solid fa-truck-fast"></i> Wir liefern jetzt — Bestellen: +49176 39234033</span>
-                <a class="btn-service-wa" style="margin-top:0;" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20wir%20liefer%20jetzt%20%E2%80%94%20Bestellung%20%2B49176%2039234033."><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a class="btn-service-wa" style="margin-top:0;" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20Bestellung%20%2B49176%2039234033."><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
             </div>
 
             <div class="offer-card featured-deal-111" style="margin-bottom:16px;">
@@ -647,14 +646,10 @@
             <div class="contact-grid">
                 <div class="offer-card">
                     <div class="offer-top"><span class="offer-price" id="contactDetailsTitle">Kontaktdaten</span></div>
-                    <p class="product-desc"><strong>Karachi Street Food</strong> — Mohsin Alam</p>
-                    <p class="product-desc"><i class="fa-solid fa-location-dot"></i> Danziger Str. 21, 31737 Rinteln, Deutschland</p>
-                    <p class="product-desc"><i class="fa-brands fa-whatsapp"></i> WhatsApp: +49 176 39234033</p>
-                    <p class="product-desc"><i class="fa-solid fa-envelope"></i> E-Mail: mohsin.empired@outlook.com</p>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-                        <a class="btn-service-wa" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20habe%20eine%20Frage."><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-                        <a class="btn-nav" href="mailto:mohsin.empired@outlook.com"><i class="fa-solid fa-envelope"></i> E-Mail</a>
-                    </div>
+                    <p class="product-desc"><strong>Karachi Street Food</strong></p>
+                    <p class="product-desc">Danziger Str. 31737 Rinteln, Deutschland</p>
+                    <p class="product-desc">WhatsApp: +49 176 39234033</p>
+                    <p class="product-desc">E-Mail: info@karachistreetfood.de</p>
                 </div>
                 <div class="offer-card">
                     <div class="offer-top"><span class="offer-price" id="timingListTitle">Öffnungszeiten (Wochenplan)</span></div>
@@ -718,7 +713,7 @@
     </div>
 
     <footer>
-        <p><strong>Karachi Street Food</strong> &bull; Mohsin Alam &bull; Danziger Str. 21, 31737 Rinteln &bull; +49 176 39234033</p>
+        <p><strong>Karachi Street Food</strong> &bull; Danziger Str. 31737 Rinteln, Deutschland &bull; +49 176 39234033</p>
         <div>
             <a href="#contactSection">Kontakt</a>
             <a onclick="openWelcomePopup()">Welcome Popup</a>
@@ -728,7 +723,7 @@
     </footer>
 
     <script>
-        const PRE_OPENING_LOCK = true;
+        const PRE_OPENING_LOCK = false;
         const WHATSAPP_NUMBER = "4917639234033";
         const MIN_ORDER = 15.00;
         const euro = n => Number(n).toFixed(2).replace('.', ',') + ' €';
@@ -738,8 +733,8 @@
                 dir: 'ltr',
                 tagline: 'Rinteln • Authentic Street Food',
                 contact: 'Kontakt', menu: 'Menu & Deals', cart: 'Cart', login: 'Login',
-                welcome: 'Wir liefern jetzt — Bestellen: +49176 39234033',
-                lock: 'Bestellungen sind derzeit gesperrt — Opening Soon (noch nicht eröffnet).',
+                welcome: 'Eröffnet in Kürze / Opening Soon — Bestellen: +49176 39234033',
+                openingSlide: 'Eröffnet in Kürze / Opening Soon',
                 minOrder: 'Mindestbestellwert 15,00 €',
                 delivery: 'Wir liefern jetzt — Bestellen: +49176 39234033',
                 contactHeading: 'Kontakt & Öffnungszeiten',
@@ -753,8 +748,8 @@
                 dir: 'ltr',
                 tagline: 'Rinteln • Authentic Street Food',
                 contact: 'Contact', menu: 'Menu & Deals', cart: 'Cart', login: 'Login',
-                welcome: 'We deliver now — Order: +49176 39234033',
-                lock: 'Orders are currently paused — Opening Soon.',
+                welcome: 'Opening Soon — Order: +49176 39234033',
+                openingSlide: 'Opening Soon / Eröffnet in Kürze',
                 minOrder: 'Minimum order €15.00',
                 delivery: 'We deliver now — Order: +49176 39234033',
                 contactHeading: 'Contact & Opening Hours',
@@ -768,8 +763,8 @@
                 dir: 'rtl',
                 tagline: 'رينتلن • طعام الشارع الأصيل',
                 contact: 'اتصل بنا', menu: 'القائمة والعروض', cart: 'السلة', login: 'دخول',
-                welcome: 'نوصل الآن — للطلب: +49176 39234033',
-                lock: 'الطلبات متوقفة حالياً — الافتتاح قريباً.',
+                welcome: 'الافتتاح قريباً — للطلب: +49176 39234033',
+                openingSlide: 'الافتتاح قريباً / Opening Soon',
                 minOrder: 'الحد الأدنى للطلب 15,00 €',
                 delivery: 'نوصل الآن — للطلب: +49176 39234033',
                 contactHeading: 'التواصل ومواعيد العمل',
@@ -783,8 +778,8 @@
                 dir: 'ltr',
                 tagline: 'Rinteln • Otantik Sokak Lezzetleri',
                 contact: 'İletişim', menu: 'Menü ve Fırsatlar', cart: 'Sepet', login: 'Giriş',
-                welcome: 'Şimdi teslimat yapıyoruz — Sipariş: +49176 39234033',
-                lock: 'Siparişler şu anda kapalı — Yakında açılıyor.',
+                welcome: 'Yakında açılıyor — Sipariş: +49176 39234033',
+                openingSlide: 'Yakında Açılıyor / Opening Soon',
                 minOrder: 'Minimum sipariş 15,00 €',
                 delivery: 'Şimdi teslimat yapıyoruz — Sipariş: +49176 39234033',
                 contactHeading: 'İletişim ve Çalışma Saatleri',
@@ -798,8 +793,8 @@
                 dir: 'ltr',
                 tagline: 'Rinteln • Street Food Authentique',
                 contact: 'Contact', menu: 'Menu & Offres', cart: 'Panier', login: 'Connexion',
-                welcome: 'Livraison disponible — Commander : +49176 39234033',
-                lock: 'Commandes suspendues — Ouverture prochaine.',
+                welcome: 'Ouverture prochaine — Commander : +49176 39234033',
+                openingSlide: 'Ouverture prochaine / Opening Soon',
                 minOrder: 'Commande min. 15,00 €',
                 delivery: 'Livraison disponible — Commander : +49176 39234033',
                 contactHeading: 'Contact & Horaires',
@@ -813,8 +808,8 @@
                 dir: 'ltr',
                 tagline: 'Ринтельн • Настоящий стритфуд',
                 contact: 'Контакты', menu: 'Меню и акции', cart: 'Корзина', login: 'Войти',
-                welcome: 'Доставка открыта — Заказ: +49176 39234033',
-                lock: 'Заказы временно закрыты — Скоро открытие.',
+                welcome: 'Скоро открытие — Заказ: +49176 39234033',
+                openingSlide: 'Скоро открытие / Opening Soon',
                 minOrder: 'Мин. заказ 15,00 €',
                 delivery: 'Доставка открыта — Заказ: +49176 39234033',
                 contactHeading: 'Контакты и часы работы',
@@ -858,7 +853,7 @@
             ["#11 Coca-Cola Can (330ml)", 2.25], ["#12 Kheer (Klein)", 3], ["#13 Gulab Jamun (1 Stk.)", 2]
         ];
 
-        let cart = [], promoIdx = 0, timelineIdx = 0, stars = 5, currentUser = null, currentLang = 'de';
+        let cart = [], timelineIdx = 0, stars = 5, currentUser = null, currentLang = 'de';
 
         const fwCanvas = document.getElementById('fireworksCanvas');
         const fwCtx = fwCanvas.getContext('2d');
@@ -920,19 +915,17 @@
             document.getElementById('navCartLabel').textContent = t.cart;
             document.getElementById('authLabel').textContent = currentUser ? 'Logout' : t.login;
             document.getElementById('welcomeText').textContent = t.welcome;
-            document.getElementById('lockBannerText').textContent = t.lock;
+            document.getElementById('openingSlideText').textContent = t.openingSlide;
             document.getElementById('minOrderPill').textContent = t.minOrder;
             document.getElementById('deliveryPill').textContent = t.delivery;
             document.getElementById('contactHeading').textContent = t.contactHeading;
             document.getElementById('contactDetailsTitle').textContent = t.contactDetailsTitle;
             document.getElementById('timingListTitle').textContent = t.timingListTitle;
             document.getElementById('contactFarewell').textContent = t.farewell;
-            document.querySelectorAll('.i18n-promo-1').forEach(el => el.textContent = t.delivery);
             renderTimingTable(t);
         }
 
         function init() {
-            document.getElementById('lockBanner').classList.toggle('active', PRE_OPENING_LOCK);
             document.querySelectorAll('.order-btn').forEach(b => b.disabled = PRE_OPENING_LOCK);
 
             document.getElementById('dealsGrid').innerHTML = DEALS.map((d, i) => {
@@ -957,7 +950,6 @@
             renderCart();
             startFireworks();
             setInterval(() => goTimeline((timelineIdx + 1) % 3), 5000);
-            setInterval(() => goPromo((promoIdx + 1) % 4), 4500);
         }
 
         function addDeal111() {
@@ -976,11 +968,6 @@
         }
         function openWelcomePopup() { document.getElementById('welcomeModal').classList.add('open'); startFireworks(); }
         function closeWelcomeModal(e) { if (!e || e.target === e.currentTarget) { document.getElementById('welcomeModal').classList.remove('open'); stopFireworks(); } }
-        function goPromo(i) {
-            promoIdx = i;
-            document.getElementById('promoTrack').style.transform = `translateX(-${i * 25}%)`;
-            document.querySelectorAll('#promoDots .promo-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
-        }
         function syncPrice(selId, labelId) { const [, p] = document.getElementById(selId).value.split('|'); document.getElementById(labelId).textContent = euro(parseFloat(p)); }
         function addVariant(prefix, selId) { if (PRE_OPENING_LOCK) return; const [size, p] = document.getElementById(selId).value.split('|'); addCart(`${prefix} (${size})`, parseFloat(p)); }
         function addDeal(i) {
@@ -1028,8 +1015,8 @@
         }
         function openLegal(type) {
             document.getElementById('legalBody').innerHTML = type === 'impressum'
-                ? '<h2>Impressum</h2><p><strong>Karachi Street Food</strong><br>Inhaber: Mohsin Alam<br>Danziger Str. 21, 31737 Rinteln, Deutschland<br>Telefon/WhatsApp: +49 176 39234033<br>E-Mail: mohsin.empired@outlook.com</p><button type="button" class="btn-add-cart" onclick="closeModal(null,\'legalModal\')">Schließen</button>'
-                : '<h2>Datenschutzerklärung</h2><p>Verantwortlicher: Mohsin Alam, Danziger Str. 21, 31737 Rinteln. Hosting über GitHub Pages.</p><button type="button" class="btn-add-cart" onclick="closeModal(null,\'legalModal\')">Schließen</button>';
+                ? '<h2>Impressum</h2><p><strong>Karachi Street Food</strong><br>Danziger Str. 31737 Rinteln, Deutschland<br>WhatsApp: +49 176 39234033<br>E-Mail: info@karachistreetfood.de</p><button type="button" class="btn-add-cart" onclick="closeModal(null,\'legalModal\')">Schließen</button>'
+                : '<h2>Datenschutzerklärung</h2><p>Verantwortlicher: Karachi Street Food, Danziger Str. 31737 Rinteln, Deutschland. E-Mail: info@karachistreetfood.de</p><button type="button" class="btn-add-cart" onclick="closeModal(null,\'legalModal\')">Schließen</button>';
             document.getElementById('legalModal').classList.add('open');
         }
         function closeModal(e, id) { if (!e || e.target === e.currentTarget) document.getElementById(id).classList.remove('open'); }
