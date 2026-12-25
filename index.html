@@ -153,53 +153,39 @@
             border-radius: 999px;
         }
 
-        /* Single continuous slide: Eröffnet in Kürze / Opening Soon */
+        /* Continuous seamless left-to-right slide: Eröffnet in Kürze / Opening Soon */
         .promo-single-banner {
             position: relative;
             overflow: hidden;
             border-radius: 16px;
             border: 1px solid var(--accent-gold);
-            background: rgba(0, 24, 9, 0.86);
-            margin-bottom: 18px;
-            padding: 15px 22px;
+            background: rgba(0, 24, 9, 0.88);
+            margin-bottom: 24px;
+            padding: 14px 0;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
         }
-        .promo-marquee-track {
+        .promo-marquee-loop {
+            display: flex;
+            width: max-content;
+            animation: marqueeLeftToRight 18s linear infinite;
+            will-change: transform;
+        }
+        .promo-marquee-copy {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 48px;
+            padding-right: 48px;
             font-weight: 800;
-            font-size: 0.98rem;
+            font-size: 1rem;
+            color: var(--accent-gold);
             white-space: nowrap;
-            animation: slidePulse 3.2s ease-in-out infinite alternate;
         }
-        .promo-marquee-track i { color: var(--accent-gold); }
-        @keyframes slidePulse {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(12px); }
+        .promo-marquee-copy i { color: var(--pure-white); }
+        @keyframes marqueeLeftToRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
         }
-        .promo-price-pill {
-            background: var(--accent-gold);
-            color: var(--text-dark);
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-weight: 800;
-            font-size: 0.88rem;
-        }
-
-        .delivery-info-bar {
-            background: rgba(0, 24, 9, 0.72); border: 1px solid var(--glass-border); border-radius: 15px;
-            padding: 13px 18px; margin-bottom: 24px; display: flex; flex-wrap: wrap;
-            justify-content: space-between; align-items: center; gap: 10px; font-size: 0.88rem;
-        }
-        .info-pill { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
-        .info-pill i { color: var(--accent-gold); }
-        .info-pill.highlight { background: var(--accent-gold); color: var(--text-dark); padding: 6px 14px; border-radius: 999px; font-weight: 800; }
-        .info-pill.highlight i { color: var(--text-dark); }
 
         .menu-section-heading {
             color: var(--accent-gold); font-size: 1.32rem; font-weight: 800;
@@ -511,18 +497,21 @@
             </div>
         </div>
 
-        <div class="promo-single-banner">
-            <div class="promo-marquee-track">
-                <i class="fa-solid fa-bullhorn"></i>
-                <span id="openingSlideText">Eröffnet in Kürze / Opening Soon</span>
+        <div class="promo-single-banner" aria-live="off">
+            <div class="promo-marquee-loop">
+                <div class="promo-marquee-copy">
+                    <span><i class="fa-solid fa-bullhorn"></i> <span class="opening-slide-text">Eröffnet in Kürze / Opening Soon</span></span>
+                    <span><i class="fa-solid fa-bullhorn"></i> <span class="opening-slide-text">Eröffnet in Kürze / Opening Soon</span></span>
+                    <span><i class="fa-solid fa-bullhorn"></i> <span class="opening-slide-text">Eröffnet in Kürze / Opening Soon</span></span>
+                    <span><i class="fa-solid fa-bullhorn"></i> <span class="opening-slide-text">Eröffnet in Kürze / Opening Soon</span></span>
+                </div>
+                <div class="promo-marquee-copy" aria-hidden="true">
+                    <span><i class="fa-solid fa-bullhorn"></i> <span class="opening-slide-text">Eröffnet in Kürze / Opening Soon</span></span>
+                    <span><i class="fa-solid fa-bullhorn"></i> <span class="opening-slide-text">Eröffnet in Kürze / Opening Soon</span></span>
+                    <span><i class="fa-solid fa-bullhorn"></i> <span class="opening-slide-text">Eröffnet in Kürze / Opening Soon</span></span>
+                    <span><i class="fa-solid fa-bullhorn"></i> <span class="opening-slide-text">Eröffnet in Kürze / Opening Soon</span></span>
+                </div>
             </div>
-            <span class="promo-price-pill">Deal #111: 16,75 €</span>
-        </div>
-
-        <div class="delivery-info-bar">
-            <span class="info-pill"><i class="fa-regular fa-clock"></i> So–Do: 10:00 - 00:00 | Fr–Sa: 10:00 - 02:00</span>
-            <span class="info-pill highlight"><i class="fa-solid fa-basket-shopping"></i> <span id="minOrderPill">Mindestbestellwert 15,00 €</span></span>
-            <span class="info-pill"><i class="fa-solid fa-truck-fast"></i> <span id="deliveryPill">Wir liefern jetzt — Bestellen: +49176 39234033</span></span>
         </div>
 
         <h2 class="menu-section-heading"><i class="fa-solid fa-bowl-rice"></i> Biryani / Hähnchen-Biryani</h2>
@@ -640,7 +629,6 @@
             <div class="feedback-list" id="fbList"></div>
         </section>
 
-        <!-- Contact Page Section -->
         <section class="section-box" id="contactSection">
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-address-book"></i> <span id="contactHeading">Kontakt &amp; Öffnungszeiten</span></h2>
             <div class="contact-grid">
@@ -735,8 +723,6 @@
                 contact: 'Kontakt', menu: 'Menu & Deals', cart: 'Cart', login: 'Login',
                 welcome: 'Eröffnet in Kürze / Opening Soon — Bestellen: +49176 39234033',
                 openingSlide: 'Eröffnet in Kürze / Opening Soon',
-                minOrder: 'Mindestbestellwert 15,00 €',
-                delivery: 'Wir liefern jetzt — Bestellen: +49176 39234033',
                 contactHeading: 'Kontakt & Öffnungszeiten',
                 contactDetailsTitle: 'Kontaktdaten',
                 timingListTitle: 'Öffnungszeiten (Wochenplan)',
@@ -750,8 +736,6 @@
                 contact: 'Contact', menu: 'Menu & Deals', cart: 'Cart', login: 'Login',
                 welcome: 'Opening Soon — Order: +49176 39234033',
                 openingSlide: 'Opening Soon / Eröffnet in Kürze',
-                minOrder: 'Minimum order €15.00',
-                delivery: 'We deliver now — Order: +49176 39234033',
                 contactHeading: 'Contact & Opening Hours',
                 contactDetailsTitle: 'Contact Details',
                 timingListTitle: 'Opening Hours (Weekly Schedule)',
@@ -765,8 +749,6 @@
                 contact: 'اتصل بنا', menu: 'القائمة والعروض', cart: 'السلة', login: 'دخول',
                 welcome: 'الافتتاح قريباً — للطلب: +49176 39234033',
                 openingSlide: 'الافتتاح قريباً / Opening Soon',
-                minOrder: 'الحد الأدنى للطلب 15,00 €',
-                delivery: 'نوصل الآن — للطلب: +49176 39234033',
                 contactHeading: 'التواصل ومواعيد العمل',
                 contactDetailsTitle: 'بيانات التواصل',
                 timingListTitle: 'ساعات العمل الأسبوعية',
@@ -780,8 +762,6 @@
                 contact: 'İletişim', menu: 'Menü ve Fırsatlar', cart: 'Sepet', login: 'Giriş',
                 welcome: 'Yakında açılıyor — Sipariş: +49176 39234033',
                 openingSlide: 'Yakında Açılıyor / Opening Soon',
-                minOrder: 'Minimum sipariş 15,00 €',
-                delivery: 'Şimdi teslimat yapıyoruz — Sipariş: +49176 39234033',
                 contactHeading: 'İletişim ve Çalışma Saatleri',
                 contactDetailsTitle: 'İletişim Bilgileri',
                 timingListTitle: 'Çalışma Saatleri',
@@ -795,8 +775,6 @@
                 contact: 'Contact', menu: 'Menu & Offres', cart: 'Panier', login: 'Connexion',
                 welcome: 'Ouverture prochaine — Commander : +49176 39234033',
                 openingSlide: 'Ouverture prochaine / Opening Soon',
-                minOrder: 'Commande min. 15,00 €',
-                delivery: 'Livraison disponible — Commander : +49176 39234033',
                 contactHeading: 'Contact & Horaires',
                 contactDetailsTitle: 'Coordonnées',
                 timingListTitle: 'Horaires d’ouverture',
@@ -810,8 +788,6 @@
                 contact: 'Контакты', menu: 'Меню и акции', cart: 'Корзина', login: 'Войти',
                 welcome: 'Скоро открытие — Заказ: +49176 39234033',
                 openingSlide: 'Скоро открытие / Opening Soon',
-                minOrder: 'Мин. заказ 15,00 €',
-                delivery: 'Доставка открыта — Заказ: +49176 39234033',
                 contactHeading: 'Контакты и часы работы',
                 contactDetailsTitle: 'Контактные данные',
                 timingListTitle: 'График работы',
@@ -915,9 +891,7 @@
             document.getElementById('navCartLabel').textContent = t.cart;
             document.getElementById('authLabel').textContent = currentUser ? 'Logout' : t.login;
             document.getElementById('welcomeText').textContent = t.welcome;
-            document.getElementById('openingSlideText').textContent = t.openingSlide;
-            document.getElementById('minOrderPill').textContent = t.minOrder;
-            document.getElementById('deliveryPill').textContent = t.delivery;
+            document.querySelectorAll('.opening-slide-text').forEach(el => el.textContent = t.openingSlide);
             document.getElementById('contactHeading').textContent = t.contactHeading;
             document.getElementById('contactDetailsTitle').textContent = t.contactDetailsTitle;
             document.getElementById('timingListTitle').textContent = t.timingListTitle;
@@ -1000,7 +974,7 @@
             const name = document.getElementById('custName').value.trim() || 'Kunde';
             const addr = document.getElementById('custAddr').value.trim() || 'Rinteln';
             const lines = cart.map(x => `${x.qty}x ${x.title} (${euro(x.price * x.qty)})`).join('\n');
-            const msg = `Wir liefern jetzt — Bestellung Karachi Street Food (+49176 39234033):\nName: ${name}\nAdresse: ${addr}\nZahlung: Cash on Delivery\n${lines}\nGesamt: ${euro(total)}`;
+            const msg = `Bestellung Karachi Street Food (+49176 39234033):\nName: ${name}\nAdresse: ${addr}\nZahlung: Cash on Delivery\n${lines}\nGesamt: ${euro(total)}`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
         }
         function setStar(n) { stars = n; document.querySelectorAll('#starPicker .star-picker-btn').forEach((b, i) => b.classList.toggle('active', i < n)); }
