@@ -34,7 +34,7 @@
             position: fixed; inset: 0;
             background: url("ksf.logo.PNG") center center no-repeat;
             background-size: min(440px, 70vw);
-            opacity: 0.1; pointer-events: none; z-index: 0;
+            opacity: 0.14; pointer-events: none; z-index: 0;
         }
 
         header, main, footer { position: relative; z-index: 2; }
@@ -125,11 +125,24 @@
             display: flex; align-items: center; gap: 10px;
         }
 
-        .product-showcase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 18px; }
-        .product-photo-card {
-            background: rgba(0, 24, 9, 0.78); border: 1px solid var(--glass-border);
-            border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+        /* Left 1 | Center Empty | Right 1 layout for every product row */
+        .product-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            align-items: stretch;
         }
+        .product-photo-card {
+            background: rgba(0, 24, 9, 0.78);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-photo-card.slot-left { grid-column: 1; }
+        .product-photo-card.slot-right { grid-column: 3; }
+
         .product-photo-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
         .product-card-body { padding: 15px; display: flex; flex-direction: column; flex: 1; gap: 9px; }
         .product-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -146,11 +159,19 @@
             background: rgba(0, 24, 9, 0.8); border: 1px solid var(--glass-border);
             border-radius: 18px; padding: 20px; margin-top: 28px;
         }
-        .deals-grid, .services-grid, .feedback-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
+        .deals-grid, .services-grid, .feedback-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+            align-items: stretch;
+        }
         .offer-card {
             background: rgba(0, 36, 14, 0.88); border: 1px solid rgba(212, 175, 55, 0.45);
             border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 9px;
         }
+        .offer-card.slot-left { grid-column: 1; }
+        .offer-card.slot-right { grid-column: 3; }
+
         .offer-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; }
         .offer-price { color: var(--accent-gold); white-space: nowrap; }
 
@@ -167,9 +188,38 @@
             text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
         }
 
-        .social-qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
-        .social-qr-card { background: rgba(0, 36, 14, 0.88); border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 14px; padding: 14px; text-align: center; }
+        .social-qr-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+            align-items: stretch;
+        }
+        .social-qr-card {
+            background: rgba(0, 36, 14, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px; padding: 14px; text-align: center;
+        }
+        .social-qr-card.slot-left { grid-column: 1; }
+        .social-qr-card.slot-right { grid-column: 3; }
         .social-qr-img { width: 128px; height: 128px; object-fit: contain; background: #fff; padding: 6px; border-radius: 10px; margin: 0 auto 10px; display: block; }
+
+        @media (max-width: 820px) {
+            .product-showcase-grid,
+            .deals-grid,
+            .services-grid,
+            .feedback-list,
+            .social-qr-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-photo-card.slot-left,
+            .product-photo-card.slot-right,
+            .offer-card.slot-left,
+            .offer-card.slot-right,
+            .social-qr-card.slot-left,
+            .social-qr-card.slot-right {
+                grid-column: auto;
+            }
+        }
 
         .star-picker { display: inline-flex; gap: 8px; margin-bottom: 10px; }
         .star-picker-btn { background: transparent; border: none; font-size: 1.5rem; color: rgba(255,255,255,0.35); cursor: pointer; }
@@ -259,36 +309,36 @@
             <span class="info-pill"><i class="fa-solid fa-truck-fast"></i> Kostenlose Lieferung nur Stadtgebiet Rinteln</span>
         </div>
 
-        <!-- #01–#02 Biryani -->
+        <!-- #01–#02 Biryani (Left / Center Empty / Right) -->
         <h2 class="menu-section-heading"><i class="fa-solid fa-bowl-rice"></i> Biryani / Hähnchen-Biryani</h2>
         <div class="product-showcase-grid">
-            <div class="product-photo-card"><img src="chickenbiryanismall.jpeg" alt="#01 Hähnchen-Biryani Klein"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#01 Hähnchen-Biryani (Klein - 400g)</span><span class="product-price-tag">10,00 €</span></div><p class="product-desc">Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt &amp; Gewürze. Inkl. Raita.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#01 Hähnchen-Biryani (Klein - 400g)', 10)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="chickenbiryanibig.jpeg" alt="#02 Hähnchen-Biryani Groß"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#02 Hähnchen-Biryani (Groß - 700g)</span><span class="product-price-tag">12,00 €</span></div><p class="product-desc">Große Portion traditioneller Biryani mit saftigen Hähnchenstücken &amp; Raita.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#02 Hähnchen-Biryani (Groß - 700g)', 12)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-left"><img src="chickenbiryanismall.jpeg" alt="#01 Hähnchen-Biryani Klein"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#01 Hähnchen-Biryani (Klein - 400g)</span><span class="product-price-tag">10,00 €</span></div><p class="product-desc">Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt &amp; Gewürze. Inkl. Raita.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#01 Hähnchen-Biryani (Klein - 400g)', 10)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-right"><img src="chickenbiryanibig.jpeg" alt="#02 Hähnchen-Biryani Groß"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#02 Hähnchen-Biryani (Groß - 700g)</span><span class="product-price-tag">12,00 €</span></div><p class="product-desc">Große Portion traditioneller Biryani mit saftigen Hähnchenstücken &amp; Raita.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#02 Hähnchen-Biryani (Groß - 700g)', 12)">+ Cart</button></div></div></div>
         </div>
 
-        <!-- #03–#07 Rolls -->
+        <!-- #03–#07 Rolls (Alternating Left / Center Empty / Right) -->
         <h2 class="menu-section-heading"><i class="fa-solid fa-fire-burner"></i> Rolls (Paratha Rollen)</h2>
         <div class="product-showcase-grid">
-            <div class="product-photo-card"><img src="chickentikkaroll.jpeg" alt="#03 Hähnchen-Tikka-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#03 Hähnchen-Tikka-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha, Tikka-Hähnchen, Zwiebeln &amp; grünes Chutney.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#03 Hähnchen-Tikka-Rolle', 6.5)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="chickenchuttneyroll.jpeg" alt="#04 Hähnchen-Chutney-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#04 Hähnchen-Chutney-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha, gewürztes Hähnchen, Minz-Koriander-Chutney &amp; Zwiebeln.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#04 Hähnchen-Chutney-Rolle', 6.5)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="chickenfajitaroll.jpeg" alt="#05 Hähnchen-Fajita-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#05 Hähnchen-Fajita-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha, Fajita-Hähnchen, Paprika, Zwiebeln &amp; Chutney.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#05 Hähnchen-Fajita-Rolle', 6.5)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="chickenomelletroll.jpeg" alt="#06 Omelett-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#06 Omelett-Rolle</span><span class="product-price-tag">5,00 €</span></div><p class="product-desc">Paratha, Ei-Omelett, Zwiebeln, grüne Chilis &amp; Salz.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#06 Omelett-Rolle', 5)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="chickenmozzarellaroll.jpeg" alt="#07 Chicken Mozzarella Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#07 Chicken Mozzarella Rolle</span><span class="product-price-tag">7,50 €</span></div><p class="product-desc">Paratha, Hähnchen, Mozzarella-Käse, Zwiebeln &amp; Gewürze.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#07 Chicken Mozzarella Rolle', 7.5)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-left"><img src="chickentikkaroll.jpeg" alt="#03 Hähnchen-Tikka-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#03 Hähnchen-Tikka-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha, Tikka-Hähnchen, Zwiebeln &amp; grünes Chutney.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#03 Hähnchen-Tikka-Rolle', 6.5)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-right"><img src="chickenchuttneyroll.jpeg" alt="#04 Hähnchen-Chutney-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#04 Hähnchen-Chutney-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha, gewürztes Hähnchen, Minz-Koriander-Chutney &amp; Zwiebeln.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#04 Hähnchen-Chutney-Rolle', 6.5)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-left"><img src="chickenfajitaroll.jpeg" alt="#05 Hähnchen-Fajita-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#05 Hähnchen-Fajita-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha, Fajita-Hähnchen, Paprika, Zwiebeln &amp; Chutney.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#05 Hähnchen-Fajita-Rolle', 6.5)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-right"><img src="chickenomelletroll.jpeg" alt="#06 Omelett-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#06 Omelett-Rolle</span><span class="product-price-tag">5,00 €</span></div><p class="product-desc">Paratha, Ei-Omelett, Zwiebeln, grüne Chilis &amp; Salz.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#06 Omelett-Rolle', 5)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-left"><img src="chickenmozzarellaroll.jpeg" alt="#07 Chicken Mozzarella Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#07 Chicken Mozzarella Rolle</span><span class="product-price-tag">7,50 €</span></div><p class="product-desc">Paratha, Hähnchen, Mozzarella-Käse, Zwiebeln &amp; Gewürze.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#07 Chicken Mozzarella Rolle', 7.5)">+ Cart</button></div></div></div>
         </div>
 
-        <!-- #08–#11 Sides -->
+        <!-- #08–#11 Sides (Alternating Left / Center Empty / Right) -->
         <h2 class="menu-section-heading"><i class="fa-solid fa-mortar-pestle"></i> Beilagen &amp; Extras / Sides</h2>
         <div class="product-showcase-grid">
-            <div class="product-photo-card"><img src="paratha.jpeg" alt="#08 Plain Paratha"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#08 Plain Paratha (1 Stk.)</span><span class="product-price-tag">2,50 €</span></div><p class="product-desc">Knuspriges, in Schichten gebackenes Fladenbrot.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#08 Plain Paratha (1 Stk.)', 2.5)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="shamikabab.jpeg" alt="#09 Shami Kebab"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#09 Shami Kebab (1 Stk.)</span><span class="product-price-tag">4,00 €</span></div><p class="product-desc">Würziger Bratling aus Rindfleisch, Kichererbsen &amp; Gewürzen.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#09 Shami Kebab (1 Stk.)', 4)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="Raita.pic.png.jpeg" alt="#10 Raita"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#10 Raita</span><span class="product-price-tag">2,00 €</span></div><p class="product-desc">Joghurt-Dip mit Minze, Koriander &amp; Kreuzkümmel.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#10 Raita', 2)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="cocacolaligh.jpeg" alt="#11 Coca-Cola Can"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#11 Coca-Cola Can (330ml)</span><span class="product-price-tag">2,25 €</span></div><p class="product-desc">Erfrischendes Dosengetränk (inkl. Pfand).</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#11 Coca-Cola Can (330ml)', 2.25)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-left"><img src="paratha.jpeg" alt="#08 Plain Paratha"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#08 Plain Paratha (1 Stk.)</span><span class="product-price-tag">2,50 €</span></div><p class="product-desc">Knuspriges, in Schichten gebackenes Fladenbrot.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#08 Plain Paratha (1 Stk.)', 2.5)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-right"><img src="shamikabab.jpeg" alt="#09 Shami Kebab" onerror="this.onerror=null;this.src='shamikabab.jpg';"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#09 Shami Kebab (1 Stk.)</span><span class="product-price-tag">4,00 €</span></div><p class="product-desc">Würziger Bratling aus Rindfleisch, Kichererbsen &amp; Gewürzen.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#09 Shami Kebab (1 Stk.)', 4)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-left"><img src="Raita.pic.png.jpeg" alt="#10 Raita" onerror="this.onerror=null;this.src='raita.jpeg';"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#10 Raita</span><span class="product-price-tag">2,00 €</span></div><p class="product-desc">Joghurt-Dip mit Minze, Koriander &amp; Kreuzkümmel.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#10 Raita', 2)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-right"><img src="cocacolaligh.jpeg" alt="#11 Coca-Cola Can"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#11 Coca-Cola Can (330ml)</span><span class="product-price-tag">2,25 €</span></div><p class="product-desc">Erfrischendes Dosengetränk (inkl. Pfand).</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#11 Coca-Cola Can (330ml)', 2.25)">+ Cart</button></div></div></div>
         </div>
 
-        <!-- #12–#13 Desserts -->
+        <!-- #12–#13 Desserts (Left / Center Empty / Right) -->
         <h2 class="menu-section-heading"><i class="fa-solid fa-ice-cream"></i> Desserts / Nachspeisen</h2>
         <div class="product-showcase-grid">
-            <div class="product-photo-card">
+            <div class="product-photo-card slot-left">
                 <img src="kheer.jpeg" alt="#12 Kheer">
                 <div class="product-card-body">
                     <div class="product-title-row"><span class="product-photo-title">#12 Kheer (Milchreis)</span><span class="product-price-tag" id="kheerPrice">3,00 €</span></div>
@@ -301,7 +351,7 @@
                     <div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addVariant('#12 Kheer','kheerSelect')">+ Cart</button></div>
                 </div>
             </div>
-            <div class="product-photo-card"><img src="gulabjamon.jpeg" alt="#13 Gulab Jamun"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#13 Gulab Jamun (1 Stk.)</span><span class="product-price-tag">2,00 €</span></div><p class="product-desc">Frittiertes Milchbällchen in Rosenwasser-Kardamom-Sirup.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#13 Gulab Jamun (1 Stk.)', 2)">+ Cart</button></div></div></div>
+            <div class="product-photo-card slot-right"><img src="gulabjamon.jpeg" alt="#13 Gulab Jamun"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#13 Gulab Jamun (1 Stk.)</span><span class="product-price-tag">2,00 €</span></div><p class="product-desc">Frittiertes Milchbällchen in Rosenwasser-Kardamom-Sirup.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-btn" onclick="addCart('#13 Gulab Jamun (1 Stk.)', 2)">+ Cart</button></div></div></div>
         </div>
 
         <!-- Deals #101–#110 -->
@@ -314,8 +364,8 @@
         <section class="section-box" id="servicesSection">
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-concierge-bell"></i> Services</h2>
             <div class="services-grid">
-                <div class="offer-card"><div class="offer-top"><span class="offer-price">Party Services</span></div><p class="product-desc">Catering und Street-Food-Pakete für Feiern in Rinteln.</p><a class="btn-service-wa" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20Party%20Service%20Anfrage."><i class="fa-brands fa-whatsapp"></i> Anfragen</a></div>
-                <div class="offer-card"><div class="offer-top"><span class="offer-price">Birthday Services</span></div><p class="product-desc">Individuelle Pakete für Geburtstage nach Vereinbarung.</p><a class="btn-service-wa" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20Birthday%20Service%20Anfrage."><i class="fa-brands fa-whatsapp"></i> Anfragen</a></div>
+                <div class="offer-card slot-left"><div class="offer-top"><span class="offer-price">Party Services</span></div><p class="product-desc">Catering und Street-Food-Pakete für Feiern in Rinteln.</p><a class="btn-service-wa" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20Party%20Service%20Anfrage."><i class="fa-brands fa-whatsapp"></i> Anfragen</a></div>
+                <div class="offer-card slot-right"><div class="offer-top"><span class="offer-price">Birthday Services</span></div><p class="product-desc">Individuelle Pakete für Geburtstage nach Vereinbarung.</p><a class="btn-service-wa" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20Birthday%20Service%20Anfrage."><i class="fa-brands fa-whatsapp"></i> Anfragen</a></div>
             </div>
         </section>
 
@@ -341,9 +391,9 @@
         <section class="section-box">
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-qrcode"></i> Social Media &amp; QR Codes</h2>
             <div class="social-qr-grid">
-                <div class="social-qr-card"><img src="tiktok-qr.png" alt="TikTok QR" class="social-qr-img"><a class="btn-nav" target="_blank" rel="noopener" href="https://www.tiktok.com/@YOUR_HANDLE">TikTok</a></div>
-                <div class="social-qr-card"><img src="insta-qr.png" alt="Instagram QR" class="social-qr-img"><a class="btn-nav" target="_blank" rel="noopener" href="https://www.instagram.com/YOUR_HANDLE">Instagram</a></div>
-                <div class="social-qr-card"><img src="fb-qr.png" alt="Facebook QR" class="social-qr-img"><a class="btn-nav" target="_blank" rel="noopener" href="https://www.facebook.com/YOUR_PAGE">Facebook</a></div>
+                <div class="social-qr-card slot-left"><img src="tiktok-qr.png" alt="TikTok QR" class="social-qr-img"><a class="btn-nav" target="_blank" rel="noopener" href="https://www.tiktok.com/@YOUR_HANDLE">TikTok</a></div>
+                <div class="social-qr-card slot-right"><img src="insta-qr.png" alt="Instagram QR" class="social-qr-img"><a class="btn-nav" target="_blank" rel="noopener" href="https://www.instagram.com/YOUR_HANDLE">Instagram</a></div>
+                <div class="social-qr-card slot-left"><img src="fb-qr.png" alt="Facebook QR" class="social-qr-img"><a class="btn-nav" target="_blank" rel="noopener" href="https://www.facebook.com/YOUR_PAGE">Facebook</a></div>
             </div>
         </section>
 
@@ -432,10 +482,11 @@
             document.querySelectorAll('.order-btn').forEach(b => b.disabled = PRE_OPENING_LOCK);
 
             document.getElementById('dealsGrid').innerHTML = DEALS.map((d, i) => {
+                const slotClass = i % 2 === 0 ? 'slot-left' : 'slot-right';
                 const sel = d.dessert
                     ? `<select class="deal-dessert-select" id="dd_${i}"><option>Kheer</option><option>Gulab Jamun</option></select>`
                     : (d.variants ? `<select class="deal-dessert-select" id="dv_${i}"><option value="2 Stk.|3.50">2 Stk. — 3,50 €</option><option value="5 Stk.|6.00">5 Stk. — 6,00 €</option></select>` : '');
-                return `<div class="offer-card"><div class="offer-top"><span>${d.title}</span><span class="offer-price">${euro(d.price)}</span></div><p class="product-desc">${d.desc}</p><div class="deal-offer-footer">${sel}<button type="button" class="btn-add-cart order-btn" ${PRE_OPENING_LOCK ? 'disabled' : ''} onclick="addDeal(${i})">+ Cart</button></div></div>`;
+                return `<div class="offer-card ${slotClass}"><div class="offer-top"><span>${d.title}</span><span class="offer-price">${euro(d.price)}</span></div><p class="product-desc">${d.desc}</p><div class="deal-offer-footer">${sel}<button type="button" class="btn-add-cart order-btn" ${PRE_OPENING_LOCK ? 'disabled' : ''} onclick="addDeal(${i})">+ Cart</button></div></div>`;
             }).join('');
 
             document.getElementById('leftDrawerItems').innerHTML = QUICK_MENU.map(([n, p]) =>
@@ -555,12 +606,12 @@
         function renderFeedback() {
             const list = getFeedbacks();
             if (!list.length) {
-                document.getElementById('fbList').innerHTML = '<div class="offer-card"><div class="offer-top"><span>Karachi Street Food</span><span class="feedback-stars">★★★★★</span></div><p class="product-desc">5-Sterne-Startbewertung — Rinteln.</p></div>';
+                document.getElementById('fbList').innerHTML = '<div class="offer-card slot-left"><div class="offer-top"><span>Karachi Street Food</span><span class="feedback-stars">★★★★★</span></div><p class="product-desc">5-Sterne-Startbewertung — Rinteln.</p></div>';
                 return;
             }
             const avg = (list.reduce((s, x) => s + x.stars, 0) / list.length).toFixed(1).replace('.', ',');
             document.getElementById('headerRatingText').textContent = `${avg} / 5`;
-            document.getElementById('fbList').innerHTML = list.map(x => `<div class="offer-card"><div class="offer-top"><span>${x.name}</span><span class="feedback-stars">${'★'.repeat(x.stars)}</span></div><p class="product-desc">${x.comment}</p></div>`).join('');
+            document.getElementById('fbList').innerHTML = list.map((x, i) => `<div class="offer-card ${i % 2 === 0 ? 'slot-left' : 'slot-right'}"><div class="offer-top"><span>${x.name}</span><span class="feedback-stars">${'★'.repeat(x.stars)}</span></div><p class="product-desc">${x.comment}</p></div>`).join('');
         }
 
         function openLegal(type) {
