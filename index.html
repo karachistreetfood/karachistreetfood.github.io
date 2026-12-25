@@ -72,15 +72,55 @@
         }
 
         .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .lang-switcher {
-            display: inline-flex; align-items: center; gap: 4px;
-            background: rgba(0, 18, 7, 0.85); border: 1px solid var(--glass-border);
-            padding: 4px 6px; border-radius: 999px;
+
+        /* Globe language popover (does not close the page) */
+        .lang-switcher { position: relative; display: inline-flex; align-items: center; }
+        .globe-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 9px 13px;
+            border-radius: 20px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.25s;
         }
+        .globe-btn:hover, .lang-switcher.open .globe-btn {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+        }
+        .lang-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 120px;
+            background: #00240E;
+            border: 1.5px solid var(--accent-gold);
+            border-radius: 14px;
+            padding: 6px;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+            z-index: 260;
+        }
+        .lang-switcher.open .lang-menu { display: flex; }
         .lang-btn {
-            background: transparent; border: none; color: var(--pure-white);
-            padding: 5px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+            background: transparent;
+            border: none;
+            color: var(--pure-white);
+            padding: 7px 11px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: left;
         }
+        .lang-btn:hover { background: rgba(212, 175, 55, 0.18); }
         .lang-btn.active { background: var(--accent-gold); color: var(--text-dark); }
 
         .btn-nav {
@@ -459,13 +499,18 @@
             <a href="#feedbackSection" class="header-rating-badge"><i class="fa-solid fa-star"></i> <span id="headerRatingText">5,0 / 5</span></a>
         </div>
         <div class="header-actions">
-            <div class="lang-switcher" aria-label="Language switcher">
-                <button type="button" class="lang-btn active" data-lang="de" onclick="setLanguage('de')">DE</button>
-                <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
-                <button type="button" class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">AR</button>
-                <button type="button" class="lang-btn" data-lang="tr" onclick="setLanguage('tr')">TR</button>
-                <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
-                <button type="button" class="lang-btn" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+            <div class="lang-switcher" id="langSwitcher" aria-label="Language switcher">
+                <button type="button" class="globe-btn" id="globeBtn" onclick="toggleLangMenu(event)" aria-expanded="false">
+                    <i class="fa-solid fa-globe"></i> <span id="currentLangLabel">DE</span>
+                </button>
+                <div class="lang-menu" role="menu">
+                    <button type="button" class="lang-btn active" data-lang="de" onclick="setLanguage('de')">Deutsch (DE)</button>
+                    <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">English (EN)</button>
+                    <button type="button" class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">العربية (AR)</button>
+                    <button type="button" class="lang-btn" data-lang="tr" onclick="setLanguage('tr')">Türkçe (TR)</button>
+                    <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">Français (FR)</button>
+                    <button type="button" class="lang-btn" data-lang="ru" onclick="setLanguage('ru')">Русский (RU)</button>
+                </div>
             </div>
             <a href="#contactSection" class="btn-nav"><i class="fa-solid fa-address-book"></i> <span id="navContactLabel">Kontakt</span></a>
             <button type="button" class="btn-nav menu-trigger" onclick="toggleDrawer('leftDrawer', true)"><i class="fa-solid fa-bars"></i> <span id="navMenuLabel">Menu &amp; Deals</span></button>
@@ -872,6 +917,20 @@
         }
         window.addEventListener('resize', resizeFireworks);
 
+        function toggleLangMenu(e) {
+            e.stopPropagation();
+            const switcher = document.getElementById('langSwitcher');
+            const isOpen = switcher.classList.toggle('open');
+            document.getElementById('globeBtn').setAttribute('aria-expanded', String(isOpen));
+        }
+        document.addEventListener('click', () => {
+            const switcher = document.getElementById('langSwitcher');
+            if (switcher) {
+                switcher.classList.remove('open');
+                document.getElementById('globeBtn').setAttribute('aria-expanded', 'false');
+            }
+        });
+
         function renderTimingTable(langData) {
             document.getElementById('timingTable').innerHTML = TIMING_SCHEDULE.map((row, idx) =>
                 `<tr><td><strong>${langData.days[idx]}</strong></td><td>${row.hours}</td><td class="${row.open ? 'timing-status-open' : 'timing-status-closed'}">${row.open ? langData.openLabel : langData.closedLabel}</td></tr>`
@@ -884,7 +943,11 @@
             document.documentElement.lang = currentLang;
             document.documentElement.dir = t.dir;
 
+            document.getElementById('currentLangLabel').textContent = currentLang.toUpperCase();
             document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+            document.getElementById('langSwitcher').classList.remove('open');
+            document.getElementById('globeBtn').setAttribute('aria-expanded', 'false');
+
             document.getElementById('brandTagline').textContent = t.tagline;
             document.getElementById('navContactLabel').textContent = t.contact;
             document.getElementById('navMenuLabel').textContent = t.menu;
