@@ -699,9 +699,9 @@
             </div>
         </div>
 
-        <div class="closed-order-banner" id="closedOrderBanner" role="alert">
-            <i class="fa-regular fa-clock"></i>
-            <span id="closedOrderMessage">Nächste Lieferung heute um 11:00 Uhr möglich</span>
+        <div class="closed-order-banner active" id="closedOrderBanner" role="alert">
+            <i class="fa-solid fa-lock"></i>
+            <span id="closedOrderMessage">Bestellungen sind derzeit gesperrt — Opening Soon (noch nicht eröffnet).</span>
         </div>
 
         <div class="delivery-info-bar">
@@ -874,7 +874,7 @@
         <div class="cart-items-scroll" id="cartItemsContainer"></div>
         <div class="cart-footer">
             <div class="cart-total-row"><span>Gesamt</span><span id="cartTotalAmount">0,00 €</span></div>
-            <div class="min-order-warning" id="minOrderWarning">Mindestbestellwert: <strong>15,00 €</strong> (Kostenlose Lieferung nur Stadtgebiet Rinteln)</div>
+            <div class="min-order-warning" id="minOrderWarning">Bestellungen sind noch nicht freigeschaltet (Opening Soon).</div>
             <div class="account-lock-box" id="accountLockBox">
                 <span>Bitte einloggen oder registrieren, um zu bestellen.</span>
                 <button type="button" class="account-lock-link" onclick="openAuthModal('login')">Login / Register</button>
@@ -901,6 +901,12 @@
     </footer>
 
     <script>
+        /* =========================================================
+           BUSINESS LOCK:
+           true  = Ab sofort komplett gesperrt (Opening Soon, kein Order)
+           false = Normalbetrieb nach Öffnungszeiten freischalten
+           ========================================================= */
+        var PRE_OPENING_LOCK = true;
         var PAYMENT_METHOD = 'Cash on Delivery (Barzahlung)';
 
         function escapeHtml(str) {
@@ -1078,8 +1084,11 @@
         }
         setInterval(function() { goToPromoSlide(slideIdx + 1); }, 4500);
 
-        /* Operating Hours */
+        /* Operating Hours + Pre-Opening Lock */
         function getOrderingStatus() {
+            if (PRE_OPENING_LOCK) {
+                return { closed: true, message: 'Bestellungen sind derzeit gesperrt — Opening Soon (noch nicht eröffnet).' };
+            }
             var now = new Date(), day = now.getDay(), h = now.getHours(), isFriSat = (day === 5 || day === 6);
             if ((!isFriSat && h >= 0 && h < 10) || (isFriSat && h >= 2 && h < 10)) {
                 return { closed: true, message: 'Nächste Lieferung heute um 11:00 Uhr möglich' };
@@ -1128,14 +1137,18 @@
             openCartDrawer();
         }
         function addSingleItem(name, price) { if (getOrderingStatus().closed) return; addToCart({ id: 'item-' + name, title: name, details: '', price: price }); closeMenuDrawer(); openCartDrawer(); }
-        function addToCart(item) { var e = cart.find(function(c) { return c.id === item.id; }); if (e) e.qty++; else cart.push({ id: item.id, title: item.title, details: item.details, price: item.price, qty: 1 }); renderCart(); }
+        function addToCart(item) { if (getOrderingStatus().closed) return; var e = cart.find(function(c) { return c.id === item.id; }); if (e) e.qty++; else cart.push({ id: item.id, title: item.title, details: item.details, price: item.price, qty: 1 }); renderCart(); }
         function changeQty(i, d) { if (!cart[i]) return; cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); renderCart(); }
         function removeItem(i) { cart.splice(i, 1); renderCart(); }
         function renderCart() {
             var count = 0, sum = 0; cart.forEach(function(c) { count += c.qty; sum += c.price * c.qty; });
             document.getElementById('headerCartCount').textContent = count;
             document.getElementById('cartTotalAmount').textContent = euro(sum);
-            document.getElementById('minOrderWarning').innerHTML = (sum > 0 && sum < 15) ? ('Noch <strong>' + euro(15 - sum) + '</strong> bis <strong>15,00 €</strong> Mindestbestellwert.') : (sum >= 15 ? '<i class="fa-solid fa-circle-check"></i> Mindestbestellwert erreicht!' : 'Mindestbestellwert: <strong>15,00 €</strong> (Kostenlose Lieferung nur Stadtgebiet Rinteln)');
+            if (PRE_OPENING_LOCK) {
+                document.getElementById('minOrderWarning').innerHTML = '<i class="fa-solid fa-lock"></i> Bestellungen sind gesperrt (Opening Soon).';
+            } else {
+                document.getElementById('minOrderWarning').innerHTML = (sum > 0 && sum < 15) ? ('Noch <strong>' + euro(15 - sum) + '</strong> bis <strong>15,00 €</strong> Mindestbestellwert.') : (sum >= 15 ? '<i class="fa-solid fa-circle-check"></i> Mindestbestellwert erreicht!' : 'Mindestbestellwert: <strong>15,00 €</strong> (Kostenlose Lieferung nur Stadtgebiet Rinteln)');
+            }
             document.getElementById('cartItemsContainer').innerHTML = cart.length ? cart.map(function(c, i) {
                 return '<div class="cart-item-card"><div class="cart-item-title">' + escapeHtml(c.title) + '</div>' + (c.details ? '<div class="cart-item-sub">' + escapeHtml(c.details) + '</div>' : '') + '<div class="cart-item-controls"><div class="qty-box"><button type="button" class="qty-btn" onclick="changeQty(' + i + ',-1)">-</button><span>' + c.qty + '</span><button type="button" class="qty-btn" onclick="changeQty(' + i + ',1)">+</button></div><span style="color:var(--accent-gold);font-weight:800;">' + euro(c.price * c.qty) + '</span><button type="button" class="remove-btn" onclick="removeItem(' + i + ')">Löschen</button></div></div>';
             }).join('') : '<p style="color:rgba(255,255,255,0.75);font-size:0.92rem;">Ihr Cart ist leer.</p>';
