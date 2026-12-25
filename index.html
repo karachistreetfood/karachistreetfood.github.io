@@ -255,7 +255,7 @@
         .timeline-showcase { margin: 0 auto 18px; border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); background: rgba(0, 24, 9, 0.45); }
         .timeline-showcase img { width: 100%; height: auto; display: block; }
 
-        /* 7-Slide Promo Slider */
+        /* Promo Slider */
         .promo-slider-wrapper {
             position: relative; overflow: hidden; border-radius: 16px;
             border: 1px solid var(--accent-gold); background: rgba(0, 24, 9, 0.86); margin-bottom: 18px;
@@ -444,12 +444,12 @@
                     <div class="opening-soon-slide">
                         <h2>Opening Soon</h2>
                         <h3>Authentisches Street Food in Rinteln</h3>
-                        <p>Frisch zubereitetes Biryani (Small 400gm &amp; Big 700gm), Rolls, Beilagen, Drinks und Desserts — bald live für Sie.</p>
+                        <p>Frisch zubereitetes Biryani (#01–#02), Paratha Rolls (#03–#07), Beilagen (#08–#11) und Desserts (#12–#13) — bald live für Sie.</p>
                     </div>
                     <div class="opening-soon-slide">
                         <h2>Opening Soon</h2>
-                        <h3>Deals #101–#106</h3>
-                        <p>Combo Biryani (Big 700gm) + Coca-Cola (17,75 €), Roll Combo Deal (17,25 € inkl. Pfand), Roll Deals und Shami Kebab mit Kheer oder Gulab Jamun.</p>
+                        <h3>Deals #101–#110</h3>
+                        <p>Combo Biryani (#101–#102), Roll Combo Deals (#103–#107), Plain Paratha Deal (#108), Shami Kebab Deal (#109) und Gulab Jamun Deal (#110).</p>
                     </div>
                     <div class="opening-soon-slide">
                         <h2>Opening Soon</h2>
@@ -522,7 +522,7 @@
             <p>
                 Telefon / WhatsApp: +49 176 39234033<br>
                 E-Mail: mohsin.empired@outlook.com<br>
-                Website: https://karachistreetfood.de
+                Website: https://karachistreetfood.github.io
             </p>
             <p><a onclick="closeLegalModal(null, 'impressumModal')">← Zurück zur Startseite</a></p>
         </div>
@@ -566,7 +566,7 @@
         </div>
 
         <button type="button" class="drawer-deals-option" onclick="scrollToSection('dealsSection')">
-            <span><i class="fa-solid fa-tags"></i> Deals (#101–#106)</span><i class="fa-solid fa-chevron-right"></i>
+            <span><i class="fa-solid fa-tags"></i> Deals (#101–#110)</span><i class="fa-solid fa-chevron-right"></i>
         </button>
         <button type="button" class="drawer-services-option" onclick="scrollToSection('servicesSection')">
             <span><i class="fa-solid fa-concierge-bell"></i> Services</span><i class="fa-solid fa-chevron-right"></i>
@@ -576,46 +576,41 @@
         </button>
 
         <div class="drawer-category">
-            <div class="drawer-category-title"><i class="fa-solid fa-bowl-rice"></i> Hauptgericht / Biryani</div>
+            <div class="drawer-category-title"><i class="fa-solid fa-bowl-rice"></i> Biryani / Hähnchen-Biryani</div>
             <ul class="drawer-items">
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#01 Small Biryani (400gm)</span><span class="drawer-item-price">10,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#01 Small Biryani (400gm)', 10.00)">+ Cart</button></li>
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#02 Big Biryani (700gm)</span><span class="drawer-item-price">12,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#02 Big Biryani (700gm)', 12.00)">+ Cart</button></li>
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#03 Combo Biryani (Big 700gm)</span><span class="drawer-item-price">16,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#03 Combo Biryani (Big 700gm)', 16.00)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#01 Hähnchen-Biryani (Klein - 400g)</span><span class="drawer-item-price">10,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#01 Hähnchen-Biryani (Klein - 400g)', 10.00)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#02 Hähnchen-Biryani (Groß - 700g)</span><span class="drawer-item-price">12,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#02 Hähnchen-Biryani (Groß - 700g)', 12.00)">+ Cart</button></li>
             </ul>
         </div>
 
         <div class="drawer-category">
-            <div class="drawer-category-title"><i class="fa-solid fa-fire-burner"></i> Rolls (Rollen)</div>
+            <div class="drawer-category-title"><i class="fa-solid fa-fire-burner"></i> Rolls (Paratha Rollen)</div>
             <ul class="drawer-items">
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#04 Hähnchen-Tikka-Rolle</span><span class="drawer-item-price">6,50 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#04 Hähnchen-Tikka-Rolle', 6.50)">+ Cart</button></li>
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#05 Hähnchen-Chutney-Rolle</span><span class="drawer-item-price">6,50 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#05 Hähnchen-Chutney-Rolle', 6.50)">+ Cart</button></li>
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#06 Hähnchen-Fajita-Rolle</span><span class="drawer-item-price">6,50 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#06 Hähnchen-Fajita-Rolle', 6.50)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#03 Hähnchen-Tikka-Rolle</span><span class="drawer-item-price">6,50 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#03 Hähnchen-Tikka-Rolle', 6.50)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#04 Hähnchen-Chutney-Rolle</span><span class="drawer-item-price">6,50 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#04 Hähnchen-Chutney-Rolle', 6.50)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#05 Hähnchen-Fajita-Rolle</span><span class="drawer-item-price">6,50 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#05 Hähnchen-Fajita-Rolle', 6.50)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#06 Omelett-Rolle</span><span class="drawer-item-price">5,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#06 Omelett-Rolle', 5.00)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#07 Chicken Mozzarella Rolle</span><span class="drawer-item-price">7,50 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#07 Chicken Mozzarella Rolle', 7.50)">+ Cart</button></li>
             </ul>
         </div>
 
         <div class="drawer-category">
-            <div class="drawer-category-title"><i class="fa-solid fa-mortar-pestle"></i> Beilagen / Sides</div>
+            <div class="drawer-category-title"><i class="fa-solid fa-mortar-pestle"></i> Beilagen &amp; Extras / Sides</div>
             <ul class="drawer-items">
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#07 Raita</span><span class="drawer-item-price">2,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#07 Raita', 2.00)">+ Cart</button></li>
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#08 Shami Kebab (2 Stk.)</span><span class="drawer-item-price">5,50 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#08 Shami Kebab (2 Stk.)', 5.50)">+ Cart</button></li>
-            </ul>
-        </div>
-
-        <div class="drawer-category">
-            <div class="drawer-category-title"><i class="fa-solid fa-bottle-water"></i> Drinks / Getränke</div>
-            <ul class="drawer-items">
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#09 Coca-Cola Can (330ml) inkl. Pfand</span><span class="drawer-item-price">2,25 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#09 Coca-Cola Can (330ml, inkl. Pfand)', 2.25)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#08 Plain Paratha (1 Stk.)</span><span class="drawer-item-price">2,50 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#08 Plain Paratha (1 Stk.)', 2.50)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#09 Shami Kebab (1 Stk.)</span><span class="drawer-item-price">4,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#09 Shami Kebab (1 Stk.)', 4.00)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#10 Raita</span><span class="drawer-item-price">2,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#10 Raita', 2.00)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#11 Coca-Cola Can (330ml, inkl. Pfand)</span><span class="drawer-item-price">2,25 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#11 Coca-Cola Can (330ml, inkl. Pfand)', 2.25)">+ Cart</button></li>
             </ul>
         </div>
 
         <div class="drawer-category">
             <div class="drawer-category-title"><i class="fa-solid fa-ice-cream"></i> Desserts / Nachspeisen</div>
             <ul class="drawer-items">
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#10 Kheer — Klein</span><span class="drawer-item-price">3,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#10 Kheer (Klein)', 3.00)">+ Cart</button></li>
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#10 Kheer — Mittel</span><span class="drawer-item-price">4,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#10 Kheer (Mittel)', 4.00)">+ Cart</button></li>
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#10 Kheer — Groß</span><span class="drawer-item-price">5,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#10 Kheer (Groß)', 5.00)">+ Cart</button></li>
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#11 Gulab Jamun — 2 Stk.</span><span class="drawer-item-price">3,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#11 Gulab Jamun (2 Stk.)', 3.00)">+ Cart</button></li>
-                <li class="drawer-item-row"><div class="drawer-item-info"><span>#11 Gulab Jamun — 5 Stk.</span><span class="drawer-item-price">4,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#11 Gulab Jamun (5 Stk.)', 4.00)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#12 Kheer — Klein</span><span class="drawer-item-price">3,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#12 Kheer (Klein)', 3.00)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#12 Kheer — Mittel</span><span class="drawer-item-price">4,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#12 Kheer (Mittel)', 4.00)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#12 Kheer — Groß</span><span class="drawer-item-price">5,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#12 Kheer (Groß)', 5.00)">+ Cart</button></li>
+                <li class="drawer-item-row"><div class="drawer-item-info"><span>#13 Gulab Jamun (1 Stk.)</span><span class="drawer-item-price">2,00 €</span></div><button type="button" class="mini-cart-btn order-action-btn" onclick="addSingleItem('#13 Gulab Jamun (1 Stk.)', 2.00)">+ Cart</button></li>
             </ul>
         </div>
     </aside>
@@ -664,38 +659,38 @@
                     <span class="promo-price-pill">Kostenlos (ab 15,00 €)</span>
                 </div>
                 <div class="promo-slide">
-                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#101 Combo Deal: Big Chicken Biryani (700gm) + Raita + Coca-Cola (330ml, inkl. Pfand) + Kheer or Gulab Jamun</span></div>
+                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#101 Combo Chicken Biryani (Groß - 700g) + Raita + Kheer oder Gulab Jamun</span></div>
+                    <span class="promo-price-pill">16,00 €</span>
+                </div>
+                <div class="promo-slide">
+                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#102 Combo Chicken Biryani (Groß - 700g) + Raita + Kheer oder Gulab Jamun + Coca-Cola 330ml</span></div>
                     <span class="promo-price-pill">17,75 €</span>
                 </div>
                 <div class="promo-slide">
-                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#106 Roll Combo Deal: 2 Rolls + Kheer oder Gulab Jamun + Coca-Cola (330ml, inkl. Pfand)</span></div>
-                    <span class="promo-price-pill">17,25 €</span>
+                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#103–#105 Combo Rollen Deals (Tikka, Chutney, Fajita) + Kheer/Gulab Jamun + Cola</span></div>
+                    <span class="promo-price-pill">11,50 €</span>
                 </div>
                 <div class="promo-slide">
-                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#103 Deal Roll: Chicken Chutney Roll + Kheer or Gulab Jamun</span></div>
-                    <span class="promo-price-pill">8,00 €</span>
+                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#106 Combo Omelett-Rolle + Kheer/Gulab Jamun + Cola</span></div>
+                    <span class="promo-price-pill">10,00 €</span>
                 </div>
                 <div class="promo-slide">
-                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#104 Deal Roll: Chicken Fajita Roll + Kheer or Gulab Jamun</span></div>
-                    <span class="promo-price-pill">8,00 €</span>
+                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#107 Combo Chicken Mozzarella Rolle + Kheer/Gulab Jamun + Cola</span></div>
+                    <span class="promo-price-pill">12,50 €</span>
                 </div>
                 <div class="promo-slide">
-                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#105 Shami Kebab (2 pcs) + Raita + Kheer or Gulab Jamun</span></div>
-                    <span class="promo-price-pill">9,00 €</span>
-                </div>
-                <div class="promo-slide">
-                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#102 Deal Roll: Chicken Tikka Roll + Kheer or Gulab Jamun</span></div>
-                    <span class="promo-price-pill">8,00 €</span>
+                    <div class="promo-slide-left"><i class="fa-solid fa-tags"></i><span>#108 Plain Paratha (4,00 €) &bull; #109 Shami Kebab (7,00 €) &bull; #110 Gulab Jamun Deal (ab 3,50 €)</span></div>
+                    <span class="promo-price-pill">Deals</span>
                 </div>
             </div>
             <div class="promo-dots" id="promoDots">
-                <button type="button" class="promo-dot active" aria-label="Slide 1: Delivery" onclick="goToPromoSlide(0)"></button>
-                <button type="button" class="promo-dot" aria-label="Slide 2: Deal #101" onclick="goToPromoSlide(1)"></button>
-                <button type="button" class="promo-dot" aria-label="Slide 3: Deal #106" onclick="goToPromoSlide(2)"></button>
-                <button type="button" class="promo-dot" aria-label="Slide 4: Deal #103" onclick="goToPromoSlide(3)"></button>
-                <button type="button" class="promo-dot" aria-label="Slide 5: Deal #104" onclick="goToPromoSlide(4)"></button>
-                <button type="button" class="promo-dot" aria-label="Slide 6: Deal #105" onclick="goToPromoSlide(5)"></button>
-                <button type="button" class="promo-dot" aria-label="Slide 7: Deal #102" onclick="goToPromoSlide(6)"></button>
+                <button type="button" class="promo-dot active" aria-label="Slide 1" onclick="goToPromoSlide(0)"></button>
+                <button type="button" class="promo-dot" aria-label="Slide 2" onclick="goToPromoSlide(1)"></button>
+                <button type="button" class="promo-dot" aria-label="Slide 3" onclick="goToPromoSlide(2)"></button>
+                <button type="button" class="promo-dot" aria-label="Slide 4" onclick="goToPromoSlide(3)"></button>
+                <button type="button" class="promo-dot" aria-label="Slide 5" onclick="goToPromoSlide(4)"></button>
+                <button type="button" class="promo-dot" aria-label="Slide 6" onclick="goToPromoSlide(5)"></button>
+                <button type="button" class="promo-dot" aria-label="Slide 7" onclick="goToPromoSlide(6)"></button>
             </div>
         </div>
 
@@ -711,83 +706,132 @@
         </div>
 
         <!-- BIRYANI -->
-        <h2 class="menu-section-heading"><i class="fa-solid fa-bowl-rice"></i> Hauptgericht / Biryani</h2>
+        <h2 class="menu-section-heading"><i class="fa-solid fa-bowl-rice"></i> Biryani / Hähnchen-Biryani</h2>
         <div class="product-showcase-grid">
-            <div class="product-photo-card"><img src="Chickenbiryani.pic.png" alt="#01 Small Biryani (400gm)"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#01 Small Biryani (400gm)</span><span class="product-price-tag">10,00 €</span></div><p class="product-desc">Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt &amp; Biryani-Gewürze (400gm)</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#01 Small Biryani (400gm)', 10.00)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="Chickenbiryani.pic.png" alt="#02 Big Biryani (700gm)"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#02 Big Biryani (700gm)</span><span class="product-price-tag">12,00 €</span></div><p class="product-desc">Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt &amp; Biryani-Gewürze (700gm)</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#02 Big Biryani (700gm)', 12.00)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="Chickenbiryani.pic.png" alt="#03 Combo Biryani (Big 700gm)"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#03 Combo Biryani (Big 700gm)</span><span class="product-price-tag">16,00 €</span></div><p class="product-desc">Inklusive Big Chicken Biryani (700gm), Raita und wahlweise Kheer oder Gulab Jamun.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#03 Combo Biryani (Big 700gm)', 16.00)">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="Chickenbiryani.pic.png" alt="#01 Hähnchen-Biryani (Klein - 400g)"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#01 Hähnchen-Biryani (Klein - 400g)</span><span class="product-price-tag">10,00 €</span></div><p class="product-desc">Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt &amp; Biryani-Gewürze. Inkl. kleinem Raita.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#01 Hähnchen-Biryani (Klein - 400g)', 10.00)">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="Chickenbiryani.pic.png" alt="#02 Hähnchen-Biryani (Groß - 700g)"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#02 Hähnchen-Biryani (Groß - 700g)</span><span class="product-price-tag">12,00 €</span></div><p class="product-desc">Große Portion traditioneller Biryani mit saftigen Hähnchenstücken, Gewürzen, Zwiebeln &amp; Tomaten. Inkl. Raita.</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#02 Hähnchen-Biryani (Groß - 700g)', 12.00)">+ Cart</button></div></div></div>
         </div>
 
         <!-- ROLLS -->
-        <h2 class="menu-section-heading"><i class="fa-solid fa-fire-burner"></i> Rolls (Rollen)</h2>
+        <h2 class="menu-section-heading"><i class="fa-solid fa-fire-burner"></i> Rolls (Paratha Rollen)</h2>
         <div class="product-showcase-grid">
-            <div class="product-photo-card"><img src="chickentikkaroll.pic.png.jpeg" alt="#04 Hähnchen-Tikka-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#04 Hähnchen-Tikka-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha-Fladenbrot, Tikka-Hähnchen, Zwiebeln, grüne Minz-Koriander-Joghurt-Chutney</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#04 Hähnchen-Tikka-Rolle', 6.50)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="chickenchutneyroll.pic.png.jpeg" alt="#05 Hähnchen-Chutney-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#05 Hähnchen-Chutney-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha-Fladenbrot, gewürztes Hähnchen, grüne Minz-Koriander-Joghurt-Chutney &amp; Zwiebeln</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#05 Hähnchen-Chutney-Rolle', 6.50)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="chickenfajitaroll.pic.png.jpeg" alt="#06 Hähnchen-Fajita-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#06 Hähnchen-Fajita-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha-Fladenbrot, Fajita-Hähnchen, Paprika, Zwiebeln, grüne Minz-Koriander-Chutney</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#06 Hähnchen-Fajita-Rolle', 6.50)">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="chickentikkaroll.pic.png.jpeg" alt="#03 Hähnchen-Tikka-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#03 Hähnchen-Tikka-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha-Fladenbrot, Tikka-Hähnchen, Zwiebeln, grüne Minz-Koriander-Joghurt-Chutney</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#03 Hähnchen-Tikka-Rolle', 6.50)">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="chickenchutneyroll.pic.png.jpeg" alt="#04 Hähnchen-Chutney-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#04 Hähnchen-Chutney-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha-Fladenbrot, gewürztes Hähnchen, grüne Minz-Koriander-Joghurt-Chutney &amp; Zwiebeln</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#04 Hähnchen-Chutney-Rolle', 6.50)">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="chickenfajitaroll.pic.png.jpeg" alt="#05 Hähnchen-Fajita-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#05 Hähnchen-Fajita-Rolle</span><span class="product-price-tag">6,50 €</span></div><p class="product-desc">Paratha-Fladenbrot, Fajita-Hähnchen, Paprika, Zwiebeln, grüne Minz-Koriander-Chutney</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#05 Hähnchen-Fajita-Rolle', 6.50)">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="chickenfajitaroll.pic.png.jpeg" alt="#06 Omelett-Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#06 Omelett-Rolle</span><span class="product-price-tag">5,00 €</span></div><p class="product-desc">Paratha-Fladenbrot, Ei (Omelett), Zwiebeln, grüne Chilis, Salz</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#06 Omelett-Rolle', 5.00)">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="chickentikkaroll.pic.png.jpeg" alt="#07 Chicken Mozzarella Rolle"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#07 Chicken Mozzarella Rolle</span><span class="product-price-tag">7,50 €</span></div><p class="product-desc">Paratha-Fladenbrot, Hähnchen, Mozzarella-Käse, Zwiebeln &amp; Gewürze</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#07 Chicken Mozzarella Rolle', 7.50)">+ Cart</button></div></div></div>
         </div>
 
-        <!-- SIDES -->
-        <h2 class="menu-section-heading"><i class="fa-solid fa-mortar-pestle"></i> Beilagen / Sides</h2>
+        <!-- BEILAGEN & EXTRAS / SIDES -->
+        <h2 class="menu-section-heading" id="drinksSection"><i class="fa-solid fa-mortar-pestle"></i> Beilagen &amp; Extras / Sides</h2>
         <div class="product-showcase-grid">
-            <div class="product-photo-card"><img src="Raita.pic.png.jpeg" alt="#07 Raita"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#07 Raita</span><span class="product-price-tag">2,00 €</span></div><p class="product-desc">Joghurt-Dip mit Minze, Koriander &amp; Kreuzkümmel</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#07 Raita', 2.00)">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="shamikabab.pic.png.jpeg" alt="#08 Shami Kebab"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#08 Shami Kebab (2 Stk.)</span><span class="product-price-tag">5,50 €</span></div><p class="product-desc">Würzige Bratlinge aus Rindfleisch, Kichererbsenlinsen &amp; traditionellen Gewürzen</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#08 Shami Kebab (2 Stk.)', 5.50)">+ Cart</button></div></div></div>
-        </div>
-
-        <!-- DRINKS -->
-        <h2 class="menu-section-heading" id="drinksSection"><i class="fa-solid fa-bottle-water"></i> Drinks / Getränke</h2>
-        <div class="product-showcase-grid">
-            <div class="product-photo-card">
-                <img src="coca cola.jpeg" alt="#09 Coca-Cola Can (330ml)">
-                <div class="product-card-body">
-                    <div class="product-title-row"><span class="product-photo-title">#09 Coca-Cola Can (330ml)</span><span class="product-price-tag">2,25 €</span></div>
-                    <p class="product-desc">Dose 330ml, inkl. Pfand</p>
-                    <div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#09 Coca-Cola Can (330ml, inkl. Pfand)', 2.25)">+ Cart</button></div>
-                </div>
-            </div>
+            <div class="product-photo-card"><img src="Raita.pic.png.jpeg" alt="#08 Plain Paratha (1 Stk.)"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#08 Plain Paratha (1 Stk.)</span><span class="product-price-tag">2,50 €</span></div><p class="product-desc">Knuspriges, in Schichten gebackenes Fladenbrot</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#08 Plain Paratha (1 Stk.)', 2.50)">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="shamikabab.pic.png.jpeg" alt="#09 Shami Kebab (1 Stk.)"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#09 Shami Kebab (1 Stk.)</span><span class="product-price-tag">4,00 €</span></div><p class="product-desc">Würziger Bratling aus Rindfleisch, Kichererbsen &amp; traditionellen Gewürzen</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#09 Shami Kebab (1 Stk.)', 4.00)">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="Raita.pic.png.jpeg" alt="#10 Raita"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#10 Raita</span><span class="product-price-tag">2,00 €</span></div><p class="product-desc">Joghurt-Dip mit frischer Minze, Koriander &amp; Kreuzkümmel</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#10 Raita', 2.00)">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="coca cola.jpeg" alt="#11 Coca-Cola Can (330ml)"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#11 Coca-Cola Can (330ml)</span><span class="product-price-tag">2,25 €</span></div><p class="product-desc">Erfrischendes Dosengetränk (inkl. Pfand)</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#11 Coca-Cola Can (330ml, inkl. Pfand)', 2.25)">+ Cart</button></div></div></div>
         </div>
 
         <!-- DESSERTS -->
         <h2 class="menu-section-heading"><i class="fa-solid fa-ice-cream"></i> Desserts / Nachspeisen</h2>
         <div class="product-showcase-grid">
-            <div class="product-photo-card"><img src="Kheer.pic.png" alt="#10 Kheer"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#10 Kheer (Milchreis)</span><span class="product-price-tag" id="kheerPriceLabel">ab 3,00 €</span></div><p class="product-desc">Cremiger Milchreis mit Kardamom, Mandeln &amp; Pistazien</p><select class="variant-select" id="kheerSizeSelect" onchange="updateKheerPrice()"><option value="Klein|3.00">Klein — 3,00 €</option><option value="Mittel|4.00">Mittel — 4,00 €</option><option value="Groß|5.00">Groß — 5,00 €</option></select><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSelectedKheer()">+ Cart</button></div></div></div>
-            <div class="product-photo-card"><img src="Gulabjamon.pic.png" alt="#11 Gulab Jamun"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#11 Gulab Jamun</span><span class="product-price-tag" id="gulabPriceLabel">ab 3,00 €</span></div><p class="product-desc">Frittierte Milchbällchen in Rosenwasser-Kardamom-Sirup</p><select class="variant-select" id="gulabSizeSelect" onchange="updateGulabPrice()"><option value="2 Stk.|3.00">2 Stk. — 3,00 €</option><option value="5 Stk.|4.00">5 Stk. — 4,00 €</option></select><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSelectedGulab()">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="Kheer.pic.png" alt="#12 Kheer (Milchreis)"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#12 Kheer (Milchreis)</span><span class="product-price-tag" id="kheerPriceLabel">ab 3,00 €</span></div><p class="product-desc">Cremiger Milchreis mit Kardamom, Mandeln &amp; Pistazien</p><select class="variant-select" id="kheerSizeSelect" onchange="updateKheerPrice()"><option value="Klein|3.00">Klein — 3,00 €</option><option value="Mittel|4.00">Mittel — 4,00 €</option><option value="Groß|5.00">Groß — 5,00 €</option></select><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSelectedKheer()">+ Cart</button></div></div></div>
+            <div class="product-photo-card"><img src="Gulabjamon.pic.png" alt="#13 Gulab Jamun (1 Stk.)"><div class="product-card-body"><div class="product-title-row"><span class="product-photo-title">#13 Gulab Jamun (1 Stk.)</span><span class="product-price-tag">2,00 €</span></div><p class="product-desc">Frittiertes Milchbällchen in warmem Rosenwasser-Kardamom-Sirup</p><div class="product-photo-footer"><button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#13 Gulab Jamun (1 Stk.)', 2.00)">+ Cart</button></div></div></div>
         </div>
 
-        <!-- DEALS -->
+        <!-- DEALS (#101–#110) -->
         <section class="deals-standalone-section" id="dealsSection">
-            <h2 class="menu-section-heading" style="margin-top: 0;"><i class="fa-solid fa-tags"></i> Deals (#101–#106)</h2>
+            <h2 class="menu-section-heading" style="margin-top: 0;"><i class="fa-solid fa-tags"></i> Combo Deals &amp; Angebote (#101–#110)</h2>
             <div class="deals-grid">
-                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#101 Combo Deal: Big Chicken Biryani (700gm) + Raita + Coca-Cola (330ml, inkl. Pfand) + Kheer or Gulab Jamun</span><span class="deal-offer-price">17,75 €</span></div><p class="deal-offer-items">Inklusive Big Chicken Biryani (700gm), Raita, Coca-Cola Can (330ml, inkl. Pfand) und wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal1Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#101 Combo Deal: Big Chicken Biryani (700gm) + Raita + Coca-Cola (330ml, inkl. Pfand)', 'deal1Dessert', 17.75)">+ Cart</button></div></div>
                 <div class="deal-offer-card">
-                    <div class="deal-offer-top">
-                        <span class="deal-offer-title">#106 Roll Combo Deal: 2 Rolls + Kheer oder Gulab Jamun + Coca-Cola (330ml, inkl. Pfand)</span>
-                        <span class="deal-offer-price">17,25 €</span>
-                    </div>
-                    <p class="deal-offer-items">Wählen Sie 2 beliebige Rolls aus unseren 3 Sorten (Tikka, Chutney, Fajita), dazu Kheer oder Gulab Jamun und Coca-Cola 330ml (inkl. Pfand).</p>
-                    <div class="deal-selectors-stack">
-                        <select class="deal-dessert-select" id="deal6Roll1">
-                            <option value="Hähnchen-Tikka-Rolle">Roll 1: Hähnchen-Tikka-Rolle</option>
-                            <option value="Hähnchen-Chutney-Rolle">Roll 1: Hähnchen-Chutney-Rolle</option>
-                            <option value="Hähnchen-Fajita-Rolle">Roll 1: Hähnchen-Fajita-Rolle</option>
-                        </select>
-                        <select class="deal-dessert-select" id="deal6Roll2">
-                            <option value="Hähnchen-Tikka-Rolle">Roll 2: Hähnchen-Tikka-Rolle</option>
-                            <option value="Hähnchen-Chutney-Rolle" selected>Roll 2: Hähnchen-Chutney-Rolle</option>
-                            <option value="Hähnchen-Fajita-Rolle">Roll 2: Hähnchen-Fajita-Rolle</option>
-                        </select>
-                    </div>
+                    <div class="deal-offer-top"><span class="deal-offer-title">#101 Combo Chicken Biryani (Groß - 700g)</span><span class="deal-offer-price">16,00 €</span></div>
+                    <p class="deal-offer-items">Biryani + Raita + Kheer oder Gulab Jamun</p>
                     <div class="deal-offer-footer">
-                        <select class="deal-dessert-select" id="deal6Dessert">
-                            <option value="Kheer">Kheer</option>
-                            <option value="Gulab Jamun">Gulab Jamun</option>
-                        </select>
-                        <button type="button" class="btn-add-cart order-action-btn" onclick="addRollComboDeal()">+ Cart</button>
+                        <select class="deal-dessert-select" id="deal101Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#101 Combo Chicken Biryani (Groß - 700g) + Raita', 'deal101Dessert', 16.00)">+ Cart</button>
                     </div>
                 </div>
-                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#103 Deal Roll: Chicken Chutney Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Chutney Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal3Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#103 Deal Roll: Chicken Chutney Roll', 'deal3Dessert', 8.00)">+ Cart</button></div></div>
-                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#104 Deal Roll: Chicken Fajita Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Fajita Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal4Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#104 Deal Roll: Chicken Fajita Roll', 'deal4Dessert', 8.00)">+ Cart</button></div></div>
-                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#105 Shami Kebab (2 pcs) + Raita + Kheer or Gulab Jamun</span><span class="deal-offer-price">9,00 €</span></div><p class="deal-offer-items">2 Stück Shami Kebab mit Raita und wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal5Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#105 Shami Kebab (2 pcs) + Raita', 'deal5Dessert', 9.00)">+ Cart</button></div></div>
-                <div class="deal-offer-card"><div class="deal-offer-top"><span class="deal-offer-title">#102 Deal Roll: Chicken Tikka Roll + Kheer or Gulab Jamun</span><span class="deal-offer-price">8,00 €</span></div><p class="deal-offer-items">Chicken Tikka Roll mit wahlweise Kheer oder Gulab Jamun.</p><div class="deal-offer-footer"><select class="deal-dessert-select" id="deal2Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select><button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#102 Deal Roll: Chicken Tikka Roll', 'deal2Dessert', 8.00)">+ Cart</button></div></div>
+
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top"><span class="deal-offer-title">#102 Combo Chicken Biryani (Groß - 700g) + Cola</span><span class="deal-offer-price">17,75 €</span></div>
+                    <p class="deal-offer-items">Biryani + Raita + Kheer oder Gulab Jamun + Coca-Cola 330ml (inkl. Pfand)</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal102Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#102 Combo Chicken Biryani (Groß - 700g) + Raita + Cola 330ml', 'deal102Dessert', 17.75)">+ Cart</button>
+                    </div>
+                </div>
+
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top"><span class="deal-offer-title">#103 Combo Hähnchen-Tikka-Rolle</span><span class="deal-offer-price">11,50 €</span></div>
+                    <p class="deal-offer-items">Tikka-Rolle + Kheer oder Gulab Jamun + Coca-Cola 330ml (inkl. Pfand)</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal103Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#103 Combo Hähnchen-Tikka-Rolle + Cola 330ml', 'deal103Dessert', 11.50)">+ Cart</button>
+                    </div>
+                </div>
+
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top"><span class="deal-offer-title">#104 Combo Hähnchen-Chutney-Rolle</span><span class="deal-offer-price">11,50 €</span></div>
+                    <p class="deal-offer-items">Chutney-Rolle + Kheer oder Gulab Jamun + Coca-Cola 330ml (inkl. Pfand)</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal104Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#104 Combo Hähnchen-Chutney-Rolle + Cola 330ml', 'deal104Dessert', 11.50)">+ Cart</button>
+                    </div>
+                </div>
+
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top"><span class="deal-offer-title">#105 Combo Hähnchen-Fajita-Rolle</span><span class="deal-offer-price">11,50 €</span></div>
+                    <p class="deal-offer-items">Fajita-Rolle + Kheer oder Gulab Jamun + Coca-Cola 330ml (inkl. Pfand)</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal105Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#105 Combo Hähnchen-Fajita-Rolle + Cola 330ml', 'deal105Dessert', 11.50)">+ Cart</button>
+                    </div>
+                </div>
+
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top"><span class="deal-offer-title">#106 Combo Omelett-Rolle</span><span class="deal-offer-price">10,00 €</span></div>
+                    <p class="deal-offer-items">Omelett-Rolle + Kheer oder Gulab Jamun + Coca-Cola 330ml (inkl. Pfand)</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal106Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#106 Combo Omelett-Rolle + Cola 330ml', 'deal106Dessert', 10.00)">+ Cart</button>
+                    </div>
+                </div>
+
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top"><span class="deal-offer-title">#107 Combo Chicken Mozzarella Rolle</span><span class="deal-offer-price">12,50 €</span></div>
+                    <p class="deal-offer-items">Chicken Mozzarella Rolle + Kheer oder Gulab Jamun + Coca-Cola 330ml (inkl. Pfand)</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal107Dessert"><option value="Kheer">Kheer</option><option value="Gulab Jamun">Gulab Jamun</option></select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDealSelection('#107 Combo Chicken Mozzarella Rolle + Cola 330ml', 'deal107Dessert', 12.50)">+ Cart</button>
+                    </div>
+                </div>
+
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top"><span class="deal-offer-title">#108 Plain Paratha Deal (2 Stk.)</span><span class="deal-offer-price">4,00 €</span></div>
+                    <p class="deal-offer-items">2 frisch zubereitete, knusprige Paratha-Fladenbrote</p>
+                    <div class="deal-offer-footer">
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#108 Plain Paratha Deal (2 Stk.)', 4.00)">+ Cart</button>
+                    </div>
+                </div>
+
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top"><span class="deal-offer-title">#109 Shami Kebab Deal (2 Stk.)</span><span class="deal-offer-price">7,00 €</span></div>
+                    <p class="deal-offer-items">2 würzige traditionelle Shami Kebabs mit Zwiebelringen &amp; Zitrone</p>
+                    <div class="deal-offer-footer">
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addSingleItem('#109 Shami Kebab Deal (2 Stk.)', 7.00)">+ Cart</button>
+                    </div>
+                </div>
+
+                <div class="deal-offer-card">
+                    <div class="deal-offer-top"><span class="deal-offer-title">#110 Gulab Jamun Deal</span><span class="deal-offer-price" id="deal110PriceLabel">ab 3,50 €</span></div>
+                    <p class="deal-offer-items">Frittierte süße Milchbällchen in aromatischem Zuckersirup</p>
+                    <div class="deal-offer-footer">
+                        <select class="deal-dessert-select" id="deal110SizeSelect" onchange="updateDeal110Price()">
+                            <option value="2 Stk.|3.50">2 Stk. — 3,50 €</option>
+                            <option value="5 Stk.|6.00">5 Stk. — 6,00 €</option>
+                        </select>
+                        <button type="button" class="btn-add-cart order-action-btn" onclick="addDeal110()">+ Cart</button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -796,7 +840,7 @@
             <h2 class="menu-section-heading" style="margin-top: 0;"><i class="fa-solid fa-concierge-bell"></i> Services</h2>
             <div class="services-grid">
                 <div class="service-offer-card"><span class="service-offer-title">Party Services</span><p class="service-offer-desc">Catering und Street-Food-Pakete für Partys, Feiern und Zusammenkünfte in Rinteln und Umgebung — individuell auf Gästezahl und Wünsche abgestimmt.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Party%20Services%20erfahren." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Party Service anfragen</a></div>
-                <div class="service-offer-card"><span class="service-offer-title">Birthday Services</span><p class="service-offer-desc">Spezielle Angebote und Catering für Geburtstage — mit Biryani (Small 400gm &amp; Big 700gm), Rolls, Beilagen, Drinks und Desserts nach Vereinbarung.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Birthday%20Services%20erfahren." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Birthday Service anfragen</a></div>
+                <div class="service-offer-card"><span class="service-offer-title">Birthday Services</span><p class="service-offer-desc">Spezielle Angebote und Catering für Geburtstage — mit Biryani (#01–#02), Rolls (#03–#07), Beilagen, Drinks und Desserts nach Vereinbarung.</p><a class="btn-service-wa" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20m%C3%B6chte%20mehr%20%C3%BCber%20Birthday%20Services%20erfahren." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Birthday Service anfragen</a></div>
             </div>
         </section>
 
@@ -901,11 +945,6 @@
     </footer>
 
     <script>
-        /* =========================================================
-           BUSINESS LOCK:
-           true  = Ab sofort komplett gesperrt (Opening Soon, kein Order)
-           false = Normalbetrieb nach Öffnungszeiten freischalten
-           ========================================================= */
         var PRE_OPENING_LOCK = true;
         var PAYMENT_METHOD = 'Cash on Delivery (Barzahlung)';
 
@@ -915,26 +954,15 @@
             });
         }
 
-        /* Legal Modals */
-        function openLegalModal(id) {
-            var el = document.getElementById(id);
-            if (el) el.classList.add('open');
-        }
-        function closeLegalModal(e, id) {
-            if (e && e.target !== e.currentTarget) return;
-            var el = document.getElementById(id);
-            if (el) el.classList.remove('open');
-        }
+        function openLegalModal(id) { var el = document.getElementById(id); if (el) el.classList.add('open'); }
+        function closeLegalModal(e, id) { if (e && e.target !== e.currentTarget) return; var el = document.getElementById(id); if (el) el.classList.remove('open'); }
 
-        /* Opening Soon Slideshow Controls */
         var openingIdx = 0, openingSlideCount = 3, openingTimer = null, openingStarted = false;
         function goToOpeningSlide(i) {
             openingIdx = ((i % openingSlideCount) + openingSlideCount) % openingSlideCount;
             var track = document.getElementById('openingSoonTrack');
             if (track) track.style.transform = 'translateX(-' + (openingIdx * (100 / openingSlideCount)) + '%)';
-            document.querySelectorAll('#openingDots .opening-dot').forEach(function(dot, idx) {
-                dot.classList.toggle('active', idx === openingIdx);
-            });
+            document.querySelectorAll('#openingDots .opening-dot').forEach(function(dot, idx) { dot.classList.toggle('active', idx === openingIdx); });
         }
         function nextOpeningSlide() { goToOpeningSlide(openingIdx + 1); }
         function prevOpeningSlide() { goToOpeningSlide(openingIdx - 1); }
@@ -953,15 +981,10 @@
             goToOpeningSlide(0);
             el.classList.add('show');
             openingTimer = setInterval(function() {
-                if (openingIdx < openingSlideCount - 1) {
-                    nextOpeningSlide();
-                } else {
-                    closeOpeningSoonSlideshow();
-                }
+                if (openingIdx < openingSlideCount - 1) nextOpeningSlide(); else closeOpeningSoonSlideshow();
             }, 2600);
         }
 
-        /* Welcome Fireworks (6s) -> Opening Soon Slideshow */
         (function() {
             var overlay = document.getElementById('welcomeOverlay'), canvas = document.getElementById('fireworksCanvas');
             if (!overlay || !canvas) { startOpeningSoonSlideshow(); return; }
@@ -989,23 +1012,17 @@
             }
             loop();
             setTimeout(function() {
-                overlay.classList.add('hide');
-                clearInterval(t);
-                startOpeningSoonSlideshow();
+                overlay.classList.add('hide'); clearInterval(t); startOpeningSoonSlideshow();
                 setTimeout(function() { cancelAnimationFrame(id); overlay.remove(); }, 950);
             }, 6000);
         })();
 
-        /* 5-Star Feedback System */
         var FEEDBACK_KEY = 'ksf_feedback_v1', selectedStars = 5;
         function loadFeedback() {
             try { var s = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || 'null'); if (Array.isArray(s) && s.length) return s; } catch (e) {}
             return [{ name: 'Karachi Street Food', stars: 5, comment: '5-Sterne-Qualität — frisch zubereitetes Biryani, Rolls und schnelle Lieferung in Rinteln.' }];
         }
-        function selectFeedbackStar(n) {
-            selectedStars = n;
-            document.querySelectorAll('.star-picker-btn').forEach(function(b) { b.classList.toggle('active', parseInt(b.getAttribute('data-star'), 10) <= n); });
-        }
+        function selectFeedbackStar(n) { selectedStars = n; document.querySelectorAll('.star-picker-btn').forEach(function(b) { b.classList.toggle('active', parseInt(b.getAttribute('data-star'), 10) <= n); }); }
         function starsHtml(n) { var h = ''; for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= n ? 'fa-solid' : 'fa-regular') + ' fa-star"></i>'; return h; }
         function renderFeedback() {
             var list = loadFeedback(), sum = 0; list.forEach(function(r) { sum += Number(r.stars || 5); });
@@ -1028,7 +1045,6 @@
             selectFeedbackStar(5); renderFeedback();
         }
 
-        /* Auth System */
         var USERS_KEY = 'ksf_users_v1', SESSION_KEY = 'ksf_session_v1', currentUser = null;
         function loadUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (e) { return []; } }
         function setSessionUser(u) {
@@ -1073,26 +1089,18 @@
         }
         function handleHeaderAuthClick() { if (currentUser) setSessionUser(null); else openAuthModal('login'); }
 
-        /* Promo Slider */
         var slideIdx = 0, promoSlideCount = 7;
         function goToPromoSlide(i) {
             slideIdx = ((i % promoSlideCount) + promoSlideCount) % promoSlideCount;
-            var stepPercent = 100 / promoSlideCount;
-            document.getElementById('promoSliderTrack').style.transform = 'translateX(-' + (slideIdx * stepPercent) + '%)';
-            var dots = document.querySelectorAll('#promoDots .promo-dot');
-            dots.forEach(function(dot, idx) { dot.classList.toggle('active', idx === slideIdx); });
+            document.getElementById('promoSliderTrack').style.transform = 'translateX(-' + (slideIdx * (100 / promoSlideCount)) + '%)';
+            document.querySelectorAll('#promoDots .promo-dot').forEach(function(dot, idx) { dot.classList.toggle('active', idx === slideIdx); });
         }
         setInterval(function() { goToPromoSlide(slideIdx + 1); }, 4500);
 
-        /* Operating Hours + Pre-Opening Lock */
         function getOrderingStatus() {
-            if (PRE_OPENING_LOCK) {
-                return { closed: true, message: 'Bestellungen sind derzeit gesperrt — Opening Soon (noch nicht eröffnet).' };
-            }
+            if (PRE_OPENING_LOCK) return { closed: true, message: 'Bestellungen sind derzeit gesperrt — Opening Soon (noch nicht eröffnet).' };
             var now = new Date(), day = now.getDay(), h = now.getHours(), isFriSat = (day === 5 || day === 6);
-            if ((!isFriSat && h >= 0 && h < 10) || (isFriSat && h >= 2 && h < 10)) {
-                return { closed: true, message: 'Nächste Lieferung heute um 11:00 Uhr möglich' };
-            }
+            if ((!isFriSat && h >= 0 && h < 10) || (isFriSat && h >= 2 && h < 10)) return { closed: true, message: 'Nächste Lieferung heute um 11:00 Uhr möglich' };
             return { closed: false, message: '' };
         }
         function applySchedule() {
@@ -1102,38 +1110,22 @@
             document.querySelectorAll('.order-action-btn').forEach(function(b) { b.disabled = st.closed; });
         }
 
-        /* Drawer & Navigation */
         function openMenuDrawer(e) { if (e) e.stopPropagation(); document.getElementById('leftMenuDrawer').classList.add('open'); document.getElementById('drawerBackdrop').classList.add('open'); }
         function closeMenuDrawer() { document.getElementById('leftMenuDrawer').classList.remove('open'); document.getElementById('drawerBackdrop').classList.remove('open'); }
         function scrollToSection(id) { closeMenuDrawer(); var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         function openCartDrawer() { document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartBackdrop').classList.add('open'); }
         function closeCartDrawer() { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartBackdrop').classList.remove('open'); }
 
-        /* Cart Logic */
         var cart = [];
         function euro(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
         function updateKheerPrice() { document.getElementById('kheerPriceLabel').textContent = 'ab ' + euro(parseFloat(document.getElementById('kheerSizeSelect').value.split('|')[1])); }
-        function addSelectedKheer() { if (getOrderingStatus().closed) return; var p = document.getElementById('kheerSizeSelect').value.split('|'); addSingleItem('#10 Kheer (' + p[0] + ')', parseFloat(p[1])); }
-        function updateGulabPrice() { document.getElementById('gulabPriceLabel').textContent = 'ab ' + euro(parseFloat(document.getElementById('gulabSizeSelect').value.split('|')[1])); }
-        function addSelectedGulab() { if (getOrderingStatus().closed) return; var p = document.getElementById('gulabSizeSelect').value.split('|'); addSingleItem('#11 Gulab Jamun (' + p[0] + ')', parseFloat(p[1])); }
+        function addSelectedKheer() { if (getOrderingStatus().closed) return; var p = document.getElementById('kheerSizeSelect').value.split('|'); addSingleItem('#12 Kheer (' + p[0] + ')', parseFloat(p[1])); }
+        function updateDeal110Price() { document.getElementById('deal110PriceLabel').textContent = 'ab ' + euro(parseFloat(document.getElementById('deal110SizeSelect').value.split('|')[1])); }
+        function addDeal110() { if (getOrderingStatus().closed) return; var p = document.getElementById('deal110SizeSelect').value.split('|'); addSingleItem('#110 Gulab Jamun Deal (' + p[0] + ')', parseFloat(p[1])); }
         function addDealSelection(title, selectId, price) {
             if (getOrderingStatus().closed) return;
             var d = document.getElementById(selectId).value;
             addToCart({ id: 'deal-' + title + d, title: title + ' + ' + d, details: 'Dessert: ' + d, price: price });
-            openCartDrawer();
-        }
-        function addRollComboDeal() {
-            if (getOrderingStatus().closed) return;
-            var r1 = document.getElementById('deal6Roll1').value;
-            var r2 = document.getElementById('deal6Roll2').value;
-            var d = document.getElementById('deal6Dessert').value;
-            var title = '#106 Roll Combo Deal (' + r1 + ' + ' + r2 + ' + ' + d + ' + Coca-Cola 330ml, inkl. Pfand)';
-            addToCart({
-                id: 'deal106-' + r1 + '-' + r2 + '-' + d,
-                title: title,
-                details: '2 Rolls: ' + r1 + ', ' + r2 + ' | Dessert: ' + d + ' | Drink: Coca-Cola 330ml (inkl. Pfand)',
-                price: 17.25
-            });
             openCartDrawer();
         }
         function addSingleItem(name, price) { if (getOrderingStatus().closed) return; addToCart({ id: 'item-' + name, title: name, details: '', price: price }); closeMenuDrawer(); openCartDrawer(); }
@@ -1172,7 +1164,6 @@
             window.open('https://wa.me/4917639234033?text=' + encodeURIComponent(text), '_blank', 'noopener');
         }
 
-        /* Translate */
         function googleTranslateElementInit() { new google.translate.TranslateElement({ pageLanguage: 'de', includedLanguages: 'de,en,ur,tr,ar,fr,es', autoDisplay: false }, 'google_translate_element'); }
         function toggleLangMenu(e) { e.stopPropagation(); document.getElementById('langMenu').classList.toggle('show'); }
         function changeLanguage(code) {
