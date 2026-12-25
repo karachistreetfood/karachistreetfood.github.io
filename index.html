@@ -72,6 +72,17 @@
         }
 
         .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .lang-switcher {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: rgba(0, 18, 7, 0.85); border: 1px solid var(--glass-border);
+            padding: 4px 6px; border-radius: 999px;
+        }
+        .lang-btn {
+            background: transparent; border: none; color: var(--pure-white);
+            padding: 5px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+        }
+        .lang-btn.active { background: var(--accent-gold); color: var(--text-dark); }
+
         .btn-nav {
             background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
             color: var(--pure-white); padding: 9px 15px; border-radius: 20px;
@@ -225,7 +236,6 @@
         }
         .section-box > * { position: relative; z-index: 2; }
 
-        /* ڈیلز ایریا کے درمیان واضح واٹر مارک */
         .deals-center-watermark {
             position: absolute;
             inset: 0;
@@ -290,6 +300,45 @@
             text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
         }
 
+        /* Contact Page Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .timing-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .timing-table tr {
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.28);
+        }
+        .timing-table td {
+            padding: 9px 4px;
+        }
+        .timing-status-open {
+            color: #7CFFB2;
+            font-weight: 800;
+            text-align: right;
+        }
+        .timing-status-closed {
+            color: #FF8A8A;
+            font-weight: 800;
+            text-align: right;
+        }
+        .contact-farewell-banner {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 14px;
+            border: 1.5px solid var(--accent-gold);
+            background: linear-gradient(90deg, rgba(212,175,55,0.18), rgba(0,64,26,0.75), rgba(212,175,55,0.18));
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
         .social-qr-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -310,7 +359,8 @@
             .deals-grid,
             .services-grid,
             .feedback-list,
-            .social-qr-grid {
+            .social-qr-grid,
+            .contact-grid {
                 grid-template-columns: 1fr;
             }
             .deal-picker-row {
@@ -334,7 +384,6 @@
         .backdrop, .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 220; align-items: center; justify-content: center; padding: 16px; }
         .backdrop.open, .modal-backdrop.open { display: flex; }
 
-        /* Fireworks Canvas over Grand Welcome Popup */
         #fireworksCanvas {
             position: fixed;
             inset: 0;
@@ -362,7 +411,7 @@
         .drawer-group-title { color: var(--accent-gold); font-size: 0.94rem; font-weight: 800; margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 1px solid rgba(212,175,55,0.3); }
         .close-btn { background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
         .drawer-item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.14); font-size: 0.88rem; }
-        .mini-cart-btn { background: rgba(212,175,55,0.18); color: var(--accent-gold); border: 1px solid var(--glass-border); padding: 5px 10px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+        .mini-cart-btn { background: rgba(212,175,55,0.18); color: var(--accent-gold); border: 1px solid var(--glass-border); padding: 5px 10px; border-radius: 8px; font-weight: 800; cursor: pointer; text-decoration: none; }
 
         .cart-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
         .cart-item { background: rgba(0,0,0,0.32); border: 1px solid var(--glass-border); border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -398,7 +447,7 @@
     <div class="modal-backdrop open" id="welcomeModal" onclick="closeWelcomeModal(event)">
         <div class="welcome-box" onclick="event.stopPropagation()">
             <h3>Karachi Street Food</h3>
-            <p>Wir liefern jetzt — Bestellen: +49176 39234033</p>
+            <p id="welcomeText">Wir liefern jetzt — Bestellen: +49176 39234033</p>
             <button type="button" class="btn-pay-now" onclick="closeWelcomeModal()">OK</button>
         </div>
     </div>
@@ -408,13 +457,22 @@
             <div class="brand-logo-img"><img src="ksf.logo.PNG" alt="Karachi Street Food"></div>
             <div class="brand-text">
                 <h1>Karachi Street Food</h1>
-                <span>Rinteln &bull; Authentic Street Food</span>
+                <span id="brandTagline">Rinteln &bull; Authentic Street Food</span>
             </div>
             <a href="#feedbackSection" class="header-rating-badge"><i class="fa-solid fa-star"></i> <span id="headerRatingText">5,0 / 5</span></a>
         </div>
         <div class="header-actions">
-            <button type="button" class="btn-nav menu-trigger" onclick="toggleDrawer('leftDrawer', true)"><i class="fa-solid fa-bars"></i> Menu &amp; Deals</button>
-            <button type="button" class="btn-nav" onclick="toggleDrawer('rightDrawer', true)"><i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-badge" id="cartCount">0</span></button>
+            <div class="lang-switcher" aria-label="Language switcher">
+                <button type="button" class="lang-btn active" data-lang="de" onclick="setLanguage('de')">DE</button>
+                <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                <button type="button" class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">AR</button>
+                <button type="button" class="lang-btn" data-lang="tr" onclick="setLanguage('tr')">TR</button>
+                <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                <button type="button" class="lang-btn" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+            </div>
+            <a href="#contactSection" class="btn-nav"><i class="fa-solid fa-address-book"></i> <span id="navContactLabel">Kontakt</span></a>
+            <button type="button" class="btn-nav menu-trigger" onclick="toggleDrawer('leftDrawer', true)"><i class="fa-solid fa-bars"></i> <span id="navMenuLabel">Menu &amp; Deals</span></button>
+            <button type="button" class="btn-nav" onclick="toggleDrawer('rightDrawer', true)"><i class="fa-solid fa-cart-shopping"></i> <span id="navCartLabel">Cart</span> <span class="cart-badge" id="cartCount">0</span></button>
             <button type="button" class="btn-nav" id="authBtn" onclick="handleAuthBtn()"><i class="fa-solid fa-user"></i> <span id="authLabel">Login</span></button>
         </div>
     </header>
@@ -424,11 +482,11 @@
             <div class="timeline-track" id="timelineTrack">
                 <div class="timeline-slide">
                     <img src="biryani.deal.jpeg" alt="Biryani Deal" onerror="this.onerror=null;this.src='timeline.pic';">
-                    <span class="timeline-caption">Biryani Deal — Wir liefern jetzt (+49176 39234033)</span>
+                    <span class="timeline-caption">Biryani Deal — +49176 39234033</span>
                 </div>
                 <div class="timeline-slide">
                     <img src="roll.deal.jpeg" alt="Rolls Deal" onerror="this.onerror=null;this.src='timeline.pic';">
-                    <span class="timeline-caption">Rolls Deal — Wir liefern jetzt (+49176 39234033)</span>
+                    <span class="timeline-caption">Rolls Deal — +49176 39234033</span>
                 </div>
                 <div class="timeline-slide">
                     <img src="timeline.pic" alt="Karachi Street Food Timeline" onerror="this.onerror=null;this.src='timeline.pic.jpeg';">
@@ -444,8 +502,8 @@
 
         <div class="promo-slider-wrapper">
             <div class="promo-slider-track" id="promoTrack">
-                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-truck-fast"></i> Wir liefern jetzt — Bestellen: +49176 39234033</span><span class="promo-price-pill">ab 15,00 €</span></div>
-                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Deal #111: 2x Rolls + Dessert + Coca-Cola (330ml inkl. Pfand)</span><span class="promo-price-pill">16,75 €</span></div>
+                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-truck-fast"></i> <span class="i18n-promo-1">Wir liefern jetzt — Bestellen: +49176 39234033</span></span><span class="promo-price-pill">ab 15,00 €</span></div>
+                <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> <span class="i18n-promo-2">Deal #111: 2x Rolls + Dessert + Coca-Cola (330ml inkl. Pfand)</span></span><span class="promo-price-pill">16,75 €</span></div>
                 <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Biryani Deal (#101 Combo Chicken Biryani 700g + Raita + Dessert)</span><span class="promo-price-pill">16,00 €</span></div>
                 <div class="promo-slide"><span class="promo-slide-left"><i class="fa-solid fa-tags"></i> Rolls Deal (#103–#107 Combo Rollen + Dessert + Cola)</span><span class="promo-price-pill">ab 10,00 €</span></div>
             </div>
@@ -459,13 +517,13 @@
 
         <div class="closed-order-banner active" id="lockBanner">
             <i class="fa-solid fa-lock"></i>
-            <span>Bestellungen sind derzeit gesperrt — Opening Soon (noch nicht eröffnet).</span>
+            <span id="lockBannerText">Bestellungen sind derzeit gesperrt — Opening Soon (noch nicht eröffnet).</span>
         </div>
 
         <div class="delivery-info-bar">
             <span class="info-pill"><i class="fa-regular fa-clock"></i> So–Do: 10:00 - 00:00 | Fr–Sa: 10:00 - 02:00</span>
-            <span class="info-pill highlight"><i class="fa-solid fa-basket-shopping"></i> Mindestbestellwert 15,00 €</span>
-            <span class="info-pill"><i class="fa-solid fa-truck-fast"></i> Wir liefern jetzt — Bestellen: +49176 39234033</span>
+            <span class="info-pill highlight"><i class="fa-solid fa-basket-shopping"></i> <span id="minOrderPill">Mindestbestellwert 15,00 €</span></span>
+            <span class="info-pill"><i class="fa-solid fa-truck-fast"></i> <span id="deliveryPill">Wir liefern jetzt — Bestellen: +49176 39234033</span></span>
         </div>
 
         <h2 class="menu-section-heading"><i class="fa-solid fa-bowl-rice"></i> Biryani / Hähnchen-Biryani</h2>
@@ -517,7 +575,6 @@
                 <a class="btn-service-wa" style="margin-top:0;" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20wir%20liefer%20jetzt%20%E2%80%94%20Bestellung%20%2B49176%2039234033."><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
             </div>
 
-            <!-- Deal #111 Special Deal: 1. Roll, 2. Roll, Dessert, Coca-Cola (330ml inkl. Pfand) — 16,75 € -->
             <div class="offer-card featured-deal-111" style="margin-bottom:16px;">
                 <div class="offer-top">
                     <span>#111 Special Deal (2 Rollen + Dessert + Coca-Cola)</span>
@@ -584,6 +641,31 @@
             <div class="feedback-list" id="fbList"></div>
         </section>
 
+        <!-- Contact Page Section -->
+        <section class="section-box" id="contactSection">
+            <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-address-book"></i> <span id="contactHeading">Kontakt &amp; Öffnungszeiten</span></h2>
+            <div class="contact-grid">
+                <div class="offer-card">
+                    <div class="offer-top"><span class="offer-price" id="contactDetailsTitle">Kontaktdaten</span></div>
+                    <p class="product-desc"><strong>Karachi Street Food</strong> — Mohsin Alam</p>
+                    <p class="product-desc"><i class="fa-solid fa-location-dot"></i> Danziger Str. 21, 31737 Rinteln, Deutschland</p>
+                    <p class="product-desc"><i class="fa-brands fa-whatsapp"></i> WhatsApp: +49 176 39234033</p>
+                    <p class="product-desc"><i class="fa-solid fa-envelope"></i> E-Mail: mohsin.empired@outlook.com</p>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+                        <a class="btn-service-wa" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20ich%20habe%20eine%20Frage."><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                        <a class="btn-nav" href="mailto:mohsin.empired@outlook.com"><i class="fa-solid fa-envelope"></i> E-Mail</a>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-top"><span class="offer-price" id="timingListTitle">Öffnungszeiten (Wochenplan)</span></div>
+                    <table class="timing-table" id="timingTable"></table>
+                </div>
+            </div>
+            <div class="contact-farewell-banner" id="contactFarewell">
+                Vielen Dank für Ihren Besuch — wir freuen uns, Sie bald wieder willkommen zu heißen!
+            </div>
+        </section>
+
         <section class="section-box">
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-qrcode"></i> Social Media &amp; QR Codes</h2>
             <div class="social-qr-grid">
@@ -638,6 +720,7 @@
     <footer>
         <p><strong>Karachi Street Food</strong> &bull; Mohsin Alam &bull; Danziger Str. 21, 31737 Rinteln &bull; +49 176 39234033</p>
         <div>
+            <a href="#contactSection">Kontakt</a>
             <a onclick="openWelcomePopup()">Welcome Popup</a>
             <a onclick="openLegal('impressum')">Impressum</a>
             <a onclick="openLegal('datenschutz')">Datenschutzerklärung</a>
@@ -649,6 +732,109 @@
         const WHATSAPP_NUMBER = "4917639234033";
         const MIN_ORDER = 15.00;
         const euro = n => Number(n).toFixed(2).replace('.', ',') + ' €';
+
+        const I18N = {
+            de: {
+                dir: 'ltr',
+                tagline: 'Rinteln • Authentic Street Food',
+                contact: 'Kontakt', menu: 'Menu & Deals', cart: 'Cart', login: 'Login',
+                welcome: 'Wir liefern jetzt — Bestellen: +49176 39234033',
+                lock: 'Bestellungen sind derzeit gesperrt — Opening Soon (noch nicht eröffnet).',
+                minOrder: 'Mindestbestellwert 15,00 €',
+                delivery: 'Wir liefern jetzt — Bestellen: +49176 39234033',
+                contactHeading: 'Kontakt & Öffnungszeiten',
+                contactDetailsTitle: 'Kontaktdaten',
+                timingListTitle: 'Öffnungszeiten (Wochenplan)',
+                farewell: 'Vielen Dank für Ihren Besuch — wir freuen uns, Sie bald wieder willkommen zu heißen!',
+                openLabel: 'Geöffnet', closedLabel: 'Geschlossen',
+                days: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
+            },
+            en: {
+                dir: 'ltr',
+                tagline: 'Rinteln • Authentic Street Food',
+                contact: 'Contact', menu: 'Menu & Deals', cart: 'Cart', login: 'Login',
+                welcome: 'We deliver now — Order: +49176 39234033',
+                lock: 'Orders are currently paused — Opening Soon.',
+                minOrder: 'Minimum order €15.00',
+                delivery: 'We deliver now — Order: +49176 39234033',
+                contactHeading: 'Contact & Opening Hours',
+                contactDetailsTitle: 'Contact Details',
+                timingListTitle: 'Opening Hours (Weekly Schedule)',
+                farewell: 'Thanks for visiting us — you are always welcome back again!',
+                openLabel: 'Open', closedLabel: 'Closed',
+                days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+            },
+            ar: {
+                dir: 'rtl',
+                tagline: 'رينتلن • طعام الشارع الأصيل',
+                contact: 'اتصل بنا', menu: 'القائمة والعروض', cart: 'السلة', login: 'دخول',
+                welcome: 'نوصل الآن — للطلب: +49176 39234033',
+                lock: 'الطلبات متوقفة حالياً — الافتتاح قريباً.',
+                minOrder: 'الحد الأدنى للطلب 15,00 €',
+                delivery: 'نوصل الآن — للطلب: +49176 39234033',
+                contactHeading: 'التواصل ومواعيد العمل',
+                contactDetailsTitle: 'بيانات التواصل',
+                timingListTitle: 'ساعات العمل الأسبوعية',
+                farewell: 'شكراً لزيارتكم — نرحب بكم دائماً مرة أخرى!',
+                openLabel: 'مفتوح', closedLabel: 'مغلق',
+                days: ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
+            },
+            tr: {
+                dir: 'ltr',
+                tagline: 'Rinteln • Otantik Sokak Lezzetleri',
+                contact: 'İletişim', menu: 'Menü ve Fırsatlar', cart: 'Sepet', login: 'Giriş',
+                welcome: 'Şimdi teslimat yapıyoruz — Sipariş: +49176 39234033',
+                lock: 'Siparişler şu anda kapalı — Yakında açılıyor.',
+                minOrder: 'Minimum sipariş 15,00 €',
+                delivery: 'Şimdi teslimat yapıyoruz — Sipariş: +49176 39234033',
+                contactHeading: 'İletişim ve Çalışma Saatleri',
+                contactDetailsTitle: 'İletişim Bilgileri',
+                timingListTitle: 'Çalışma Saatleri',
+                farewell: 'Bizi ziyaret ettiğiniz için teşekkürler — yine bekleriz!',
+                openLabel: 'Açık', closedLabel: 'Kapalı',
+                days: ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']
+            },
+            fr: {
+                dir: 'ltr',
+                tagline: 'Rinteln • Street Food Authentique',
+                contact: 'Contact', menu: 'Menu & Offres', cart: 'Panier', login: 'Connexion',
+                welcome: 'Livraison disponible — Commander : +49176 39234033',
+                lock: 'Commandes suspendues — Ouverture prochaine.',
+                minOrder: 'Commande min. 15,00 €',
+                delivery: 'Livraison disponible — Commander : +49176 39234033',
+                contactHeading: 'Contact & Horaires',
+                contactDetailsTitle: 'Coordonnées',
+                timingListTitle: 'Horaires d’ouverture',
+                farewell: 'Merci pour votre visite — vous êtes toujours les bienvenus !',
+                openLabel: 'Ouvert', closedLabel: 'Fermé',
+                days: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
+            },
+            ru: {
+                dir: 'ltr',
+                tagline: 'Ринтельн • Настоящий стритфуд',
+                contact: 'Контакты', menu: 'Меню и акции', cart: 'Корзина', login: 'Войти',
+                welcome: 'Доставка открыта — Заказ: +49176 39234033',
+                lock: 'Заказы временно закрыты — Скоро открытие.',
+                minOrder: 'Мин. заказ 15,00 €',
+                delivery: 'Доставка открыта — Заказ: +49176 39234033',
+                contactHeading: 'Контакты и часы работы',
+                contactDetailsTitle: 'Контактные данные',
+                timingListTitle: 'График работы',
+                farewell: 'Спасибо за визит — будем рады видеть вас снова!',
+                openLabel: 'Открыто', closedLabel: 'Закрыто',
+                days: ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье']
+            }
+        };
+
+        const TIMING_SCHEDULE = [
+            { hours: '10:00 - 00:00', open: true },
+            { hours: '10:00 - 00:00', open: true },
+            { hours: '10:00 - 00:00', open: true },
+            { hours: '10:00 - 00:00', open: true },
+            { hours: '10:00 - 02:00', open: true },
+            { hours: '10:00 - 02:00', open: true },
+            { hours: '10:00 - 00:00', open: true }
+        ];
 
         const DEALS = [
             { title: "Biryani Deal — #101 Combo Chicken Biryani (700g)", price: 16.00, desc: "Biryani + Raita + Dessert", dessert: true },
@@ -672,18 +858,13 @@
             ["#11 Coca-Cola Can (330ml)", 2.25], ["#12 Kheer (Klein)", 3], ["#13 Gulab Jamun (1 Stk.)", 2]
         ];
 
-        let cart = [], promoIdx = 0, timelineIdx = 0, stars = 5, currentUser = null;
+        let cart = [], promoIdx = 0, timelineIdx = 0, stars = 5, currentUser = null, currentLang = 'de';
 
-        /* Fireworks over Grand Welcome Popup */
         const fwCanvas = document.getElementById('fireworksCanvas');
         const fwCtx = fwCanvas.getContext('2d');
         let fwParticles = [], fwAnimId = null, fwLaunchTimer = null, fwActive = false;
 
-        function resizeFireworks() {
-            fwCanvas.width = window.innerWidth;
-            fwCanvas.height = window.innerHeight;
-        }
-
+        function resizeFireworks() { fwCanvas.width = window.innerWidth; fwCanvas.height = window.innerHeight; }
         function spawnFireworkBurst() {
             const colors = ['#D4AF37', '#FFD700', '#FF6B6B', '#4ECDC4', '#FFFFFF', '#FFA500'];
             const cx = fwCanvas.width * (0.18 + Math.random() * 0.64);
@@ -692,62 +873,63 @@
             for (let i = 0; i < 36; i++) {
                 const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.15;
                 const speed = 2.2 + Math.random() * 4.5;
-                fwParticles.push({
-                    x: cx, y: cy,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    alpha: 1,
-                    decay: 0.015 + Math.random() * 0.018,
-                    color
-                });
+                fwParticles.push({ x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, decay: 0.015 + Math.random() * 0.018, color });
             }
         }
-
         function loopFireworks() {
             if (!fwActive) return;
             fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
             for (let i = fwParticles.length - 1; i >= 0; i--) {
                 const p = fwParticles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += 0.06;
-                p.alpha -= p.decay;
-                if (p.alpha <= 0) {
-                    fwParticles.splice(i, 1);
-                    continue;
-                }
-                fwCtx.globalAlpha = Math.max(0, p.alpha);
-                fwCtx.fillStyle = p.color;
-                fwCtx.beginPath();
-                fwCtx.arc(p.x, p.y, 2.8, 0, Math.PI * 2);
-                fwCtx.fill();
+                p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.alpha -= p.decay;
+                if (p.alpha <= 0) { fwParticles.splice(i, 1); continue; }
+                fwCtx.globalAlpha = Math.max(0, p.alpha); fwCtx.fillStyle = p.color;
+                fwCtx.beginPath(); fwCtx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); fwCtx.fill();
             }
             fwCtx.globalAlpha = 1;
             fwAnimId = requestAnimationFrame(loopFireworks);
         }
-
         function startFireworks() {
-            resizeFireworks();
-            fwActive = true;
-            fwCanvas.classList.add('active');
-            spawnFireworkBurst();
-            setTimeout(spawnFireworkBurst, 350);
-            clearInterval(fwLaunchTimer);
-            fwLaunchTimer = setInterval(spawnFireworkBurst, 950);
-            cancelAnimationFrame(fwAnimId);
-            loopFireworks();
+            resizeFireworks(); fwActive = true; fwCanvas.classList.add('active');
+            spawnFireworkBurst(); setTimeout(spawnFireworkBurst, 350);
+            clearInterval(fwLaunchTimer); fwLaunchTimer = setInterval(spawnFireworkBurst, 950);
+            cancelAnimationFrame(fwAnimId); loopFireworks();
         }
-
         function stopFireworks() {
-            fwActive = false;
-            clearInterval(fwLaunchTimer);
-            cancelAnimationFrame(fwAnimId);
-            fwParticles = [];
-            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
-            fwCanvas.classList.remove('active');
+            fwActive = false; clearInterval(fwLaunchTimer); cancelAnimationFrame(fwAnimId);
+            fwParticles = []; fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height); fwCanvas.classList.remove('active');
+        }
+        window.addEventListener('resize', resizeFireworks);
+
+        function renderTimingTable(langData) {
+            document.getElementById('timingTable').innerHTML = TIMING_SCHEDULE.map((row, idx) =>
+                `<tr><td><strong>${langData.days[idx]}</strong></td><td>${row.hours}</td><td class="${row.open ? 'timing-status-open' : 'timing-status-closed'}">${row.open ? langData.openLabel : langData.closedLabel}</td></tr>`
+            ).join('');
         }
 
-        window.addEventListener('resize', resizeFireworks);
+        function setLanguage(lang) {
+            currentLang = I18N[lang] ? lang : 'de';
+            const t = I18N[currentLang];
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = t.dir;
+
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+            document.getElementById('brandTagline').textContent = t.tagline;
+            document.getElementById('navContactLabel').textContent = t.contact;
+            document.getElementById('navMenuLabel').textContent = t.menu;
+            document.getElementById('navCartLabel').textContent = t.cart;
+            document.getElementById('authLabel').textContent = currentUser ? 'Logout' : t.login;
+            document.getElementById('welcomeText').textContent = t.welcome;
+            document.getElementById('lockBannerText').textContent = t.lock;
+            document.getElementById('minOrderPill').textContent = t.minOrder;
+            document.getElementById('deliveryPill').textContent = t.delivery;
+            document.getElementById('contactHeading').textContent = t.contactHeading;
+            document.getElementById('contactDetailsTitle').textContent = t.contactDetailsTitle;
+            document.getElementById('timingListTitle').textContent = t.timingListTitle;
+            document.getElementById('contactFarewell').textContent = t.farewell;
+            document.querySelectorAll('.i18n-promo-1').forEach(el => el.textContent = t.delivery);
+            renderTimingTable(t);
+        }
 
         function init() {
             document.getElementById('lockBanner').classList.toggle('active', PRE_OPENING_LOCK);
@@ -770,6 +952,7 @@
                 `<div class="drawer-item-row"><div><strong>${n}</strong><br><small style="color:var(--accent-gold)">${euro(p)}</small></div><button type="button" class="mini-cart-btn order-btn" ${PRE_OPENING_LOCK ? 'disabled' : ''} onclick="addCart('${n}',${p})">+ Cart</button></div>`
             ).join('');
 
+            setLanguage('de');
             renderFeedback();
             renderCart();
             startFireworks();
@@ -783,8 +966,7 @@
             const r2 = document.getElementById('deal111Roll2').value;
             const dessert = document.getElementById('deal111Dessert').value;
             const drink = document.getElementById('deal111Drink').value;
-            const title = `#111 Special Deal (${r1} + ${r2} + ${dessert} + ${drink})`;
-            addCart(title, 16.75);
+            addCart(`#111 Special Deal (${r1} + ${r2} + ${dessert} + ${drink})`, 16.75);
         }
 
         function goTimeline(i) {
@@ -792,63 +974,25 @@
             document.getElementById('timelineTrack').style.transform = `translateX(-${i * 33.3333}%)`;
             document.querySelectorAll('#timelineDots .timeline-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
         }
-
-        function openWelcomePopup() {
-            document.getElementById('welcomeModal').classList.add('open');
-            startFireworks();
-        }
-
-        function closeWelcomeModal(e) {
-            if (!e || e.target === e.currentTarget) {
-                document.getElementById('welcomeModal').classList.remove('open');
-                stopFireworks();
-            }
-        }
-
+        function openWelcomePopup() { document.getElementById('welcomeModal').classList.add('open'); startFireworks(); }
+        function closeWelcomeModal(e) { if (!e || e.target === e.currentTarget) { document.getElementById('welcomeModal').classList.remove('open'); stopFireworks(); } }
         function goPromo(i) {
             promoIdx = i;
             document.getElementById('promoTrack').style.transform = `translateX(-${i * 25}%)`;
             document.querySelectorAll('#promoDots .promo-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
         }
-
-        function syncPrice(selId, labelId) {
-            const [, p] = document.getElementById(selId).value.split('|');
-            document.getElementById(labelId).textContent = euro(parseFloat(p));
-        }
-
-        function addVariant(prefix, selId) {
-            if (PRE_OPENING_LOCK) return;
-            const [size, p] = document.getElementById(selId).value.split('|');
-            addCart(`${prefix} (${size})`, parseFloat(p));
-        }
-
+        function syncPrice(selId, labelId) { const [, p] = document.getElementById(selId).value.split('|'); document.getElementById(labelId).textContent = euro(parseFloat(p)); }
+        function addVariant(prefix, selId) { if (PRE_OPENING_LOCK) return; const [size, p] = document.getElementById(selId).value.split('|'); addCart(`${prefix} (${size})`, parseFloat(p)); }
         function addDeal(i) {
             if (PRE_OPENING_LOCK) return;
-            const d = DEALS[i];
-            let title = d.title, price = d.price;
-            const dd = document.getElementById('dd_' + i);
-            const dv = document.getElementById('dv_' + i);
+            const d = DEALS[i]; let title = d.title, price = d.price;
+            const dd = document.getElementById('dd_' + i), dv = document.getElementById('dv_' + i);
             if (d.dessert && dd) title += ` + ${dd.value}`;
-            if (d.variants && dv) {
-                const [sz, p] = dv.value.split('|');
-                title = `${d.title} (${sz})`; price = parseFloat(p);
-            }
+            if (d.variants && dv) { const [sz, p] = dv.value.split('|'); title = `${d.title} (${sz})`; price = parseFloat(p); }
             addCart(title, price);
         }
-
-        function addCart(title, price) {
-            if (PRE_OPENING_LOCK) return;
-            const item = cart.find(x => x.title === title);
-            if (item) item.qty++; else cart.push({ title, price, qty: 1 });
-            renderCart(); toggleDrawer('rightDrawer', true);
-        }
-
-        function changeQty(i, delta) {
-            cart[i].qty += delta;
-            if (cart[i].qty <= 0) cart.splice(i, 1);
-            renderCart();
-        }
-
+        function addCart(title, price) { if (PRE_OPENING_LOCK) return; const item = cart.find(x => x.title === title); if (item) item.qty++; else cart.push({ title, price, qty: 1 }); renderCart(); toggleDrawer('rightDrawer', true); }
+        function changeQty(i, delta) { cart[i].qty += delta; if (cart[i].qty <= 0) cart.splice(i, 1); renderCart(); }
         function renderCart() {
             let count = 0, total = 0;
             document.getElementById('cartItems').innerHTML = cart.length ? cart.map((c, i) => {
@@ -858,35 +1002,11 @@
             document.getElementById('cartCount').textContent = count;
             document.getElementById('cartTotal').textContent = euro(total);
         }
-
-        function toggleDrawer(id, open) {
-            closeAllDrawers();
-            if (open) { document.getElementById(id).classList.add('open'); document.getElementById('backdrop').classList.add('open'); }
-        }
-        function closeAllDrawers() {
-            document.querySelectorAll('.drawer').forEach(d => d.classList.remove('open'));
-            document.getElementById('backdrop').classList.remove('open');
-        }
-
-        function handleAuthBtn() {
-            if (currentUser) { currentUser = null; document.getElementById('authLabel').textContent = 'Login'; return; }
-            document.getElementById('authModal').classList.add('open');
-        }
-        function loginUser(e) {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail').value.trim();
-            currentUser = { email };
-            document.getElementById('authLabel').textContent = 'Logout';
-            document.getElementById('authModal').classList.remove('open');
-        }
-
-        function confirmCodOrder() {
-            if (PRE_OPENING_LOCK || !cart.length) return;
-            const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
-            if (total < MIN_ORDER) { alert(`Mindestbestellwert: ${euro(MIN_ORDER)}`); return; }
-            alert('Bestellung vorgemerkt (Cash on Delivery / Barzahlung).');
-        }
-
+        function toggleDrawer(id, open) { closeAllDrawers(); if (open) { document.getElementById(id).classList.add('open'); document.getElementById('backdrop').classList.add('open'); } }
+        function closeAllDrawers() { document.querySelectorAll('.drawer').forEach(d => d.classList.remove('open')); document.getElementById('backdrop').classList.remove('open'); }
+        function handleAuthBtn() { if (currentUser) { currentUser = null; setLanguage(currentLang); return; } document.getElementById('authModal').classList.add('open'); }
+        function loginUser(e) { e.preventDefault(); currentUser = { email: document.getElementById('loginEmail').value.trim() }; document.getElementById('authLabel').textContent = 'Logout'; document.getElementById('authModal').classList.remove('open'); }
+        function confirmCodOrder() { if (PRE_OPENING_LOCK || !cart.length) return; const total = cart.reduce((s, x) => s + x.price * x.qty, 0); if (total < MIN_ORDER) { alert(`Mindestbestellwert: ${euro(MIN_ORDER)}`); return; } alert('Bestellung vorgemerkt (Cash on Delivery / Barzahlung).'); }
         function sendWhatsApp() {
             if (PRE_OPENING_LOCK || !cart.length) return;
             const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
@@ -896,42 +1016,23 @@
             const msg = `Wir liefern jetzt — Bestellung Karachi Street Food (+49176 39234033):\nName: ${name}\nAdresse: ${addr}\nZahlung: Cash on Delivery\n${lines}\nGesamt: ${euro(total)}`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
         }
-
-        function setStar(n) {
-            stars = n;
-            document.querySelectorAll('#starPicker .star-picker-btn').forEach((b, i) => b.classList.toggle('active', i < n));
-        }
-        function getFeedbacks() {
-            try { return JSON.parse(localStorage.getItem('ksf_fb') || '[]'); } catch (e) { return []; }
-        }
-        function submitFeedback(e) {
-            e.preventDefault();
-            const list = getFeedbacks();
-            list.unshift({ name: document.getElementById('fbName').value.trim(), stars, comment: document.getElementById('fbComment').value.trim() });
-            localStorage.setItem('ksf_fb', JSON.stringify(list));
-            document.getElementById('fbName').value = ''; document.getElementById('fbComment').value = '';
-            setStar(5); renderFeedback();
-        }
+        function setStar(n) { stars = n; document.querySelectorAll('#starPicker .star-picker-btn').forEach((b, i) => b.classList.toggle('active', i < n)); }
+        function getFeedbacks() { try { return JSON.parse(localStorage.getItem('ksf_fb') || '[]'); } catch (e) { return []; } }
+        function submitFeedback(e) { e.preventDefault(); const list = getFeedbacks(); list.unshift({ name: document.getElementById('fbName').value.trim(), stars, comment: document.getElementById('fbComment').value.trim() }); localStorage.setItem('ksf_fb', JSON.stringify(list)); document.getElementById('fbName').value = ''; document.getElementById('fbComment').value = ''; setStar(5); renderFeedback(); }
         function renderFeedback() {
             const list = getFeedbacks();
-            if (!list.length) {
-                document.getElementById('fbList').innerHTML = '<div class="offer-card slot-left"><div class="offer-top"><span>Karachi Street Food</span><span class="feedback-stars">★★★★★</span></div><p class="product-desc">5-Sterne-Startbewertung — Rinteln.</p></div>';
-                return;
-            }
+            if (!list.length) { document.getElementById('fbList').innerHTML = '<div class="offer-card slot-left"><div class="offer-top"><span>Karachi Street Food</span><span class="feedback-stars">★★★★★</span></div><p class="product-desc">5-Sterne-Startbewertung — Rinteln.</p></div>'; return; }
             const avg = (list.reduce((s, x) => s + x.stars, 0) / list.length).toFixed(1).replace('.', ',');
             document.getElementById('headerRatingText').textContent = `${avg} / 5`;
             document.getElementById('fbList').innerHTML = list.map((x, i) => `<div class="offer-card ${i % 2 === 0 ? 'slot-left' : 'slot-right'}"><div class="offer-top"><span>${x.name}</span><span class="feedback-stars">${'★'.repeat(x.stars)}</span></div><p class="product-desc">${x.comment}</p></div>`).join('');
         }
-
         function openLegal(type) {
             document.getElementById('legalBody').innerHTML = type === 'impressum'
                 ? '<h2>Impressum</h2><p><strong>Karachi Street Food</strong><br>Inhaber: Mohsin Alam<br>Danziger Str. 21, 31737 Rinteln, Deutschland<br>Telefon/WhatsApp: +49 176 39234033<br>E-Mail: mohsin.empired@outlook.com</p><button type="button" class="btn-add-cart" onclick="closeModal(null,\'legalModal\')">Schließen</button>'
                 : '<h2>Datenschutzerklärung</h2><p>Verantwortlicher: Mohsin Alam, Danziger Str. 21, 31737 Rinteln. Hosting über GitHub Pages.</p><button type="button" class="btn-add-cart" onclick="closeModal(null,\'legalModal\')">Schließen</button>';
             document.getElementById('legalModal').classList.add('open');
         }
-        function closeModal(e, id) {
-            if (!e || e.target === e.currentTarget) document.getElementById(id).classList.remove('open');
-        }
+        function closeModal(e, id) { if (!e || e.target === e.currentTarget) document.getElementById(id).classList.remove('open'); }
 
         init();
     </script>
