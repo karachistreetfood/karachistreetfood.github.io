@@ -335,6 +335,7 @@
             padding: 9px 15px; border-radius: 10px; font-weight: 800; font-size: 0.85rem;
             text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
         }
+        .btn-service-wa.locked-link { opacity: 0.45; pointer-events: none; }
 
         .contact-grid {
             display: grid;
@@ -623,8 +624,8 @@
             <div class="deals-center-watermark" aria-hidden="true"></div>
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-tags"></i> Combo Deals &amp; Angebote (#101–#111)</h2>
             <div class="deals-banner-callout">
-                <span><i class="fa-solid fa-truck-fast"></i> Wir liefern jetzt — Bestellen: +49176 39234033</span>
-                <a class="btn-service-wa" style="margin-top:0;" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20Bestellung%20%2B49176%2039234033."><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <span><i class="fa-solid fa-clock"></i> Eröffnet in Kürze / Opening Soon — Bestellungen derzeit pausiert</span>
+                <a class="btn-service-wa locked-link" style="margin-top:0;" href="#dealsSection" aria-disabled="true"><i class="fa-brands fa-whatsapp"></i> Opening Soon</a>
             </div>
 
             <div class="offer-card featured-deal-111" style="margin-bottom:16px;">
@@ -671,8 +672,8 @@
         <section class="section-box" id="servicesSection">
             <h2 class="menu-section-heading" style="margin-top:0;"><i class="fa-solid fa-concierge-bell"></i> Services</h2>
             <div class="services-grid">
-                <div class="offer-card slot-left"><div class="offer-top"><span class="offer-price">Party Services</span></div><p class="product-desc">Catering und Street-Food-Pakete für Feiern in Rinteln.</p><a class="btn-service-wa" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20Party%20Service%20Anfrage."><i class="fa-brands fa-whatsapp"></i> Anfragen</a></div>
-                <div class="offer-card slot-right"><div class="offer-top"><span class="offer-price">Birthday Services</span></div><p class="product-desc">Individuelle Pakete für Geburtstage nach Vereinbarung.</p><a class="btn-service-wa" target="_blank" rel="noopener" href="https://wa.me/4917639234033?text=Hallo%20Karachi%20Street%20Food%2C%20Birthday%20Service%20Anfrage."><i class="fa-brands fa-whatsapp"></i> Anfragen</a></div>
+                <div class="offer-card slot-left"><div class="offer-top"><span class="offer-price">Party Services</span></div><p class="product-desc">Catering und Street-Food-Pakete für Feiern in Rinteln (ab Eröffnung).</p><a class="btn-service-wa locked-link" href="#servicesSection" aria-disabled="true"><i class="fa-brands fa-whatsapp"></i> Opening Soon</a></div>
+                <div class="offer-card slot-right"><div class="offer-top"><span class="offer-price">Birthday Services</span></div><p class="product-desc">Individuelle Pakete für Geburtstage nach Vereinbarung (ab Eröffnung).</p><a class="btn-service-wa locked-link" href="#servicesSection" aria-disabled="true"><i class="fa-brands fa-whatsapp"></i> Opening Soon</a></div>
             </div>
         </section>
 
@@ -743,19 +744,19 @@
         <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--accent-gold);margin-bottom:10px;">
             <span>Gesamt</span><span id="cartTotal">0,00 €</span>
         </div>
-        <input type="text" class="checkout-input" id="custName" placeholder="Ihr Name">
-        <input type="text" class="checkout-input" id="custAddr" placeholder="Lieferadresse (Stadtgebiet Rinteln)">
+        <input type="text" class="checkout-input" id="custName" placeholder="Ihr Name" disabled>
+        <input type="text" class="checkout-input" id="custAddr" placeholder="Lieferadresse (Stadtgebiet Rinteln)" disabled>
         <div class="checkout-payment-box">
             <label for="paymentMethod">Zahlungsart / Payment method</label>
-            <select class="checkout-input" id="paymentMethod" style="margin-bottom:6px;">
+            <select class="checkout-input" id="paymentMethod" style="margin-bottom:6px;" disabled>
                 <option value="card" selected>Karte / Online (Stripe Payment Link)</option>
                 <option value="paypal">PayPal (Test / PayPal.me)</option>
                 <option value="cod">Barzahlung (Cash on Delivery)</option>
             </select>
-            <p class="checkout-note">Hinweis: Stripe-Link ist auf 17,75 € eingestellt; bei PayPal bitte Gesamtbetrag im Link prüfen.</p>
+            <p class="checkout-note">Eröffnet in Kürze / Opening Soon — Bestellungen sind derzeit gesperrt.</p>
         </div>
-        <button type="button" class="btn-pay-now order-btn" id="paySubmitBtn" onclick="submitCheckout()">Jetzt mit Karte bezahlen</button>
-        <button type="button" class="btn-wa-cart order-btn" onclick="sendWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Per WhatsApp bestellen</button>
+        <button type="button" class="btn-pay-now order-btn" id="paySubmitBtn" onclick="submitCheckout()" disabled>Jetzt mit Karte bezahlen</button>
+        <button type="button" class="btn-wa-cart order-btn" onclick="sendWhatsApp()" disabled><i class="fa-brands fa-whatsapp"></i> Per WhatsApp bestellen</button>
     </aside>
 
     <div class="modal-backdrop" id="authModal" onclick="closeModal(event,'authModal')">
@@ -784,7 +785,7 @@
     </footer>
 
     <script>
-        const PRE_OPENING_LOCK = false;
+        const PRE_OPENING_LOCK = true;
         const WHATSAPP_NUMBER = "4917639234033";
         const MIN_ORDER = 15.00;
         const STRIPE_PAYMENT_LINKS = {
@@ -1158,7 +1159,7 @@
             addCart(title, price);
         }
         function addCart(title, price) { if (PRE_OPENING_LOCK) return; const item = cart.find(x => x.title === title); if (item) item.qty++; else cart.push({ title, price, qty: 1 }); renderCart(); toggleDrawer('rightDrawer', true); }
-        function changeQty(i, delta) { cart[i].qty += delta; if (cart[i].qty <= 0) cart.splice(i, 1); renderCart(); }
+        function changeQty(i, delta) { if (PRE_OPENING_LOCK) return; cart[i].qty += delta; if (cart[i].qty <= 0) cart.splice(i, 1); renderCart(); }
         function renderCart() {
             let count = 0, total = 0;
             document.getElementById('cartItems').innerHTML = cart.length ? cart.map((c, i) => {
