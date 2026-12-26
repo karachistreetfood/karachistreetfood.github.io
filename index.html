@@ -817,7 +817,8 @@
                 payPaypalLabel: 'PayPal (Test / PayPal.me)',
                 payCodLabel: 'Barzahlung (Cash on Delivery)',
                 waHeader: 'Bestellung Karachi Street Food (+49176 39234033):',
-                waName: 'Name', waAddr: 'Adresse', waPayment: 'Zahlung', waTotal: 'Gesamt', waLink: 'Zahlungslink',
+                waName: 'Name', waAddr: 'Adresse', waPayment: 'Zahlung', waTotal: 'Gesamt',
+                waPayNow: 'Bitte schließen Sie zuerst die Zahlung ab, um Verzögerungen bei Ihrer Bestellung zu vermeiden',
                 minOrderAlert: 'Mindestbestellwert: ',
                 codAlert: 'Bestellung vorgemerkt (Barzahlung / Cash on Delivery).'
             },
@@ -840,7 +841,8 @@
                 payPaypalLabel: 'PayPal (Test / PayPal.me)',
                 payCodLabel: 'Cash on Delivery',
                 waHeader: 'Order Karachi Street Food (+49176 39234033):',
-                waName: 'Name', waAddr: 'Address', waPayment: 'Payment', waTotal: 'Total', waLink: 'Payment Link',
+                waName: 'Name', waAddr: 'Address', waPayment: 'Payment', waTotal: 'Total',
+                waPayNow: 'Please complete your payment first to avoid any delay in your order',
                 minOrderAlert: 'Minimum order amount: ',
                 codAlert: 'Order noted (Cash on Delivery).'
             },
@@ -863,7 +865,8 @@
                 payPaypalLabel: 'PayPal (تجريبي / PayPal.me)',
                 payCodLabel: 'الدفع نقداً عند الاستلام',
                 waHeader: 'طلب كراتشي ستريت فود (+49176 39234033):',
-                waName: 'الاسم', waAddr: 'العنوان', waPayment: 'طريقة الدفع', waTotal: 'المجموع', waLink: 'رابط الدفع',
+                waName: 'الاسم', waAddr: 'العنوان', waPayment: 'طريقة الدفع', waTotal: 'المجموع',
+                waPayNow: 'يرجى إتمام الدفع أولاً لتجنب أي تأخير في طلبك',
                 minOrderAlert: 'الحد الأدنى للطلب: ',
                 codAlert: 'تم تسجيل الطلب (الدفع نقداً عند الاستلام).'
             },
@@ -886,7 +889,8 @@
                 payPaypalLabel: 'PayPal (Test / PayPal.me)',
                 payCodLabel: 'Kapıda Nakit Ödeme',
                 waHeader: 'Karachi Street Food Siparişi (+49176 39234033):',
-                waName: 'Ad', waAddr: 'Adres', waPayment: 'Ödeme', waTotal: 'Toplam', waLink: 'Ödeme Bağlantısı',
+                waName: 'Ad', waAddr: 'Adres', waPayment: 'Ödeme', waTotal: 'Toplam',
+                waPayNow: 'Siparişinizde gecikme olmaması için lütfen önce ödemenizi tamamlayın',
                 minOrderAlert: 'Minimum sipariş tutarı: ',
                 codAlert: 'Sipariş kaydedildi (Kapıda Nakit).'
             },
@@ -909,7 +913,8 @@
                 payPaypalLabel: 'PayPal (Test / PayPal.me)',
                 payCodLabel: 'Paiement en espèces',
                 waHeader: 'Commande Karachi Street Food (+49176 39234033) :',
-                waName: 'Nom', waAddr: 'Adresse', waPayment: 'Paiement', waTotal: 'Total', waLink: 'Lien de paiement',
+                waName: 'Nom', waAddr: 'Adresse', waPayment: 'Paiement', waTotal: 'Total',
+                waPayNow: 'Veuillez d\'abord effectuer le paiement afin d\'éviter tout retard dans votre commande',
                 minOrderAlert: 'Commande minimum : ',
                 codAlert: 'Commande enregistrée (Espèces).'
             },
@@ -932,7 +937,8 @@
                 payPaypalLabel: 'PayPal (Тест / PayPal.me)',
                 payCodLabel: 'Оплата наличными',
                 waHeader: 'Заказ Karachi Street Food (+49176 39234033):',
-                waName: 'Имя', waAddr: 'Адрес', waPayment: 'Оплата', waTotal: 'Итого', waLink: 'Ссылка оплаты',
+                waName: 'Имя', waAddr: 'Адрес', waPayment: 'Оплата', waTotal: 'Итого',
+                waPayNow: 'Пожалуйста, сначала завершите оплату, чтобы избежать задержки вашего заказа',
                 minOrderAlert: 'Минимальный заказ: ',
                 codAlert: 'Заказ принят (Наличные).'
             }
@@ -1195,7 +1201,7 @@
                 `${t.waPayment}: ${payLabel}\n` +
                 `${lines}\n` +
                 `${t.waTotal}: ${euro(total)}\n` +
-                `${t.waLink}: ${payUrl}`;
+                `${t.waPayNow}: ${payUrl}`;
 
             window.open(payUrl, '_blank', 'noopener,noreferrer');
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
@@ -1210,9 +1216,10 @@
             const name = document.getElementById('custName').value.trim() || 'Kunde';
             const addr = document.getElementById('custAddr').value.trim() || 'Rinteln';
             const method = document.getElementById('paymentMethod')?.value || 'card';
+            const payUrl = method === 'paypal' ? getPayPalLinkForCart() : getStripeLinkForCart();
             const payLabel = method === 'paypal'
-                ? `${t.payPaypalLabel} (${getPayPalLinkForCart()})`
-                : (method === 'card' ? `${t.payCardLabel} (${getStripeLinkForCart()})` : t.payCodLabel);
+                ? `${t.payPaypalLabel} — ${t.waPayNow}: ${payUrl}`
+                : (method === 'card' ? `${t.payCardLabel} — ${t.waPayNow}: ${payUrl}` : t.payCodLabel);
             const lines = cart.map(x => `${x.qty}x ${x.title} (${euro(x.price * x.qty)})`).join('\n');
             const msg = `${t.waHeader}\n${t.waName}: ${name}\n${t.waAddr}: ${addr}\n${t.waPayment}: ${payLabel}\n${lines}\n${t.waTotal}: ${euro(total)}`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
