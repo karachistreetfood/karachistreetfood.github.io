@@ -18,7 +18,7 @@
             --glass-border: rgba(212, 175, 55, 0.42);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
         html { scroll-behavior: smooth; }
 
         body {
@@ -73,7 +73,6 @@
 
         .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-        /* Globe language popover (does not close the page) */
         .lang-switcher { position: relative; display: inline-flex; align-items: center; }
         .globe-btn {
             background: rgba(255, 255, 255, 0.12);
@@ -193,7 +192,6 @@
             border-radius: 999px;
         }
 
-        /* Continuous seamless left-to-right slide: Eröffnet in Kürze / Opening Soon */
         .promo-single-banner {
             position: relative;
             overflow: hidden;
@@ -453,6 +451,27 @@
         .cart-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
         .cart-item { background: rgba(0,0,0,0.32); border: 1px solid var(--glass-border); border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .qty-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid var(--glass-border); width: 26px; height: 26px; border-radius: 6px; font-weight: 800; cursor: pointer; }
+
+        .checkout-payment-box {
+            background: rgba(0, 18, 7, 0.72);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .checkout-payment-box label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 6px;
+        }
+        .checkout-note {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.82);
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
 
         .btn-pay-now { width: 100%; background: var(--accent-gold); color: var(--text-dark); border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; margin-bottom: 8px; }
         .btn-wa-cart { width: 100%; background: #25D366; color: #fff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
@@ -726,7 +745,15 @@
         </div>
         <input type="text" class="checkout-input" id="custName" placeholder="Ihr Name">
         <input type="text" class="checkout-input" id="custAddr" placeholder="Lieferadresse (Stadtgebiet Rinteln)">
-        <button type="button" class="btn-pay-now order-btn" onclick="confirmCodOrder()">Bestellung bestätigen (Barzahlung)</button>
+        <div class="checkout-payment-box">
+            <label for="paymentMethod">Zahlungsart / Payment method</label>
+            <select class="checkout-input" id="paymentMethod" style="margin-bottom:6px;">
+                <option value="card" selected>Karte / Online (Stripe Payment Link)</option>
+                <option value="cod">Barzahlung (Cash on Delivery)</option>
+            </select>
+            <p class="checkout-note">Hinweis: Der Stripe-Link ist auf 17,75 € eingestellt. Bitte Gesamtbetrag vor Versand prüfen.</p>
+        </div>
+        <button type="button" class="btn-pay-now order-btn" id="paySubmitBtn" onclick="submitCheckout()">Jetzt mit Karte bezahlen</button>
         <button type="button" class="btn-wa-cart order-btn" onclick="sendWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Per WhatsApp bestellen</button>
     </aside>
 
@@ -759,6 +786,10 @@
         const PRE_OPENING_LOCK = false;
         const WHATSAPP_NUMBER = "4917639234033";
         const MIN_ORDER = 15.00;
+        const STRIPE_PAYMENT_LINKS = {
+            default: "https://buy.stripe.com/3cI14o98veJBedL6FW8s00",
+            deal111: "https://buy.stripe.com/3cI14o98veJBedL6FW8s00"
+        };
         const euro = n => Number(n).toFixed(2).replace('.', ',') + ' €';
 
         const I18N = {
@@ -962,6 +993,28 @@
             renderTimingTable(t);
         }
 
+        function syncPaymentButtonLabel() {
+            const methodEl = document.getElementById('paymentMethod');
+            const btnEl = document.getElementById('paySubmitBtn');
+            if (!methodEl || !btnEl) return;
+            btnEl.textContent = methodEl.value === 'cod'
+                ? 'Bestellung bestätigen (Barzahlung)'
+                : 'Jetzt mit Karte bezahlen';
+        }
+
+        function getStripeLinkForCart() {
+            const hasDeal111 = cart.some(item => String(item.title).startsWith('#111 Special Deal'));
+            if (
+                cart.length === 1 &&
+                cart[0].qty === 1 &&
+                hasDeal111 &&
+                STRIPE_PAYMENT_LINKS.deal111.startsWith('https://buy.stripe.com/')
+            ) {
+                return STRIPE_PAYMENT_LINKS.deal111;
+            }
+            return STRIPE_PAYMENT_LINKS.default;
+        }
+
         function init() {
             document.querySelectorAll('.order-btn').forEach(b => b.disabled = PRE_OPENING_LOCK);
 
@@ -981,6 +1034,10 @@
             document.getElementById('leftDrawerItems').innerHTML = QUICK_MENU.map(([n, p]) =>
                 `<div class="drawer-item-row"><div><strong>${n}</strong><br><small style="color:var(--accent-gold)">${euro(p)}</small></div><button type="button" class="mini-cart-btn order-btn" ${PRE_OPENING_LOCK ? 'disabled' : ''} onclick="addCart('${n}',${p})">+ Cart</button></div>`
             ).join('');
+
+            const methodEl = document.getElementById('paymentMethod');
+            if (methodEl) methodEl.addEventListener('change', syncPaymentButtonLabel);
+            syncPaymentButtonLabel();
 
             setLanguage('de');
             renderFeedback();
@@ -1030,14 +1087,48 @@
         function closeAllDrawers() { document.querySelectorAll('.drawer').forEach(d => d.classList.remove('open')); document.getElementById('backdrop').classList.remove('open'); }
         function handleAuthBtn() { if (currentUser) { currentUser = null; setLanguage(currentLang); return; } document.getElementById('authModal').classList.add('open'); }
         function loginUser(e) { e.preventDefault(); currentUser = { email: document.getElementById('loginEmail').value.trim() }; document.getElementById('authLabel').textContent = 'Logout'; document.getElementById('authModal').classList.remove('open'); }
-        function confirmCodOrder() { if (PRE_OPENING_LOCK || !cart.length) return; const total = cart.reduce((s, x) => s + x.price * x.qty, 0); if (total < MIN_ORDER) { alert(`Mindestbestellwert: ${euro(MIN_ORDER)}`); return; } alert('Bestellung vorgemerkt (Cash on Delivery / Barzahlung).'); }
+        function confirmCodOrder() {
+            if (PRE_OPENING_LOCK || !cart.length) return;
+            const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+            if (total < MIN_ORDER) { alert(`Mindestbestellwert: ${euro(MIN_ORDER)}`); return; }
+            alert('Bestellung vorgemerkt (Cash on Delivery / Barzahlung).');
+        }
+        function submitCheckout() {
+            if (PRE_OPENING_LOCK || !cart.length) return;
+            const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+            if (total < MIN_ORDER) { alert(`Mindestbestellwert: ${euro(MIN_ORDER)}`); return; }
+            const method = document.getElementById('paymentMethod')?.value || 'card';
+            if (method === 'cod') {
+                confirmCodOrder();
+                return;
+            }
+            const payUrl = getStripeLinkForCart();
+            const name = document.getElementById('custName').value.trim() || 'Kunde';
+            const addr = document.getElementById('custAddr').value.trim() || 'Rinteln';
+            const lines = cart.map(x => `${x.qty}x ${x.title} (${euro(x.price * x.qty)})`).join('\n');
+            const msg =
+                `Bestellung Karachi Street Food (+49176 39234033):\n` +
+                `Name: ${name}\n` +
+                `Adresse: ${addr}\n` +
+                `Zahlung: Karte / Stripe Payment Link\n` +
+                `${lines}\n` +
+                `Gesamt (Website): ${euro(total)}\n` +
+                `Zahlungslink: ${payUrl}`;
+
+            window.open(payUrl, '_blank', 'noopener,noreferrer');
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+            cart = [];
+            renderCart();
+        }
         function sendWhatsApp() {
             if (PRE_OPENING_LOCK || !cart.length) return;
             const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
             const name = document.getElementById('custName').value.trim() || 'Kunde';
             const addr = document.getElementById('custAddr').value.trim() || 'Rinteln';
+            const method = document.getElementById('paymentMethod')?.value || 'card';
+            const payLabel = method === 'card' ? `Karte / Stripe (${getStripeLinkForCart()})` : 'Cash on Delivery';
             const lines = cart.map(x => `${x.qty}x ${x.title} (${euro(x.price * x.qty)})`).join('\n');
-            const msg = `Bestellung Karachi Street Food (+49176 39234033):\nName: ${name}\nAdresse: ${addr}\nZahlung: Cash on Delivery\n${lines}\nGesamt: ${euro(total)}`;
+            const msg = `Bestellung Karachi Street Food (+49176 39234033):\nName: ${name}\nAdresse: ${addr}\nZahlung: ${payLabel}\n${lines}\nGesamt: ${euro(total)}`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
         }
         function setStar(n) { stars = n; document.querySelectorAll('#starPicker .star-picker-btn').forEach((b, i) => b.classList.toggle('active', i < n)); }
