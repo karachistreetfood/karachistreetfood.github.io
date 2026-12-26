@@ -749,9 +749,10 @@
             <label for="paymentMethod">Zahlungsart / Payment method</label>
             <select class="checkout-input" id="paymentMethod" style="margin-bottom:6px;">
                 <option value="card" selected>Karte / Online (Stripe Payment Link)</option>
+                <option value="paypal">PayPal (Test / PayPal.me)</option>
                 <option value="cod">Barzahlung (Cash on Delivery)</option>
             </select>
-            <p class="checkout-note">Hinweis: Der Stripe-Link ist auf 17,75 € eingestellt. Bitte Gesamtbetrag vor Versand prüfen.</p>
+            <p class="checkout-note">Hinweis: Stripe-Link ist auf 17,75 € eingestellt; bei PayPal bitte Gesamtbetrag im Link prüfen.</p>
         </div>
         <button type="button" class="btn-pay-now order-btn" id="paySubmitBtn" onclick="submitCheckout()">Jetzt mit Karte bezahlen</button>
         <button type="button" class="btn-wa-cart order-btn" onclick="sendWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Per WhatsApp bestellen</button>
@@ -786,10 +787,14 @@
         const PRE_OPENING_LOCK = false;
         const WHATSAPP_NUMBER = "4917639234033";
         const MIN_ORDER = 15.00;
-       const STRIPE_PAYMENT_LINKS = {
-  default: "https://buy.stripe.com/3cI14o98veJBedL6FW8so00",
-  deal111: "https://buy.stripe.com/3cI14o98veJBedL6FW8so00"
-};
+        const STRIPE_PAYMENT_LINKS = {
+            default: "https://buy.stripe.com/3cI14o98veJBedL6FW8so00",
+            deal111: "https://buy.stripe.com/3cI14o98veJBedL6FW8so00"
+        };
+        const PAYPAL_PAYMENT_LINKS = {
+            default: "https://www.paypal.me/mohsinalamksf",
+            deal111: "https://www.paypal.me/mohsinalamksf"
+        };
         const euro = n => Number(n).toFixed(2).replace('.', ',') + ' €';
 
         const I18N = {
@@ -997,9 +1002,13 @@
             const methodEl = document.getElementById('paymentMethod');
             const btnEl = document.getElementById('paySubmitBtn');
             if (!methodEl || !btnEl) return;
-            btnEl.textContent = methodEl.value === 'cod'
-                ? 'Bestellung bestätigen (Barzahlung)'
-                : 'Jetzt mit Karte bezahlen';
+            if (methodEl.value === 'cod') {
+                btnEl.textContent = 'Bestellung bestätigen (Barzahlung)';
+            } else if (methodEl.value === 'paypal') {
+                btnEl.textContent = 'Jetzt mit PayPal bezahlen';
+            } else {
+                btnEl.textContent = 'Jetzt mit Karte bezahlen';
+            }
         }
 
         function getStripeLinkForCart() {
@@ -1013,6 +1022,19 @@
                 return STRIPE_PAYMENT_LINKS.deal111;
             }
             return STRIPE_PAYMENT_LINKS.default;
+        }
+
+        function getPayPalLinkForCart() {
+            const hasDeal111 = cart.some(item => String(item.title).startsWith('#111 Special Deal'));
+            if (
+                cart.length === 1 &&
+                cart[0].qty === 1 &&
+                hasDeal111 &&
+                PAYPAL_PAYMENT_LINKS.deal111.startsWith('https://')
+            ) {
+                return PAYPAL_PAYMENT_LINKS.deal111;
+            }
+            return PAYPAL_PAYMENT_LINKS.default;
         }
 
         function init() {
@@ -1102,7 +1124,9 @@
                 confirmCodOrder();
                 return;
             }
-            const payUrl = getStripeLinkForCart();
+            const isPayPal = method === 'paypal';
+            const payUrl = isPayPal ? getPayPalLinkForCart() : getStripeLinkForCart();
+            const payLabel = isPayPal ? 'PayPal (Test / PayPal.me)' : 'Karte / Stripe Payment Link';
             const name = document.getElementById('custName').value.trim() || 'Kunde';
             const addr = document.getElementById('custAddr').value.trim() || 'Rinteln';
             const lines = cart.map(x => `${x.qty}x ${x.title} (${euro(x.price * x.qty)})`).join('\n');
@@ -1110,7 +1134,7 @@
                 `Bestellung Karachi Street Food (+49176 39234033):\n` +
                 `Name: ${name}\n` +
                 `Adresse: ${addr}\n` +
-                `Zahlung: Karte / Stripe Payment Link\n` +
+                `Zahlung: ${payLabel}\n` +
                 `${lines}\n` +
                 `Gesamt (Website): ${euro(total)}\n` +
                 `Zahlungslink: ${payUrl}`;
@@ -1126,7 +1150,9 @@
             const name = document.getElementById('custName').value.trim() || 'Kunde';
             const addr = document.getElementById('custAddr').value.trim() || 'Rinteln';
             const method = document.getElementById('paymentMethod')?.value || 'card';
-            const payLabel = method === 'card' ? `Karte / Stripe (${getStripeLinkForCart()})` : 'Cash on Delivery';
+            const payLabel = method === 'paypal'
+                ? `PayPal (${getPayPalLinkForCart()})`
+                : (method === 'card' ? `Karte / Stripe (${getStripeLinkForCart()})` : 'Cash on Delivery');
             const lines = cart.map(x => `${x.qty}x ${x.title} (${euro(x.price * x.qty)})`).join('\n');
             const msg = `Bestellung Karachi Street Food (+49176 39234033):\nName: ${name}\nAdresse: ${addr}\nZahlung: ${payLabel}\n${lines}\nGesamt: ${euro(total)}`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
