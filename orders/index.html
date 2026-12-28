@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karachi Street Food — Delivery Orders & Receipt POS</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --ok: #16a34a;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px; background: #020617; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 18px; font-weight: 700; }
+    .sub { color: var(--muted); font-size: 12px; }
+    main { max-width: 1100px; margin: 20px auto; padding: 0 16px; display: grid; gap: 16px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+      padding: 10px 14px; font-weight: 600; cursor: pointer;
+    }
+    button.secondary { background: #334155; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .order-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .paid { background: #14532d; color: #86efac; }
+    .cod { background: #7c2d12; color: #fdba74; }
+    .meta { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    ul { padding-left: 18px; margin: 8px 0; font-size: 14px; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    select {
+      background: #0f172a; color: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px;
+    }
+    #receipt-print { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-print, #receipt-print * { visibility: visible; }
+      #receipt-print {
+        display: block; position: fixed; left: 0; top: 0;
+        width: 58mm; font-size: 12px; color: #000; background: #fff;
+      }
+      @page { size: 58mm auto; margin: 2mm; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">Karachi Street Food — Delivery Desk</div>
+      <div class="sub">Delivery Only • karachistreetfood.de</div>
+    </div>
+    <div id="sync-status" class="sub">Ready</div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <button onclick="loadOrders()">Refresh Orders</button>
+      <button class="secondary" onclick="createDemoPhoneOrder()">+ Test Phone Order</button>
+    </div>
+    <div id="orders-grid" class="grid"></div>
+  </main>
+
+  <div id="receipt-print"></div>
+
+  <script>
+    // Step 2 mein Supabase se copy karke yahan dalein:
+    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+    const headers = {
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+      "Content-Type": "application/json"
+    };
+
+    function isConfigured() {
+      return !SUPABASE_URL.includes("YOUR_PROJECT_ID") && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+    }
+
+    async function loadOrders() {
+      const statusEl = document.getElementById("sync-status");
+      if (!isConfigured()) {
+        statusEl.textContent = "Demo Mode (Add Supabase keys)";
+        renderOrders([
+          {
+            id: "demo-1",
+            invoice_no: "KSF-2026-1001",
+            source: "website",
+            status: "new",
+            payment_status: "PAID_ONLINE",
+            customer_name: "Tariq Mahmood",
+            customer_phone: "+49 170 0000000",
+            street_address: "Marktplatz 4",
+            postal_code: "31737",
+            city: "Rinteln",
+            delivery_notes: "2nd floor, ring bell",
+            items: [{ name: "Chicken Biryani", qty: 2, price: 11.50 }],
+            total: 25.50
+          }
+        ]);
+        return;
+      }
+
+      statusEl.textContent = "Syncing...";
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?select=*&order=created_at.desc`, { headers });
+      const data = await res.json();
+      renderOrders(Array.isArray(data) ? data : []);
+      statusEl.textContent = "Live Synced";
+    }
+
+    function renderOrders(orders) {
+      const grid = document.getElementById("orders-grid");
+      grid.innerHTML = orders.map(o => `
+        <div class="order-card">
+          <div class="top">
+            <div>
+              <strong>${o.invoice_no}</strong>
+              <div class="sub">${o.source.toUpperCase()} • DELIVERY</div>
+            </div>
+            <span class="badge ${o.payment_status === "PAID_ONLINE" ? "paid" : "cod"}">${o.payment_status}</span>
+          </div>
+          <div class="meta">
+            <strong>${o.customer_name}</strong> (${o.customer_phone})<br/>
+            ${o.street_address}, ${o.postal_code} ${o.city}<br/>
+            ${o.delivery_notes ? `Note: ${o.delivery_notes}` : ""}
+          </div>
+          <ul>
+            ${(o.items || []).map(i => `<li>${i.qty}x ${i.name} — €${Number(i.price).toFixed(2)}</li>`).join("")}
+          </ul>
+          <div><strong>Total: €${Number(o.total).toFixed(2)}</strong></div>
+          <div class="actions">
+            <select onchange="updateStatus('${o.id}', this.value)">
+              ${["new","preparing","out_for_delivery","delivered","cancelled"].map(st =>
+                `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+              ).join("")}
+            </select>
+            <button onclick='printReceipt(${JSON.stringify(o)})'>Print Receipt</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function updateStatus(id, status) {
+      if (!isConfigured()) return;
+      await fetch(`${SUPABASE_URL}/rest/v1/orders?id=eq.${id}`, {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify({ status })
+      });
+      loadOrders();
+    }
+
+    async function createDemoPhoneOrder() {
+      const payload = {
+        invoice_no: "KSF-2026-" + Math.floor(1000 + Math.random() * 9000),
+        source: "phone",
+        order_type: "delivery",
+        status: "new",
+        payment_status: "CASH_ON_DELIVERY",
+        customer_name: "Phone Customer",
+        customer_phone: "+49 151 0000000",
+        street_address: "Bahnhofstrasse 12",
+        postal_code: "31737",
+        city: "Rinteln",
+        delivery_notes: "Call on arrival",
+        items: [{ name: "Seekh Kebab Roll", qty: 2, price: 7.50 }],
+        subtotal: 15.00,
+        delivery_fee: 2.50,
+        total: 17.50
+      };
+
+      if (isConfigured()) {
+        await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(payload)
+        });
+        loadOrders();
+      } else {
+        alert("Demo order created locally. Add Supabase keys to save.");
+      }
+    }
+
+    function printReceipt(o) {
+      const el = document.getElementById("receipt-print");
+      el.innerHTML = `
+        <div style="text-align:center;">
+          <strong>KARACHI STREET FOOD</strong><br/>
+          karachistreetfood.de<br/>
+          DELIVERY ONLY
+        </div>
+        <hr/>
+        Invoice: ${o.invoice_no}<br/>
+        Source: ${o.source} | ${o.payment_status}<br/>
+        Customer: ${o.customer_name}<br/>
+        Phone: ${o.customer_phone}<br/>
+        Address: ${o.street_address}, ${o.postal_code} ${o.city}<br/>
+        ${o.delivery_notes ? `Note: ${o.delivery_notes}<br/>` : ""}
+        <hr/>
+        ${(o.items || []).map(i => `${i.qty}x ${i.name} - €${Number(i.price).toFixed(2)}<br/>`).join("")}
+        <hr/>
+        <strong>TOTAL: €${Number(o.total).toFixed(2)}</strong>
+      `;
+      window.print();
+    }
+
+    loadOrders();
+    setInterval(loadOrders, 8000);
+  </script>
+</body>
+</html>
