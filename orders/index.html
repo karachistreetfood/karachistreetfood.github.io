@@ -53,10 +53,10 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      width: 100%; max-width: 680px; max-height: 90vh; overflow: auto; padding: 18px;
+      width: 100%; max-width: 700px; max-height: 90vh; overflow: auto; padding: 18px;
     }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    .menu-picker { display: grid; grid-template-columns: 2fr 90px auto; gap: 8px; margin: 8px 0 12px; align-items: center; }
+    .menu-picker { display: grid; grid-template-columns: 2fr 82px auto; gap: 8px; margin: 0; align-items: center; }
     .row3 { display: grid; grid-template-columns: 2fr 80px 100px auto; gap: 8px; margin-bottom: 8px; align-items: center; }
     .total-box { display: flex; justify-content: space-between; margin: 12px 0; font-size: 16px; font-weight: 700; }
     .cod-note {
@@ -106,7 +106,7 @@
         </div>
         <div>
           <label class="sub">Select Menu Item *</label>
-          <div class="menu-picker" style="margin:0;">
+          <div class="menu-picker">
             <select id="p-menu-select"></select>
             <input id="p-menu-qty" type="number" min="1" value="1" />
             <button type="button" onclick="addSelectedMenuItem()">Add</button>
@@ -196,6 +196,15 @@
       "Prefer": "return=representation"
     };
 
+    function escapeAttr(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
     async function loadOrders() {
       const statusEl = document.getElementById("sync-status");
       statusEl.textContent = "Syncing...";
@@ -215,42 +224,45 @@
     function renderOrders(orders) {
       const grid = document.getElementById("orders-grid");
       if (!orders.length) {
-        grid.innerHTML = `<div class="sub">کوئی فعال ڈیلیوری آرڈر نہیں ہے۔ مکمل شدہ آرڈرز ڈیٹا بیس میں محفوظ ہیں۔</div>`;
+        grid.innerHTML = `<div class="sub">No active delivery orders. Completed orders remain saved in the database.</div>`;
         return;
       }
-      grid.innerHTML = orders.map(o => `
-        <div class="order-card">
-          <div class="top">
-            <div>
-              <strong>${o.invoice_no}</strong>
-              <div class="sub">${String(o.source || "phone").toUpperCase()} • DELIVERY</div>
+      grid.innerHTML = orders.map(o => {
+        const safeOrder = encodeURIComponent(JSON.stringify(o));
+        return `
+          <div class="order-card">
+            <div class="top">
+              <div>
+                <strong>${escapeAttr(o.invoice_no)}</strong>
+                <div class="sub">${escapeAttr(String(o.source || "phone").toUpperCase())} • DELIVERY</div>
+              </div>
+              <span class="badge ${o.payment_status === "PAID_ONLINE" ? "paid" : "cod"}">${escapeAttr(o.payment_status)}</span>
             </div>
-            <span class="badge ${o.payment_status === "PAID_ONLINE" ? "paid" : "cod"}">${o.payment_status}</span>
+            <div class="meta">
+              <strong>${escapeAttr(o.customer_name)}</strong> (${escapeAttr(o.customer_phone)})<br/>
+              ${escapeAttr(o.street_address)}, ${escapeAttr(o.postal_code)} ${escapeAttr(o.city)}<br/>
+              ${o.delivery_notes ? `Note: ${escapeAttr(o.delivery_notes)}` : ""}
+            </div>
+            <ul>
+              ${(o.items || []).map(i => `<li>${Number(i.qty)}x ${escapeAttr(i.name)} — €${Number(i.price).toFixed(2)}</li>`).join("")}
+            </ul>
+            <div><strong>Total: €${Number(o.total).toFixed(2)}</strong></div>
+            <div class="actions">
+              <select onchange="updateStatus('${escapeAttr(o.id)}', this.value)">
+                ${["new","preparing","out_for_delivery","delivered","cancelled"].map(st =>
+                  `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+                ).join("")}
+              </select>
+              <button type="button" onclick="printReceiptEncoded('${safeOrder}')">Print Receipt</button>
+              <button class="secondary" type="button" onclick="updateStatus('${escapeAttr(o.id)}', 'delivered')">Done & Clear</button>
+            </div>
           </div>
-          <div class="meta">
-            <strong>${o.customer_name}</strong> (${o.customer_phone})<br/>
-            ${o.street_address}, ${o.postal_code} ${o.city}<br/>
-            ${o.delivery_notes ? `Note: ${o.delivery_notes}` : ""}
-          </div>
-          <ul>
-            ${(o.items || []).map(i => `<li>${i.qty}x ${i.name} — €${Number(i.price).toFixed(2)}</li>`).join("")}
-          </ul>
-          <div><strong>Total: €${Number(o.total).toFixed(2)}</strong></div>
-          <div class="actions">
-            <select onchange="updateStatus('${o.id}', this.value)">
-              ${["new","preparing","out_for_delivery","delivered","cancelled"].map(st =>
-                `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
-              ).join("")}
-            </select>
-            <button onclick='printReceipt(${JSON.stringify(o)})'>Print Receipt</button>
-            <button class="secondary" onclick="updateStatus('${o.id}', 'delivered')">Done & Clear</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     async function updateStatus(id, status) {
-      await fetch(`${SUPABASE_URL}/rest/v1/orders?id=eq.${id}`, {
+      await fetch(`${SUPABASE_URL}/rest/v1/orders?id=eq.${encodeURIComponent(id)}`, {
         method: "PATCH",
         headers,
         body: JSON.stringify({ status })
@@ -261,7 +273,7 @@
     function openPhoneOrderModal() {
       const sel = document.getElementById("p-menu-select");
       sel.innerHTML = MENU_ITEMS.map((m, idx) =>
-        `<option value="${idx}">${m.name} — €${m.price.toFixed(2)}</option>`
+        `<option value="${idx}">${escapeAttr(m.name)} — €${Number(m.price).toFixed(2)}</option>`
       ).join("");
       document.getElementById("p-menu-qty").value = 1;
       document.getElementById("p-name").value = "";
@@ -293,9 +305,9 @@
       const row = document.createElement("div");
       row.className = "row3";
       row.innerHTML = `
-        <input class="item-name" placeholder="Item name" value="${name}" oninput="recalcModalTotal()" />
-        <input class="item-qty" type="number" min="1" value="${qty}" oninput="recalcModalTotal()" />
-        <input class="item-price" type="number" step="0.50" min="0" value="${price}" oninput="recalcModalTotal()" />
+        <input class="item-name" placeholder="Item name" value="${escapeAttr(name)}" oninput="recalcModalTotal()" />
+        <input class="item-qty" type="number" min="1" value="${Number(qty) || 1}" oninput="recalcModalTotal()" />
+        <input class="item-price" type="number" step="0.50" min="0" value="${Number(price) || 0}" oninput="recalcModalTotal()" />
         <button type="button" class="danger" onclick="this.parentElement.remove(); recalcModalTotal();">X</button>
       `;
       wrap.appendChild(row);
@@ -331,13 +343,14 @@
       const items = collectItems();
 
       if (!customer_name || !customer_phone || !street_address || !items.length) {
-        alert("نام، فون، ایڈریس اور کم از کم ایک آئٹم منتخب کرنا ضروری ہے۔");
+        alert("Customer name, phone, street address, and at least one menu item are required.");
         return;
       }
 
       const { subtotal, fee, total } = recalcModalTotal();
+      const uniqueSuffix = Date.now().toString().slice(-4) + Math.floor(10 + Math.random() * 89);
       const payload = {
-        invoice_no: "KSF-2026-" + Math.floor(1000 + Math.random() * 9000),
+        invoice_no: `KSF-2026-${uniqueSuffix}`,
         source: "phone",
         order_type: "delivery",
         status: "new",
@@ -349,9 +362,9 @@
         city,
         delivery_notes,
         items,
-        subtotal,
-        delivery_fee: fee,
-        total
+        subtotal: Number(subtotal.toFixed(2)),
+        delivery_fee: Number(fee.toFixed(2)),
+        total: Number(total.toFixed(2))
       };
 
       const res = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
@@ -361,7 +374,7 @@
       });
 
       if (!res.ok) {
-        alert("آرڈر محفوظ نہیں ہو سکا۔ کنسول چیک کریں۔");
+        alert("Failed to save order. Please check browser console.");
         return;
       }
 
@@ -369,7 +382,8 @@
       loadOrders();
     }
 
-    function printReceipt(o) {
+    function printReceiptEncoded(encodedOrder) {
+      const o = JSON.parse(decodeURIComponent(encodedOrder));
       const el = document.getElementById("receipt-print");
       el.innerHTML = `
         <div style="text-align:center;">
@@ -378,14 +392,14 @@
           DELIVERY ONLY
         </div>
         <hr/>
-        Invoice: ${o.invoice_no}<br/>
-        Source: ${o.source} | ${o.payment_status}<br/>
-        Customer: ${o.customer_name}<br/>
-        Phone: ${o.customer_phone}<br/>
-        Address: ${o.street_address}, ${o.postal_code} ${o.city}<br/>
-        ${o.delivery_notes ? `Note: ${o.delivery_notes}<br/>` : ""}
+        Invoice: ${escapeAttr(o.invoice_no)}<br/>
+        Source: ${escapeAttr(o.source)} | ${escapeAttr(o.payment_status)}<br/>
+        Customer: ${escapeAttr(o.customer_name)}<br/>
+        Phone: ${escapeAttr(o.customer_phone)}<br/>
+        Address: ${escapeAttr(o.street_address)}, ${escapeAttr(o.postal_code)} ${escapeAttr(o.city)}<br/>
+        ${o.delivery_notes ? `Note: ${escapeAttr(o.delivery_notes)}<br/>` : ""}
         <hr/>
-        ${(o.items || []).map(i => `${i.qty}x ${i.name} - €${Number(i.price).toFixed(2)}<br/>`).join("")}
+        ${(o.items || []).map(i => `${Number(i.qty)}x ${escapeAttr(i.name)} - €${Number(i.price).toFixed(2)}<br/>`).join("")}
         <hr/>
         <strong>TOTAL: €${Number(o.total).toFixed(2)}</strong>
       `;
