@@ -14,6 +14,8 @@
       --accent: #ea580c;
       --green: #16a34a;
       --brand: #14532d;
+      --warn: #f59e0b;
+      --late: #ef4444;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -30,14 +32,14 @@
       background-image: url("../ksf.logo.PNG");
       background-repeat: no-repeat;
       background-position: center center;
-      background-size: min(420px, 65vw) auto;
-      opacity: 0.06;
+      background-size: min(440px, 68vw) auto;
+      opacity: 0.08;
       pointer-events: none;
       z-index: 0;
     }
     header {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -71,8 +73,32 @@
     button.primary, a.btn.primary { background: var(--accent); }
     button.sound-on { background: var(--green); }
     button.sound-off { background: #475569; }
-    .wrap { position: relative; z-index: 1; max-width: 1280px; margin: 18px auto; padding: 0 16px; }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      min-height: calc(100vh - 96px);
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+    .center-watermark {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(360px, 58vw);
+      height: min(360px, 58vw);
+      background-image: url("../ksf.logo.PNG");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: contain;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 1;
+    }
     .banner {
+      position: relative;
+      z-index: 2;
       display: none;
       margin-bottom: 14px;
       padding: 12px 16px;
@@ -88,12 +114,14 @@
       50% { transform: scale(1.01); }
     }
     .grid {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
       gap: 16px;
     }
     .card {
-      background: rgba(30, 41, 59, 0.96);
+      background: rgba(30, 41, 59, 0.94);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
@@ -101,8 +129,11 @@
       flex-direction: column;
       gap: 10px;
     }
+    .card.aging { border-color: var(--warn); }
+    .card.late { border-color: var(--late); box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .inv { font-size: 16px; font-weight: 800; }
+    .badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
     .badge {
       background: #7c2d12;
       color: #ffedd5;
@@ -112,6 +143,18 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+    .time-pill {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .card.aging .time-pill { border-color: var(--warn); color: #fde68a; }
+    .card.late .time-pill { background: #7f1d1d; border-color: var(--late); color: #fecaca; }
     .meta { font-size: 12px; color: var(--muted); }
     .items { margin: 4px 0; padding-left: 18px; font-size: 13px; display: grid; gap: 4px; }
     .total { font-size: 15px; font-weight: 800; }
@@ -126,7 +169,7 @@
     }
     .empty { color: var(--muted); padding: 24px; text-align: center; }
     @media print {
-      header, .banner, .card-actions, a.btn { display: none !important; }
+      header, .banner, .card-actions, a.btn, .center-watermark { display: none !important; }
       body { background: #fff; color: #000; }
       body::before { display: none; }
       .card { background: #fff; color: #000; border: 1px solid #000; }
@@ -134,6 +177,8 @@
   </style>
 </head>
 <body>
+  <div class="center-watermark" aria-hidden="true"></div>
+
   <header>
     <div class="brand-wrap">
       <div class="logo-box">
@@ -176,6 +221,7 @@
     let knownKeys = new Set();
     let initialLoadDone = false;
     let socket = null;
+    let latestOrders = [];
 
     function unlockAudio() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -242,9 +288,39 @@
       return String(o.id ?? o.invoice_no ?? "");
     }
 
+    function parseOrderDate(o) {
+      const raw = o.created_at || o.inserted_at || o.timestamp;
+      if (raw) {
+        const d = new Date(raw);
+        if (!Number.isNaN(d.getTime())) return d;
+      }
+      // Fallback if invoice_no has KSF-YYYY-HHMM or epoch digits
+      const match = String(o.invoice_no || "").match(/(\d{10,13})/);
+      if (match) {
+        const num = Number(match[1].length === 13 ? match[1] : match[1] * 1000);
+        const d = new Date(num);
+        if (!Number.isNaN(d.getTime())) return d;
+      }
+      return null;
+    }
+
+    function formatOrderAge(dateObj) {
+      if (!dateObj) return { clock: "Time N/A", elapsed: "Unknown age", mins: 0 };
+      const now = Date.now();
+      const diffMs = Math.max(0, now - dateObj.getTime());
+      const mins = Math.floor(diffMs / 60000);
+      const clock = dateObj.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+      if (mins < 1) return { clock, elapsed: "Just now", mins };
+      if (mins < 60) return { clock, elapsed: `${mins}m ago`, mins };
+      const hrs = Math.floor(mins / 60);
+      const rem = mins % 60;
+      return { clock, elapsed: `${hrs}h ${rem}m ago`, mins };
+    }
+
     function renderOrders(rows) {
+      latestOrders = Array.isArray(rows) ? rows : [];
       const grid = document.getElementById("orders-grid");
-      const active = rows.filter(r => r.status !== "done" && r.status !== "cleared");
+      const active = latestOrders.filter(r => r.status !== "done" && r.status !== "cleared");
       if (!active.length) {
         grid.innerHTML = `<div class="empty">No active orders right now.</div>`;
         return;
@@ -256,14 +332,22 @@
           `<li>${esc(i.qty)}x ${esc(i.name)} — €${Number(i.price * i.qty || 0).toFixed(2)}</li>`
         ).join("");
 
+        const dt = parseOrderDate(o);
+        const age = formatOrderAge(dt);
+        const ageClass = age.mins >= 45 ? "late" : (age.mins >= 25 ? "aging" : "");
+
         return `
-          <div class="card">
+          <div class="card ${ageClass}">
             <div class="card-top">
               <div>
                 <div class="inv">${esc(o.invoice_no || ("#" + o.id))}</div>
                 <div class="meta">${esc((o.source || "phone").toUpperCase())} • ${esc((o.order_type || "delivery").toUpperCase())}</div>
+                <div class="meta">Ordered at: <strong>${esc(age.clock)}</strong></div>
               </div>
-              <span class="badge">${esc(o.payment_status || "CASH_ON_DELIVERY")}</span>
+              <div class="badges">
+                <span class="badge">${esc(o.payment_status || "CASH_ON_DELIVERY")}</span>
+                <span class="time-pill">⏱ ${esc(age.elapsed)}</span>
+              </div>
             </div>
             <div>
               <strong>${esc(o.customer_name || "")}</strong> (${esc(o.customer_phone || "")})<br/>
@@ -370,6 +454,7 @@
     loadOrders();
     connectRealtime();
     setInterval(() => loadOrders(false), 5000);
+    setInterval(() => { if (latestOrders.length) renderOrders(latestOrders); }, 30000);
   </script>
 </body>
 </html>
