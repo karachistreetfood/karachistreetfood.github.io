@@ -34,7 +34,7 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
     }
     .top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; height: fit-content; }
     .paid { background: #14532d; color: #86efac; }
     .cod { background: #7c2d12; color: #fdba74; }
     .meta { color: var(--muted); font-size: 13px; line-height: 1.45; }
@@ -60,7 +60,7 @@
   <header>
     <div>
       <div class="brand">Karachi Street Food — Delivery Desk</div>
-      <div class="sub">Delivery Only • karachistreetfood.de</div>
+      <div class="sub">Delivery Only • karachistreetfood.de • Active Orders Only</div>
     </div>
     <div id="sync-status" class="sub">Ready</div>
   </header>
@@ -76,14 +76,14 @@
   <div id="receipt-print"></div>
 
   <script>
-    // Project URL add ho chuka hai; sirf APNI_PUBLISHABLE_YA_ANON_KEY yahan dalein:
     const SUPABASE_URL = "https://wxujuivjvhfmkbpmqkdb.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_CtWlk-gW6WLu2t_xl6Zk-g_kM-URH8g";
 
     const headers = {
       "apikey": SUPABASE_ANON_KEY,
       "Authorization": "Bearer " + SUPABASE_ANON_KEY,
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "Prefer": "return=representation"
     };
 
     function isConfigured() {
@@ -115,20 +115,31 @@
       }
 
       statusEl.textContent = "Syncing...";
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?select=*&order=created_at.desc`, { headers });
-      const data = await res.json();
-      renderOrders(Array.isArray(data) ? data : []);
-      statusEl.textContent = "Live Synced";
+      try {
+        const url = `${SUPABASE_URL}/rest/v1/orders?select=*&status=not.in.(delivered,cancelled)&order=created_at.desc`;
+        const res = await fetch(url, { headers });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Fetch failed");
+        renderOrders(Array.isArray(data) ? data : []);
+        statusEl.textContent = "Live Synced";
+      } catch (err) {
+        statusEl.textContent = "Sync Error";
+        console.error(err);
+      }
     }
 
     function renderOrders(orders) {
       const grid = document.getElementById("orders-grid");
+      if (!orders.length) {
+        grid.innerHTML = `<div class="sub">Koi active delivery order nahi hai. Delivered/cancelled orders database mein save hain.</div>`;
+        return;
+      }
       grid.innerHTML = orders.map(o => `
         <div class="order-card">
           <div class="top">
             <div>
               <strong>${o.invoice_no}</strong>
-              <div class="sub">${o.source.toUpperCase()} • DELIVERY</div>
+              <div class="sub">${String(o.source || "phone").toUpperCase()} • DELIVERY</div>
             </div>
             <span class="badge ${o.payment_status === "PAID_ONLINE" ? "paid" : "cod"}">${o.payment_status}</span>
           </div>
@@ -148,6 +159,7 @@
               ).join("")}
             </select>
             <button onclick='printReceipt(${JSON.stringify(o)})'>Print Receipt</button>
+            <button class="secondary" onclick="updateStatus('${o.id}', 'delivered')">Done & Clear</button>
           </div>
         </div>
       `).join("");
