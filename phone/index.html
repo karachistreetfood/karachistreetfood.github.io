@@ -8,7 +8,6 @@
     :root {
       --bg: #ffffff;
       --surface: #f8fafc;
-      --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
       --accent: #ea580c;
@@ -21,25 +20,27 @@
       display: flex; justify-content: space-between; align-items: center;
       padding: 14px 20px; background: #ffffff; border-bottom: 1px solid var(--border);
     }
-    .brand { font-size: 18px; font-weight: 700; color: #0f172a; }
+    .brand { font-size: 18px; font-weight: 700; }
     .sub { color: var(--muted); font-size: 12px; }
     .layout {
-      max-width: 1380px; margin: 16px auto; padding: 0 16px;
-      display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px;
+      max-width: 1360px; margin: 16px auto; padding: 0 16px;
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px;
     }
     @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
     .panel {
       background: #ffffff; border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px; display: grid; gap: 16px;
+      border-radius: 14px; padding: 16px;
     }
-    .category-box {
-      background: #ffffff; border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px;
+    .folder-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px;
     }
-    .section-title {
-      font-size: 14px; font-weight: 700; color: var(--accent);
-      margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.4px;
-      border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;
+    .folder-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    .folder-btn.active {
+      background: var(--accent); color: #ffffff; border-color: var(--accent);
     }
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px; }
     .item-card {
@@ -47,7 +48,7 @@
       padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
     .item-code { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .item-name { font-size: 14px; font-weight: 700; line-height: 1.3; color: #0f172a; }
+    .item-name { font-size: 14px; font-weight: 700; line-height: 1.3; }
     .item-desc { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 3px; }
     .item-price { color: #c2410c; font-weight: 700; font-size: 14px; }
     select.opt-select {
@@ -74,6 +75,10 @@
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .field { margin-bottom: 10px; }
     label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+    .section-title {
+      font-size: 13px; font-weight: 700; color: var(--accent);
+      margin: 12px 0 8px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
     .cart-list { display: grid; gap: 8px; margin: 10px 0; max-height: 280px; overflow-y: auto; }
     .cart-row {
       background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
@@ -81,7 +86,7 @@
     }
     .cart-qty { display: flex; align-items: center; gap: 6px; }
     .totals { border-top: 1px solid var(--border); padding-top: 10px; margin: 10px 0; font-size: 14px; display: grid; gap: 4px; }
-    .totals .grand { font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 4px; }
+    .totals .grand { font-size: 18px; font-weight: 700; margin-top: 4px; }
     .line { display: flex; justify-content: space-between; }
     .cod-badge {
       display: inline-block; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74;
@@ -98,7 +103,7 @@
   <header>
     <div>
       <div class="brand">Karachi Street Food — Phone Order Desk</div>
-      <div class="sub">Separate Boxes: Biryani • Chicken Roll • Mix • Dessert & Drink • Cash on Delivery</div>
+      <div class="sub">Clean Folder View • Cash on Delivery • Live Sync to Orders Page</div>
     </div>
     <div>
       <a href="/orders/" style="color:#c2410c; font-size:13px; font-weight:700; text-decoration:none;">View Live Orders →</a>
@@ -106,9 +111,12 @@
   </header>
 
   <div class="layout">
-    <div class="panel" id="menu-container"></div>
+    <div class="panel">
+      <div class="folder-tabs" id="folder-tabs"></div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </div>
 
-    <div class="panel" style="align-self:start; display:block;">
+    <div class="panel" style="align-self:start;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <strong>Current Call Order</strong>
         <span class="cod-badge">CASH ON DELIVERY</span>
@@ -148,7 +156,7 @@
 
       <div class="section-title">Order Items</div>
       <div id="cart-list" class="cart-list">
-        <div class="sub">Click "+ Add" on any item from the boxes on the left.</div>
+        <div class="sub">Open a folder on the left and click "+ Add".</div>
       </div>
 
       <div class="row2">
@@ -213,9 +221,10 @@
       { label: "Biryani Groß 700g (+12,00 €)", value: "Hähnchen-Biryani (Groß)", price: 12.00 }
     ];
 
-    const MENU_BOXES = [
+    const FOLDERS = [
       {
-        title: "Biryani Box (Deals & Normal)",
+        id: "biryani-deals",
+        label: "Biryani Deals",
         items: [
           {
             code: "#101",
@@ -236,7 +245,8 @@
         ]
       },
       {
-        title: "Chicken Roll Box (Deals & Normal)",
+        id: "chicken-roll",
+        label: "Chicken Roll",
         items: [
           {
             code: "#100",
@@ -292,7 +302,8 @@
         ]
       },
       {
-        title: "Mix Box (Paratha, Shami Kebab, Raita)",
+        id: "sides-mix",
+        label: "Raita, Paratha, Shami Kebab",
         items: [
           { code: "#108", name: "Plain Paratha Deal (2 Stk.)", desc: "2 frisch zubereitete Paratha-Fladenbrote", fixedPrice: 4.00 },
           { code: "#109", name: "Shami Kebab Deal (2 Stk.)", desc: "2 würzige Shami Kebabs mit Zwiebelringen & Zitrone", fixedPrice: 7.00 },
@@ -302,7 +313,8 @@
         ]
       },
       {
-        title: "Dessert & Drink Box (Kheer, Gulab Jamun, Cola)",
+        id: "dessert-drink",
+        label: "Kheer, Gulab Jamun, Cola",
         items: [
           {
             code: "#110",
@@ -341,6 +353,7 @@
       }
     ];
 
+    let activeFolderIdx = 0;
     let cart = [];
 
     function escapeAttr(val) {
@@ -352,14 +365,14 @@
         .replace(/>/g, "&gt;");
     }
 
-    function getItemPrice(bIdx, iIdx) {
-      const item = MENU_BOXES[bIdx]?.items?.[iIdx];
+    function getItemPrice(fIdx, iIdx) {
+      const item = FOLDERS[fIdx]?.items?.[iIdx];
       if (!item) return 0;
       if (Array.isArray(item.selectors)) {
         for (let sIdx = 0; sIdx < item.selectors.length; sIdx++) {
           const selCfg = item.selectors[sIdx];
           if (selCfg.affectsPrice) {
-            const el = document.getElementById(`sel-${bIdx}-${iIdx}-${sIdx}`);
+            const el = document.getElementById(`sel-${fIdx}-${iIdx}-${sIdx}`);
             const optIdx = el ? Number(el.value) : 0;
             const chosen = selCfg.options[optIdx] || selCfg.options[0];
             if (chosen && typeof chosen.price === "number") return chosen.price;
@@ -369,69 +382,79 @@
       return Number(item.fixedPrice || 0);
     }
 
-    function renderMenu() {
-      const container = document.getElementById("menu-container");
-      container.innerHTML = MENU_BOXES.map((box, bIdx) => `
-        <div class="category-box">
-          <div class="section-title">${escapeAttr(box.title)}</div>
-          <div class="menu-grid">
-            ${box.items.map((item, iIdx) => {
-              const priceId = `price-${bIdx}-${iIdx}`;
-              const initialPrice = getItemPrice(bIdx, iIdx);
-              const selectorsHtml = (item.selectors || []).map((selCfg, sIdx) => `
-                <div>
-                  <label>${escapeAttr(selCfg.label)}</label>
-                  <select id="sel-${bIdx}-${iIdx}-${sIdx}" class="opt-select" ${selCfg.affectsPrice ? `onchange="updateCardPrice(${bIdx}, ${iIdx})"` : ""}>
-                    ${selCfg.options.map((opt, oIdx) =>
-                      `<option value="${oIdx}">${escapeAttr(opt.label)}</option>`
-                    ).join("")}
-                  </select>
-                </div>
-              `).join("");
-
-              return `
-                <div class="item-card">
-                  <div>
-                    <div class="item-code">${escapeAttr(item.code)}</div>
-                    <div class="item-name">${escapeAttr(item.name)}</div>
-                    <div class="item-desc">${escapeAttr(item.desc)}</div>
-                  </div>
-                  ${selectorsHtml ? `<div class="opt-group">${selectorsHtml}</div>` : ""}
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <span class="item-price" id="${priceId}">€${initialPrice.toFixed(2)}</span>
-                    <button type="button" onclick="addBoxItem(${bIdx}, ${iIdx})">+ Add</button>
-                  </div>
-                  <div class="extra-box">
-                    <div class="extra-row">
-                      <select id="extra-${bIdx}-${iIdx}" class="opt-select">
-                        ${EXTRA_ADDONS.map((ex, eIdx) =>
-                          `<option value="${eIdx}">${escapeAttr(ex.label)}</option>`
-                        ).join("")}
-                      </select>
-                      <button type="button" class="secondary sm" onclick="addExtraOnly(${bIdx}, ${iIdx})">+ Extra</button>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
+    function renderFolders() {
+      const tabsEl = document.getElementById("folder-tabs");
+      tabsEl.innerHTML = FOLDERS.map((f, idx) => `
+        <button type="button" class="folder-btn ${idx === activeFolderIdx ? "active" : ""}" onclick="selectFolder(${idx})">
+          ${escapeAttr(f.label)}
+        </button>
       `).join("");
+      renderFolderItems();
     }
 
-    function updateCardPrice(bIdx, iIdx) {
-      const priceEl = document.getElementById(`price-${bIdx}-${iIdx}`);
+    function selectFolder(idx) {
+      activeFolderIdx = idx;
+      renderFolders();
+    }
+
+    function renderFolderItems() {
+      const fIdx = activeFolderIdx;
+      const folder = FOLDERS[fIdx];
+      const gridEl = document.getElementById("menu-grid");
+      gridEl.innerHTML = folder.items.map((item, iIdx) => {
+        const priceId = `price-${fIdx}-${iIdx}`;
+        const initialPrice = getItemPrice(fIdx, iIdx);
+        const selectorsHtml = (item.selectors || []).map((selCfg, sIdx) => `
+          <div>
+            <label>${escapeAttr(selCfg.label)}</label>
+            <select id="sel-${fIdx}-${iIdx}-${sIdx}" class="opt-select" ${selCfg.affectsPrice ? `onchange="updateCardPrice(${fIdx}, ${iIdx})"` : ""}>
+              ${selCfg.options.map((opt, oIdx) =>
+                `<option value="${oIdx}">${escapeAttr(opt.label)}</option>`
+              ).join("")}
+            </select>
+          </div>
+        `).join("");
+
+        return `
+          <div class="item-card">
+            <div>
+              <div class="item-code">${escapeAttr(item.code)}</div>
+              <div class="item-name">${escapeAttr(item.name)}</div>
+              <div class="item-desc">${escapeAttr(item.desc)}</div>
+            </div>
+            ${selectorsHtml ? `<div class="opt-group">${selectorsHtml}</div>` : ""}
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="item-price" id="${priceId}">€${initialPrice.toFixed(2)}</span>
+              <button type="button" onclick="addFolderItem(${fIdx}, ${iIdx})">+ Add</button>
+            </div>
+            <div class="extra-box">
+              <div class="extra-row">
+                <select id="extra-${fIdx}-${iIdx}" class="opt-select">
+                  ${EXTRA_ADDONS.map((ex, eIdx) =>
+                    `<option value="${eIdx}">${escapeAttr(ex.label)}</option>`
+                  ).join("")}
+                </select>
+                <button type="button" class="secondary sm" onclick="addExtraOnly(${fIdx}, ${iIdx})">+ Extra</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateCardPrice(fIdx, iIdx) {
+      const priceEl = document.getElementById(`price-${fIdx}-${iIdx}`);
       if (!priceEl) return;
-      priceEl.textContent = `€${getItemPrice(bIdx, iIdx).toFixed(2)}`;
+      priceEl.textContent = `€${getItemPrice(fIdx, iIdx).toFixed(2)}`;
     }
 
-    function addBoxItem(bIdx, iIdx) {
-      const item = MENU_BOXES[bIdx]?.items?.[iIdx];
+    function addFolderItem(fIdx, iIdx) {
+      const item = FOLDERS[fIdx]?.items?.[iIdx];
       if (!item) return;
       const chosenParts = [];
       if (Array.isArray(item.selectors)) {
         item.selectors.forEach((selCfg, sIdx) => {
-          const el = document.getElementById(`sel-${bIdx}-${iIdx}-${sIdx}`);
+          const el = document.getElementById(`sel-${fIdx}-${iIdx}-${sIdx}`);
           const optIdx = el ? Number(el.value) : 0;
           const chosen = selCfg.options[optIdx] || selCfg.options[0];
           if (chosen) chosenParts.push(chosen.value);
@@ -440,10 +463,10 @@
       const finalName = chosenParts.length
         ? `${item.code} ${item.name} (${chosenParts.join(" + ")})`
         : `${item.code} ${item.name}`;
-      const price = getItemPrice(bIdx, iIdx);
+      const price = getItemPrice(fIdx, iIdx);
       addToCart(finalName, price);
 
-      const exEl = document.getElementById(`extra-${bIdx}-${iIdx}`);
+      const exEl = document.getElementById(`extra-${fIdx}-${iIdx}`);
       if (exEl && Number(exEl.value) > 0) {
         const extra = EXTRA_ADDONS[Number(exEl.value)];
         if (extra && extra.value) {
@@ -453,8 +476,8 @@
       }
     }
 
-    function addExtraOnly(bIdx, iIdx) {
-      const exEl = document.getElementById(`extra-${bIdx}-${iIdx}`);
+    function addExtraOnly(fIdx, iIdx) {
+      const exEl = document.getElementById(`extra-${fIdx}-${iIdx}`);
       if (!exEl || Number(exEl.value) === 0) return;
       const extra = EXTRA_ADDONS[Number(exEl.value)];
       if (extra && extra.value) {
@@ -493,7 +516,7 @@
     function renderCart() {
       const el = document.getElementById("cart-list");
       if (!cart.length) {
-        el.innerHTML = `<div class="sub">Click "+ Add" on any item from the boxes on the left.</div>`;
+        el.innerHTML = `<div class="sub">Open a folder on the left and click "+ Add".</div>`;
       } else {
         el.innerHTML = cart.map((i, idx) => `
           <div class="cart-row">
@@ -609,7 +632,7 @@
       }
     }
 
-    renderMenu();
+    renderFolders();
     renderCart();
   </script>
 </body>
