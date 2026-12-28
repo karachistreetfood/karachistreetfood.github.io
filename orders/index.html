@@ -76,9 +76,9 @@
   <div id="receipt-print"></div>
 
   <script>
-    // Step 2 mein Supabase se copy karke yahan dalein:
-    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    // Project URL add ho chuka hai; sirf APNI_PUBLISHABLE_YA_ANON_KEY yahan dalein:
+    const SUPABASE_URL = "https://wxujuivjvhfmkbpmqkdb.supabase.co";
+    const SUPABASE_ANON_KEY = "APNI_PUBLISHABLE_YA_ANON_KEY";
 
     const headers = {
       "apikey": SUPABASE_ANON_KEY,
@@ -87,13 +87,13 @@
     };
 
     function isConfigured() {
-      return !SUPABASE_URL.includes("YOUR_PROJECT_ID") && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+      return !SUPABASE_URL.includes("YOUR_PROJECT_ID") && !SUPABASE_ANON_KEY.includes("APNI_PUBLISHABLE_YA_ANON_KEY");
     }
 
     async function loadOrders() {
       const statusEl = document.getElementById("sync-status");
       if (!isConfigured()) {
-        statusEl.textContent = "Demo Mode (Add Supabase keys)";
+        statusEl.textContent = "Demo Mode (Add Supabase key)";
         renderOrders([
           {
             id: "demo-1",
@@ -190,7 +190,7 @@
         });
         loadOrders();
       } else {
-        alert("Demo order created locally. Add Supabase keys to save.");
+        alert("Demo order created locally. Add Supabase key to save.");
       }
     }
 
