@@ -25,15 +25,18 @@
       min-height: 100vh;
       position: relative;
     }
-    body::before {
-      content: "";
+    .center-watermark {
       position: fixed;
-      inset: 0;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(380px, 60vw);
+      height: min(380px, 60vw);
       background-image: url("../ksf.logo.PNG");
       background-repeat: no-repeat;
       background-position: center center;
-      background-size: min(440px, 68vw) auto;
-      opacity: 0.08;
+      background-size: contain;
+      opacity: 0.12;
       pointer-events: none;
       z-index: 0;
     }
@@ -81,21 +84,6 @@
       margin: 18px auto;
       padding: 0 16px;
     }
-    .center-watermark {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: min(360px, 58vw);
-      height: min(360px, 58vw);
-      background-image: url("../ksf.logo.PNG");
-      background-repeat: no-repeat;
-      background-position: center center;
-      background-size: contain;
-      opacity: 0.12;
-      pointer-events: none;
-      z-index: 1;
-    }
     .banner {
       position: relative;
       z-index: 2;
@@ -107,15 +95,10 @@
       border: 1px solid #4ade80;
       color: #fff;
       font-weight: 700;
-      animation: pulse 1.2s ease-in-out 2;
     }
     .banner.warn {
       background: #7f1d1d;
       border-color: #fca5a5;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.01); }
     }
     .grid {
       position: relative;
@@ -175,7 +158,6 @@
     @media print {
       header, .banner, .card-actions, a.btn, .center-watermark { display: none !important; }
       body { background: #fff; color: #000; }
-      body::before { display: none; }
       .card { background: #fff; color: #000; border: 1px solid #000; }
     }
   </style>
@@ -225,6 +207,7 @@
 
     let soundEnabled = true;
     let audioCtx = null;
+    let audioUnlocked = false;
     let knownKeys = new Set();
     let initialLoadDone = false;
     let socket = null;
@@ -238,14 +221,21 @@
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
       if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().then(() => { audioUnlocked = true; }).catch(() => {});
+      } else {
+        audioUnlocked = true;
+      }
       return audioCtx;
     }
 
-    function playChime() {
+    async function playChime() {
       if (!soundEnabled) return;
       const ctx = unlockAudio();
       if (!ctx) return;
+      try {
+        if (ctx.state === "suspended") await ctx.resume();
+      } catch (_) {}
       const t = ctx.currentTime;
       [880, 1174.66, 1567.98].forEach((freq, i) => {
         const osc = ctx.createOscillator();
@@ -253,12 +243,12 @@
         osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, t + i * 0.14);
         gain.gain.setValueAtTime(0.001, t + i * 0.14);
-        gain.gain.exponentialRampToValueAtTime(0.3, t + i * 0.14 + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.14 + 0.42);
+        gain.gain.exponentialRampToValueAtTime(0.32, t + i * 0.14 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.14 + 0.45);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(t + i * 0.14);
-        osc.stop(t + i * 0.14 + 0.45);
+        osc.stop(t + i * 0.14 + 0.48);
       });
     }
 
@@ -276,10 +266,11 @@
     function testAlert() {
       unlockAudio();
       playChime();
-      showBanner("🔔 Test Sound Played — Audio is working.");
+      showBanner("🔔 Test Sound Played — Audio is unlocked and ready.");
     }
 
-    document.addEventListener("pointerdown", () => unlockAudio(), { once: true });
+    document.addEventListener("pointerdown", () => unlockAudio(), { passive: true });
+    document.addEventListener("keydown", () => unlockAudio(), { passive: true });
 
     function showBanner(text, isWarn = false) {
       const el = document.getElementById("alert-banner");
@@ -333,6 +324,11 @@
       const hrs = Math.floor(mins / 60);
       const rem = mins % 60;
       return { clock, elapsed: `${hrs}h ${rem}m ago`, mins };
+    }
+
+    function triggerNewOrderAlert(order) {
+      showBanner(`🔔 New Order Received: ${order.invoice_no || ""} — ${order.customer_name || ""}`);
+      playChime();
     }
 
     function renderOrders(rows) {
@@ -406,9 +402,7 @@
           });
           if (fresh.length) {
             fresh.forEach(r => knownKeys.add(orderKey(r)));
-            const newest = fresh[0];
-            showBanner(`🔔 New Order Received: ${newest.invoice_no || ""} — ${newest.customer_name || ""}`);
-            playChime();
+            triggerNewOrderAlert(fresh[0]);
           }
         }
 
@@ -449,19 +443,12 @@
           body: JSON.stringify({ status })
         });
         if (!res.ok) {
-          const errText = await res.text();
-          console.error("Supabase PATCH failed:", res.status, errText);
-          if (isDone) {
-            showBanner("⚠️ Order hidden on this screen, but DB update was blocked (check Supabase RLS PATCH policy).", true);
-          }
+          showBanner("⚠️ Order hidden on this screen, but DB update failed.", true);
           return;
         }
         await loadOrders(true);
       } catch (err) {
         console.error(err);
-        if (isDone) {
-          showBanner("⚠️ Network error while updating DB; order kept hidden locally.", true);
-        }
       }
     }
 
@@ -491,8 +478,7 @@
               const k = orderKey(rec);
               if (k && !knownKeys.has(k) && !isClearedOrder(rec)) {
                 knownKeys.add(k);
-                showBanner(`🔔 New Order Received: ${rec.invoice_no || ""} — ${rec.customer_name || ""}`);
-                playChime();
+                triggerNewOrderAlert(rec);
               }
               loadOrders();
             }
