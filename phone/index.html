@@ -23,7 +23,7 @@
     }
     .brand-wrap { display: flex; align-items: center; gap: 12px; }
     .logo-box {
-      width: 48px; height: 48px; border-radius: 10px; position: relative;
+      width: 50px; height: 50px; border-radius: 10px; position: relative;
       border: 1px solid var(--border); background: var(--brand-green);
       display: flex; align-items: center; justify-content: center;
       color: #ffffff; font-weight: 800; font-size: 15px; overflow: hidden;
@@ -57,7 +57,7 @@
       transform: translateY(-2px);
     }
     .folder-media {
-      width: 100%; height: 124px; position: relative;
+      width: 100%; height: 128px; position: relative;
       background: linear-gradient(135deg, #ecfdf5 0%, #ffedd5 100%);
       display: flex; align-items: center; justify-content: center;
       font-size: 42px; border-bottom: 1px solid var(--border); overflow: hidden;
@@ -65,6 +65,12 @@
     .folder-media img {
       width: 100%; height: 100%; object-fit: cover;
       position: absolute; inset: 0; z-index: 2;
+    }
+    .wm-tag {
+      position: absolute; right: 8px; bottom: 8px; z-index: 3;
+      background: rgba(20, 83, 45, 0.82); color: #ffffff;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.6px;
+      padding: 2px 7px; border-radius: 6px; pointer-events: none;
     }
     .folder-body { padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .folder-title { font-size: 15px; font-weight: 700; color: var(--text); }
@@ -86,7 +92,7 @@
       padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
     .item-media {
-      width: 100%; height: 84px; position: relative; border-radius: 8px;
+      width: 100%; height: 92px; position: relative; border-radius: 8px;
       border: 1px solid #e2e8f0; margin-bottom: 6px; background: #ffffff;
       display: flex; align-items: center; justify-content: center; font-size: 28px; overflow: hidden;
     }
@@ -151,14 +157,11 @@
     <div class="brand-wrap">
       <div class="logo-box" title="Karachi Street Food">
         <span>KSF</span>
-        <img
-          data-candidates='["/logo.png","/logo.jpg","/assets/logo.png","/images/logo.png"]'
-          alt="Karachi Street Food Logo"
-        />
+        <img src="../ksf.logo.PNG" alt="Karachi Street Food Logo" onerror="this.remove()" />
       </div>
       <div>
         <div class="brand">Karachi Street Food</div>
-        <div class="sub">Rinteln Delivery • Phone Order & WhatsApp Desk</div>
+        <div class="sub">KSF Brand Desk • Rinteln Delivery • Cash on Delivery</div>
       </div>
     </div>
     <div>
@@ -274,73 +277,61 @@
       { label: "Biryani Groß 700g (+12,00 €)", value: "Hähnchen-Biryani (Groß)", price: 12.00 }
     ];
 
-    // Apni website par mojood asli image paths yahan rakhein
-    const IMG = {
-      biryani: ["/biryani.jpg", "/biryani.png", "/assets/biryani.jpg", "/images/biryani.jpg"],
-      roll: ["/roll.jpg", "/roll.png", "/assets/roll.jpg", "/images/roll.jpg"],
-      paratha: ["/paratha.jpg", "/paratha.png", "/assets/paratha.jpg", "/images/paratha.jpg"],
-      kebab: ["/kebab.jpg", "/kebab.png", "/assets/kebab.jpg", "/images/kebab.jpg"],
-      raita: ["/raita.jpg", "/raita.png", "/assets/raita.jpg", "/images/raita.jpg"],
-      kheer: ["/kheer.jpg", "/kheer.png", "/assets/kheer.jpg", "/images/kheer.jpg"],
-      gulab: ["/gulab-jamun.jpg", "/gulab-jamun.png", "/assets/gulab-jamun.jpg", "/images/gulab-jamun.jpg"],
-      cola: ["/cola.jpg", "/cola.png", "/assets/cola.jpg", "/images/cola.jpg"]
-    };
-
     const FOLDERS = [
       {
         id: "biryani-deals",
         emoji: "🍛",
-        images: IMG.biryani,
+        image: "../biryani.deal.jpeg",
         label: "Biryani & Deals",
         items: [
-          { code: "#101", emoji: "🍛", images: IMG.biryani, name: "Combo Chicken Biryani (Groß 700g)", desc: "Biryani + Raita + Kheer oder Gulab Jamun", fixedPrice: 16.00, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#102", emoji: "🍛", images: IMG.biryani, name: "Combo Chicken Biryani + Cola (330ml)", desc: "Biryani + Raita + Kheer oder Gulab Jamun + Cola", fixedPrice: 17.75, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#01", emoji: "🍛", images: IMG.biryani, name: "Hähnchen-Biryani (Klein - 400g)", desc: "Inkl. kleinem Raita", fixedPrice: 10.00 },
-          { code: "#02", emoji: "🍛", images: IMG.biryani, name: "Hähnchen-Biryani (Groß - 700g)", desc: "Inkl. Raita", fixedPrice: 12.00 }
+          { code: "#101", emoji: "🍛", image: "../biryani.deal.jpeg", name: "Combo Chicken Biryani (Groß 700g)", desc: "Biryani + Raita + Kheer oder Gulab Jamun", fixedPrice: 16.00, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#102", emoji: "🍛", image: "../biryani.deal.jpeg", name: "Combo Chicken Biryani + Cola (330ml)", desc: "Biryani + Raita + Kheer oder Gulab Jamun + Cola", fixedPrice: 17.75, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#01", emoji: "🍛", image: "../chickenbiryanismall.jpeg", name: "Hähnchen-Biryani (Klein - 400g)", desc: "Inkl. kleinem Raita", fixedPrice: 10.00 },
+          { code: "#02", emoji: "🍛", image: "../chickenbiryanibig.jpeg", name: "Hähnchen-Biryani (Groß - 700g)", desc: "Inkl. Raita", fixedPrice: 12.00 }
         ]
       },
       {
         id: "chicken-roll",
         emoji: "🌯",
-        images: IMG.roll,
+        image: "../roll.deal.jpeg",
         label: "Chicken Roll & Deals",
         items: [
-          { code: "#100", emoji: "🌯", images: IMG.roll, name: "2-Roll Deal + Dessert", desc: "Choose 2 Rolls + Kheer oder Gulab Jamun", fixedPrice: 16.75, selectors: [{ label: "Roll 1", options: ROLL_CHOICES }, { label: "Roll 2", options: ROLL_CHOICES }, { label: "Dessert", options: DESSERT_CHOICE }] },
-          { code: "#103", emoji: "🌯", images: IMG.roll, name: "Combo Hähnchen-Tikka-Rolle", desc: "Tikka-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#104", emoji: "🌯", images: IMG.roll, name: "Combo Hähnchen-Chutney-Rolle", desc: "Chutney-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#105", emoji: "🌯", images: IMG.roll, name: "Combo Hähnchen-Fajita-Rolle", desc: "Fajita-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#106", emoji: "🌯", images: IMG.roll, name: "Combo Omelett-Rolle", desc: "Omelett-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 10.00, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#107", emoji: "🌯", images: IMG.roll, name: "Combo Chicken Mozzarella Rolle", desc: "Mozzarella Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 12.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#03", emoji: "🌯", images: IMG.roll, name: "Hähnchen-Tikka-Rolle", desc: "Paratha-Rolle mit Tikka & Chutney", fixedPrice: 6.50 },
-          { code: "#04", emoji: "🌯", images: IMG.roll, name: "Hähnchen-Chutney-Rolle", desc: "Paratha-Rolle mit Chutney & Zwiebeln", fixedPrice: 6.50 },
-          { code: "#05", emoji: "🌯", images: IMG.roll, name: "Hähnchen-Fajita-Rolle", desc: "Paratha-Rolle mit Fajita & Paprika", fixedPrice: 6.50 },
-          { code: "#06", emoji: "🌯", images: IMG.roll, name: "Omelett-Rolle", desc: "Paratha-Rolle mit Ei, Zwiebeln & Chili", fixedPrice: 5.00 },
-          { code: "#07", emoji: "🌯", images: IMG.roll, name: "Chicken Mozzarella Rolle", desc: "Paratha-Rolle mit Mozzarella & Gewürzen", fixedPrice: 7.50 }
+          { code: "#100", emoji: "🌯", image: "../roll.deal.jpeg", name: "2-Roll Deal + Dessert", desc: "Choose 2 Rolls + Kheer oder Gulab Jamun", fixedPrice: 16.75, selectors: [{ label: "Roll 1", options: ROLL_CHOICES }, { label: "Roll 2", options: ROLL_CHOICES }, { label: "Dessert", options: DESSERT_CHOICE }] },
+          { code: "#103", emoji: "🌯", image: "../chickentikkaroll.jpeg", name: "Combo Hähnchen-Tikka-Rolle", desc: "Tikka-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#104", emoji: "🌯", image: "../chickenchuttneyroll.jpeg", name: "Combo Hähnchen-Chutney-Rolle", desc: "Chutney-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#105", emoji: "🌯", image: "../chickenfajitaroll.jpeg", name: "Combo Hähnchen-Fajita-Rolle", desc: "Fajita-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#106", emoji: "🌯", image: "../chickenomelletroll.jpeg", name: "Combo Omelett-Rolle", desc: "Omelett-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 10.00, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#107", emoji: "🌯", image: "../chickenmozzarellaroll.jpeg", name: "Combo Chicken Mozzarella Rolle", desc: "Mozzarella Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 12.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#03", emoji: "🌯", image: "../chickentikkaroll.jpeg", name: "Hähnchen-Tikka-Rolle", desc: "Paratha-Rolle mit Tikka & Chutney", fixedPrice: 6.50 },
+          { code: "#04", emoji: "🌯", image: "../chickenchuttneyroll.jpeg", name: "Hähnchen-Chutney-Rolle", desc: "Paratha-Rolle mit Chutney & Zwiebeln", fixedPrice: 6.50 },
+          { code: "#05", emoji: "🌯", image: "../chickenfajitaroll.jpeg", name: "Hähnchen-Fajita-Rolle", desc: "Paratha-Rolle mit Fajita & Paprika", fixedPrice: 6.50 },
+          { code: "#06", emoji: "🌯", image: "../chickenomelletroll.jpeg", name: "Omelett-Rolle", desc: "Paratha-Rolle mit Ei, Zwiebeln & Chili", fixedPrice: 5.00 },
+          { code: "#07", emoji: "🌯", image: "../chickenmozzarellaroll.jpeg", name: "Chicken Mozzarella Rolle", desc: "Paratha-Rolle mit Mozzarella & Gewürzen", fixedPrice: 7.50 }
         ]
       },
       {
         id: "sides-mix",
         emoji: "🫓",
-        images: IMG.paratha,
+        image: "../paratha.jpeg",
         label: "Raita, Paratha & Shami Kebab",
         items: [
-          { code: "#108", emoji: "🫓", images: IMG.paratha, name: "Plain Paratha Deal (2 Stk.)", desc: "2 frisch zubereitete Paratha-Fladenbrote", fixedPrice: 4.00 },
-          { code: "#109", emoji: "🥩", images: IMG.kebab, name: "Shami Kebab Deal (2 Stk.)", desc: "2 würzige Shami Kebabs mit Zwiebelringen & Zitrone", fixedPrice: 7.00 },
-          { code: "#08", emoji: "🫓", images: IMG.paratha, name: "Plain Paratha (1 Stk.)", desc: "Knuspriges Fladenbrot", fixedPrice: 2.50 },
-          { code: "#09", emoji: "🥩", images: IMG.kebab, name: "Shami Kebab (1 Stk.)", desc: "Rindfleisch & Kichererbsen", fixedPrice: 4.00 },
-          { code: "#10", emoji: "🥣", images: IMG.raita, name: "Raita", desc: "Joghurt-Dip mit Minze & Koriander", fixedPrice: 2.00 }
+          { code: "#108", emoji: "🫓", image: "../paratha.jpeg", name: "Plain Paratha Deal (2 Stk.)", desc: "2 frisch zubereitete Paratha-Fladenbrote", fixedPrice: 4.00 },
+          { code: "#109", emoji: "🥩", image: "../shamikabab.jpeg", name: "Shami Kebab Deal (2 Stk.)", desc: "2 würzige Shami Kebabs mit Zwiebelringen & Zitrone", fixedPrice: 7.00 },
+          { code: "#08", emoji: "🫓", image: "../paratha.jpeg", name: "Plain Paratha (1 Stk.)", desc: "Knuspriges Fladenbrot", fixedPrice: 2.50 },
+          { code: "#09", emoji: "🥩", image: "../shamikabab.jpeg", name: "Shami Kebab (1 Stk.)", desc: "Rindfleisch & Kichererbsen", fixedPrice: 4.00 },
+          { code: "#10", emoji: "🥣", image: "../Raita.pic.png.jpeg", name: "Raita", desc: "Joghurt-Dip mit Minze & Koriander", fixedPrice: 2.00 }
         ]
       },
       {
         id: "dessert-drink",
         emoji: "🍮",
-        images: IMG.kheer,
+        image: "../gulabjamon.jpeg",
         label: "Kheer, Gulab Jamun & Cola",
         items: [
-          { code: "#110", emoji: "🍯", images: IMG.gulab, name: "Gulab Jamun Deal", desc: "Frittierte Milchbällchen im Zuckersirup", selectors: [{ label: "Choose Pack", affectsPrice: true, options: [{ label: "2 Stk. — 3,50 €", value: "2 Stk.", price: 3.50 }, { label: "5 Stk. — 6,00 €", value: "5 Stk.", price: 6.00 }] }] },
-          { code: "#12", emoji: "🍮", images: IMG.kheer, name: "Kheer (Milchreis)", desc: "Mit Kardamom, Mandeln & Pistazien", selectors: [{ label: "Choose Size", affectsPrice: true, options: [{ label: "Klein — 3,00 €", value: "Klein", price: 3.00 }, { label: "Mittel — 4,00 €", value: "Mittel", price: 4.00 }, { label: "Groß — 5,00 €", value: "Groß", price: 5.00 }] }] },
-          { code: "#13", emoji: "🍯", images: IMG.gulab, name: "Gulab Jamun (1 Stk.)", desc: "Im Rosenwasser-Kardamom-Sirup", fixedPrice: 2.00 },
-          { code: "#11", emoji: "🥤", images: IMG.cola, name: "Coca-Cola Can (330ml)", desc: "Inkl. Pfand", fixedPrice: 2.25 }
+          { code: "#110", emoji: "🍯", image: "../gulabjamon.jpeg", name: "Gulab Jamun Deal", desc: "Frittierte Milchbällchen im Zuckersirup", selectors: [{ label: "Choose Pack", affectsPrice: true, options: [{ label: "2 Stk. — 3,50 €", value: "2 Stk.", price: 3.50 }, { label: "5 Stk. — 6,00 €", value: "5 Stk.", price: 6.00 }] }] },
+          { code: "#12", emoji: "🍮", image: "../kheer.jpeg", name: "Kheer (Milchreis)", desc: "Mit Kardamom, Mandeln & Pistazien", selectors: [{ label: "Choose Size", affectsPrice: true, options: [{ label: "Klein — 3,00 €", value: "Klein", price: 3.00 }, { label: "Mittel — 4,00 €", value: "Mittel", price: 4.00 }, { label: "Groß — 5,00 €", value: "Groß", price: 5.00 }] }] },
+          { code: "#13", emoji: "🍯", image: "../gulabjamon.jpeg", name: "Gulab Jamun (1 Stk.)", desc: "Im Rosenwasser-Kardamom-Sirup", fixedPrice: 2.00 },
+          { code: "#11", emoji: "🥤", image: "../cocacolaligh.jpeg", name: "Coca-Cola Can (330ml)", desc: "Inkl. Pfand", fixedPrice: 2.25 }
         ]
       }
     ];
@@ -355,25 +346,6 @@
         .replace(/'/g, "&#39;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
-    }
-
-    function initCandidateImages(root = document) {
-      root.querySelectorAll("img[data-candidates]").forEach(img => {
-        if (img.dataset.bound) return;
-        img.dataset.bound = "1";
-        let list = [];
-        try { list = JSON.parse(img.dataset.candidates || "[]"); } catch (_) {}
-        let idx = 0;
-        const tryNext = () => {
-          if (idx >= list.length) {
-            img.remove();
-            return;
-          }
-          img.src = list[idx++];
-        };
-        img.addEventListener("error", tryNext);
-        tryNext();
-      });
     }
 
     function getItemPrice(fIdx, iIdx) {
@@ -406,7 +378,8 @@
               <div class="folder-card" onclick="openFolder(${idx})">
                 <div class="folder-media">
                   <span>${f.emoji}</span>
-                  <img data-candidates='${escapeAttr(JSON.stringify(f.images || []))}' alt="${escapeAttr(f.label)}" />
+                  <img src="${escapeAttr(f.image)}" alt="${escapeAttr(f.label)}" onerror="this.remove()" />
+                  <span class="wm-tag">KSF</span>
                 </div>
                 <div class="folder-body">
                   <div>
@@ -419,7 +392,6 @@
             `).join("")}
           </div>
         `;
-        initCandidateImages(panel);
         return;
       }
 
@@ -444,14 +416,14 @@
                 </select>
               </div>
             `).join("");
-            const candidates = item.images || folder.images || [];
 
             return `
               <div class="item-card">
                 <div>
                   <div class="item-media">
                     <span>${item.emoji || folder.emoji}</span>
-                    <img data-candidates='${escapeAttr(JSON.stringify(candidates))}' alt="${escapeAttr(item.name)}" />
+                    <img src="${escapeAttr(item.image || folder.image)}" alt="${escapeAttr(item.name)}" onerror="this.remove()" />
+                    <span class="wm-tag">KSF</span>
                   </div>
                   <div class="item-code">${escapeAttr(item.code)}</div>
                   <div class="item-name">${escapeAttr(item.name)}</div>
@@ -477,7 +449,6 @@
           }).join("")}
         </div>
       `;
-      initCandidateImages(panel);
     }
 
     function openFolder(idx) { activeFolderIdx = idx; renderLeftPanel(); }
@@ -663,7 +634,6 @@
       }
     }
 
-    initCandidateImages(document);
     renderLeftPanel();
     renderCart();
   </script>
