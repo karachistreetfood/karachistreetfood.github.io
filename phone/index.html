@@ -15,7 +15,7 @@
       --wa: #16a34a;
       --border: #cbd5e1;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
       background: var(--bg);
@@ -276,7 +276,7 @@
       </div>
 
       <button type="button" class="wa" onclick="saveAndSendWhatsApp()">
-        Save Order & Send on WhatsApp
+        Save Order & Send on WhatsApp (DE)
       </button>
 
       <div id="status-msg" class="toast"></div>
@@ -294,7 +294,6 @@
       "Prefer": "return=representation"
     };
 
-    // Audio alert state (Web Audio API - no external audio file needed)
     let soundEnabled = true;
     let audioCtx = null;
 
@@ -343,7 +342,6 @@
 
     document.addEventListener("pointerdown", () => unlockAudio(), { once: true });
 
-    // Realtime order listener + fallback polling for incoming orders
     let seenOrderIds = new Set();
     let rtSocket = null;
 
@@ -687,10 +685,41 @@
     }
 
     function formatWhatsAppNumber(raw) {
-      let digits = raw.replace(/\D/g, "");
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "";
       if (digits.startsWith("00")) digits = digits.slice(2);
       if (digits.startsWith("0")) digits = "49" + digits.slice(1);
       return digits;
+    }
+
+    function fmtEurDe(v) {
+      return Number(v || 0).toFixed(2).replace(".", ",");
+    }
+
+    function buildGermanWhatsAppOrderMessage(order) {
+      const itemsText = (order.items || [])
+        .map(i => `- ${i.qty}x ${i.name} — €${fmtEurDe(Number(i.price || 0) * Number(i.qty || 1))}`)
+        .join("\n");
+      const address = [order.street_address, [order.postal_code, order.city].filter(Boolean).join(" ")]
+        .filter(Boolean).join(", ");
+      const notesLine = order.notes ? `\n*Hinweis:* ${order.notes}` : "";
+
+      return [
+        "Vielen Dank für Ihre Bestellung bei *Karachi Street Food*!",
+        "",
+        `*Bestellnr.:* ${order.invoice_no || ""}`,
+        `*Name:* ${order.customer_name || ""}`,
+        `*Adresse:* ${address}${notesLine}`,
+        "",
+        "*Artikel:*",
+        itemsText,
+        "",
+        `*Liefergebühr:* €${fmtEurDe(order.delivery_fee || 0)}`,
+        `*Gesamt (Barzahlung bei Lieferung):* €${fmtEurDe(order.total || 0)}`,
+        "",
+        "Ihr Essen wird zubereitet und in Kürze geliefert!",
+        "Vielen Dank für Ihre Bestellung bei KSF. Auf Wiedersehen!"
+      ].join("\n");
     }
 
     function showMsg(text, isErr = false) {
@@ -704,35 +733,33 @@
       const customer_name = document.getElementById("c-name").value.trim();
       const customer_phone = document.getElementById("c-phone").value.trim();
       const street_address = document.getElementById("c-street").value.trim();
-      const postal_code = document.getElementById("c-plz").value.trim() || "31737";
-      const city = document.getElementById("c-city").value.trim() || "Rinteln";
-      const delivery_notes = document.getElementById("c-notes").value.trim();
+      const postal_code = document.getElementById("c-plz").value.trim();
+      const city = document.getElementById("c-city").value.trim();
+      const notes = document.getElementById("c-notes").value.trim();
 
-      if (!customer_name || !customer_phone || !street_address || !cart.length) {
-        showMsg("Please enter Customer Name, Phone, Address and add at least 1 item.", true);
+      if (!customer_name || !cart.length) {
+        showMsg("Please enter customer name and at least one item.", true);
         return;
       }
 
-      const { subtotal, fee, total } = getTotals();
-      const uniqueSuffix = Date.now().toString().slice(-4) + Math.floor(10 + Math.random() * 89);
-      const invoice_no = `KSF-2026-${uniqueSuffix}`;
+      const { fee, total } = getTotals();
+      const invoice_no = "KSF-2026-" + String(Date.now()).slice(-6);
 
       const payload = {
         invoice_no,
         source: "phone",
         order_type: "delivery",
-        status: "new",
         payment_status: "CASH_ON_DELIVERY",
+        status: "new",
         customer_name,
         customer_phone,
         street_address,
         postal_code,
         city,
-        delivery_notes,
+        notes,
         items: cart,
-        subtotal: Number(subtotal.toFixed(2)),
-        delivery_fee: Number(fee.toFixed(2)),
-        total: Number(total.toFixed(2))
+        delivery_fee: fee,
+        total
       };
 
       try {
@@ -741,58 +768,30 @@
           headers,
           body: JSON.stringify(payload)
         });
-
         if (!res.ok) {
-          showMsg("Order could not be saved to Supabase. Please check console.", true);
+          const errText = await res.text().catch(() => "");
+          showMsg("Order save failed: " + (errText || res.status), true);
           return;
         }
+        const created = await res.json().catch(() => []);
+        const rec = Array.isArray(created) && created[0] ? created[0] : payload;
+        seenOrderIds.add(String(rec.id ?? invoice_no));
 
-        const created = await res.json();
-        const createdRow = Array.isArray(created) ? created[0] : null;
-        if (createdRow?.id) seenOrderIds.add(String(createdRow.id));
-        seenOrderIds.add(invoice_no);
-
-        playOrderAlert();
-
-        const itemsText = cart
-          .map(i => `• ${i.qty}x ${i.name} — €${(i.qty * i.price).toFixed(2)}`)
-          .join("\n");
-
-        const msg =
-          `Thank you for your order at *Karachi Street Food*!\n\n` +
-          `*Order No:* ${invoice_no}\n` +
-          `*Name:* ${customer_name}\n` +
-          `*Address:* ${street_address}, ${postal_code} ${city}\n` +
-          (delivery_notes ? `*Note:* ${delivery_notes}\n` : ``) +
-          `\n*Items:*\n${itemsText}\n\n` +
-          `*Delivery Fee:* €${fee.toFixed(2)}\n` +
-          `*Total (Cash on Delivery):* €${total.toFixed(2)}\n\n` +
-          `Your food is being prepared and will be delivered shortly!`;
-
-        const waNum = formatWhatsAppNumber(customer_phone);
-        const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
-
-        showMsg(`🔔 Order ${invoice_no} saved! Opening WhatsApp...`);
-        window.open(waUrl, "_blank");
-
-        document.getElementById("c-name").value = "";
-        document.getElementById("c-phone").value = "";
-        document.getElementById("c-street").value = "";
-        document.getElementById("c-notes").value = "";
-        document.getElementById("c-fee").value = "0.00";
-        clearCart();
-        goBackHome();
+        showMsg(`Order saved: ${invoice_no}`);
+        const waPhone = formatWhatsAppNumber(customer_phone);
+        const msg = encodeURIComponent(buildGermanWhatsAppOrderMessage(payload));
+        const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
       } catch (err) {
-        console.error(err);
         showMsg("Network error while saving order.", true);
       }
     }
 
     renderLeftPanel();
     renderCart();
-    pollRecentOrders();
     connectOrdersRealtime();
-    setInterval(pollRecentOrders, 8000);
+    pollRecentOrders();
+    setInterval(pollRecentOrders, 6000);
   </script>
 </body>
 </html>
