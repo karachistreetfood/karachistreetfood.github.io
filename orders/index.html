@@ -96,10 +96,7 @@
       color: #fff;
       font-weight: 700;
     }
-    .banner.warn {
-      background: #7f1d1d;
-      border-color: #fca5a5;
-    }
+    .banner.warn { background: #7f1d1d; border-color: #fca5a5; }
     .grid {
       position: relative;
       z-index: 2;
@@ -207,7 +204,6 @@
 
     let soundEnabled = true;
     let audioCtx = null;
-    let audioUnlocked = false;
     let knownKeys = new Set();
     let initialLoadDone = false;
     let socket = null;
@@ -221,11 +217,7 @@
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
       if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().then(() => { audioUnlocked = true; }).catch(() => {});
-      } else {
-        audioUnlocked = true;
-      }
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       return audioCtx;
     }
 
@@ -233,9 +225,7 @@
       if (!soundEnabled) return;
       const ctx = unlockAudio();
       if (!ctx) return;
-      try {
-        if (ctx.state === "suspended") await ctx.resume();
-      } catch (_) {}
+      try { if (ctx.state === "suspended") await ctx.resume(); } catch (_) {}
       const t = ctx.currentTime;
       [880, 1174.66, 1567.98].forEach((freq, i) => {
         const osc = ctx.createOscillator();
@@ -257,10 +247,7 @@
       const btn = document.getElementById("sound-btn");
       btn.textContent = soundEnabled ? "🔔 Sound: ON" : "🔇 Sound: OFF";
       btn.className = soundEnabled ? "sound-on" : "sound-off";
-      if (soundEnabled) {
-        unlockAudio();
-        playChime();
-      }
+      if (soundEnabled) { unlockAudio(); playChime(); }
     }
 
     function testAlert() {
@@ -305,12 +292,6 @@
         const d = new Date(raw);
         if (!Number.isNaN(d.getTime())) return d;
       }
-      const match = String(o.invoice_no || "").match(/(\d{10,13})/);
-      if (match) {
-        const num = Number(match[1].length === 13 ? match[1] : match[1] * 1000);
-        const d = new Date(num);
-        if (!Number.isNaN(d.getTime())) return d;
-      }
       return null;
     }
 
@@ -321,9 +302,7 @@
       const clock = dateObj.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
       if (mins < 1) return { clock, elapsed: "Just now", mins };
       if (mins < 60) return { clock, elapsed: `${mins}m ago`, mins };
-      const hrs = Math.floor(mins / 60);
-      const rem = mins % 60;
-      return { clock, elapsed: `${hrs}h ${rem}m ago`, mins };
+      return { clock, elapsed: `${Math.floor(mins / 60)}h ${mins % 60}m ago`, mins };
     }
 
     function triggerNewOrderAlert(order) {
@@ -345,15 +324,13 @@
         const itemsHtml = items.map(i =>
           `<li>${esc(i.qty)}x ${esc(i.name)} — €${Number(i.price * i.qty || 0).toFixed(2)}</li>`
         ).join("");
-
-        const dt = parseOrderDate(o);
-        const age = formatOrderAge(dt);
+        const age = formatOrderAge(parseOrderDate(o));
         const ageClass = age.mins >= 45 ? "late" : (age.mins >= 25 ? "aging" : "");
         const idArg = o.id != null ? String(o.id) : "";
         const invArg = encodeURIComponent(String(o.invoice_no || ""));
 
         return `
-          <div class="card ${ageClass}" data-key="${esc(orderKey(o))}">
+          <div class="card ${ageClass}">
             <div class="card-top">
               <div>
                 <div class="inv">${esc(o.invoice_no || ("#" + o.id))}</div>
@@ -388,11 +365,9 @@
     async function loadOrders(manual = false) {
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?select=*&order=id.desc&limit=50`, { headers });
-        if (!res.ok) {
-  const errText = await res.text().catch(() => "");
-  showBanner(`⚠️ DB update failed (${res.status}): ${errText || "check filter/status"}`, true);
-  return;
-}
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = await res.json();
+        if (!Array.isArray(rows)) return;
 
         if (!initialLoadDone) {
           rows.forEach(r => knownKeys.add(orderKey(r)));
@@ -412,8 +387,7 @@
         document.getElementById("sync-status").textContent =
           `Live Synced • ${new Date().toLocaleTimeString()}${manual ? " (Refreshed)" : ""}`;
       } catch (err) {
-        console.error(err);
-        document.getElementById("sync-status").textContent = "Sync error — retrying...";
+        document.getElementById("sync-status").textContent = "Sync error: " + (err.message || err);
       }
     }
 
@@ -425,19 +399,15 @@
         if (id) clearedKeys.add(String(id));
         if (invoiceNo) clearedKeys.add(String(invoiceNo));
         saveClearedKeys();
-        latestOrders = latestOrders.map(o => {
-          if ((id && String(o.id) === String(id)) || (invoiceNo && String(o.invoice_no) === invoiceNo)) {
-            return { ...o, status };
-          }
-          return o;
-        });
+        latestOrders = latestOrders.map(o =>
+          ((id && String(o.id) === String(id)) || (invoiceNo && String(o.invoice_no) === invoiceNo))
+            ? { ...o, status }
+            : o
+        );
         renderOrders(latestOrders);
       }
 
-      const filter = id
-        ? `id=eq.${encodeURIComponent(id)}`
-        : `invoice_no=eq.${encodeURIComponent(invoiceNo)}`;
-
+      const filter = id ? `id=eq.${encodeURIComponent(id)}` : `invoice_no=eq.${encodeURIComponent(invoiceNo)}`;
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?${filter}`, {
           method: "PATCH",
@@ -445,12 +415,13 @@
           body: JSON.stringify({ status })
         });
         if (!res.ok) {
-          showBanner("⚠️ Order hidden on this screen, but DB update failed.", true);
+          const errText = await res.text().catch(() => "");
+          showBanner(`⚠️ DB update failed (${res.status}): ${errText || "check table"}`, true);
           return;
         }
         await loadOrders(true);
       } catch (err) {
-        console.error(err);
+        showBanner("⚠️ Network error while updating DB.", true);
       }
     }
 
