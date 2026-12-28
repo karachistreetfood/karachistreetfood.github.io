@@ -6,107 +6,109 @@
   <title>Karachi Street Food — Phone Order & WhatsApp Desk</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f97316;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #ea580c;
       --wa: #16a34a;
-      --border: #334155;
+      --border: #cbd5e1;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
     header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 20px; background: #020617; border-bottom: 1px solid var(--border);
+      padding: 14px 20px; background: #ffffff; border-bottom: 1px solid var(--border);
     }
-    .brand { font-size: 18px; font-weight: 700; }
+    .brand { font-size: 18px; font-weight: 700; color: #0f172a; }
     .sub { color: var(--muted); font-size: 12px; }
     .layout {
-      max-width: 1360px; margin: 16px auto; padding: 0 16px;
-      display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px;
+      max-width: 1380px; margin: 16px auto; padding: 0 16px;
+      display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px;
     }
     @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
     .panel {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px;
+      background: #ffffff; border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; display: grid; gap: 16px;
     }
-    .row-band { margin-bottom: 18px; }
+    .category-box {
+      background: #ffffff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
     .section-title {
       font-size: 14px; font-weight: 700; color: var(--accent);
-      margin: 14px 0 8px; text-transform: uppercase; letter-spacing: 0.4px;
+      margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.4px;
+      border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;
     }
-    .section-title:first-child { margin-top: 0; }
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px; }
     .item-card {
-      background: #0f172a; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
       padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
     .item-code { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .item-name { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .item-name { font-size: 14px; font-weight: 700; line-height: 1.3; color: #0f172a; }
     .item-desc { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 3px; }
-    .item-price { color: #fdba74; font-weight: 700; font-size: 14px; }
+    .item-price { color: #c2410c; font-weight: 700; font-size: 14px; }
     select.opt-select {
-      background: #1e293b; color: #fff; border: 1px solid var(--border);
+      background: #ffffff; color: #0f172a; border: 1px solid var(--border);
       border-radius: 7px; padding: 6px 8px; font-size: 12px; width: 100%;
     }
     .opt-group { display: grid; gap: 5px; }
     .extra-box {
-      border-top: 1px dashed #334155; padding-top: 7px; margin-top: 2px;
+      border-top: 1px dashed var(--border); padding-top: 7px; margin-top: 2px;
       display: grid; gap: 4px;
     }
     .extra-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; }
     button {
-      background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+      background: var(--accent); color: #ffffff; border: 0; border-radius: 8px;
       padding: 8px 11px; font-weight: 600; cursor: pointer; font-size: 13px;
     }
     button.wa { background: var(--wa); width: 100%; padding: 12px; font-size: 15px; }
-    button.secondary { background: #334155; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
     button.sm { padding: 5px 8px; font-size: 12px; }
     input {
-      background: #0f172a; color: #fff; border: 1px solid var(--border);
+      background: #ffffff; color: #0f172a; border: 1px solid var(--border);
       border-radius: 8px; padding: 9px 10px; width: 100%; font-size: 14px;
     }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .field { margin-bottom: 10px; }
-    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
     .cart-list { display: grid; gap: 8px; margin: 10px 0; max-height: 280px; overflow-y: auto; }
     .cart-row {
-      background: #0f172a; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
       padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .cart-qty { display: flex; align-items: center; gap: 6px; }
     .totals { border-top: 1px solid var(--border); padding-top: 10px; margin: 10px 0; font-size: 14px; display: grid; gap: 4px; }
-    .totals .grand { font-size: 18px; font-weight: 700; color: #fff; margin-top: 4px; }
+    .totals .grand { font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 4px; }
     .line { display: flex; justify-content: space-between; }
     .cod-badge {
-      display: inline-block; background: #7c2d12; color: #fdba74;
+      display: inline-block; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74;
       padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
     }
     .toast {
       margin-top: 10px; padding: 10px; border-radius: 8px; font-size: 13px;
-      display: none; background: #14532d; color: #86efac; border: 1px solid #166534;
+      display: none; background: #dcfce7; color: #166534; border: 1px solid #86efac;
     }
-    .toast.err { background: #7f1d1d; color: #fecaca; border-color: #991b1b; }
+    .toast.err { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
   </style>
 </head>
 <body>
   <header>
     <div>
       <div class="brand">Karachi Street Food — Phone Order Desk</div>
-      <div class="sub">Row 1: Combo Deals • Row 2: Deals • Row 3+: Normal Menu • Extra Add-Ons on Every Item</div>
+      <div class="sub">Separate Boxes: Biryani • Chicken Roll • Mix • Dessert & Drink • Cash on Delivery</div>
     </div>
     <div>
-      <a href="/orders/" style="color:#fdba74; font-size:13px; font-weight:600; text-decoration:none;">View Live Orders →</a>
+      <a href="/orders/" style="color:#c2410c; font-size:13px; font-weight:700; text-decoration:none;">View Live Orders →</a>
     </div>
   </header>
 
   <div class="layout">
-    <div class="panel">
-      <div id="menu-container"></div>
-    </div>
+    <div class="panel" id="menu-container"></div>
 
-    <div class="panel">
+    <div class="panel" style="align-self:start; display:block;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <strong>Current Call Order</strong>
         <span class="cod-badge">CASH ON DELIVERY</span>
@@ -146,7 +148,7 @@
 
       <div class="section-title">Order Items</div>
       <div id="cart-list" class="cart-list">
-        <div class="sub">Click "+ Add" on any item from the left side.</div>
+        <div class="sub">Click "+ Add" on any item from the boxes on the left.</div>
       </div>
 
       <div class="row2">
@@ -211,9 +213,30 @@
       { label: "Biryani Groß 700g (+12,00 €)", value: "Hähnchen-Biryani (Groß)", price: 12.00 }
     ];
 
-    const MENU_ROWS = [
+    const MENU_BOXES = [
       {
-        title: "Row 1 — Combo Deals / Angebote",
+        title: "Biryani Box (Deals & Normal)",
+        items: [
+          {
+            code: "#101",
+            name: "Combo Chicken Biryani (Groß 700g)",
+            desc: "Biryani + Raita + Kheer oder Gulab Jamun",
+            fixedPrice: 16.00,
+            selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }]
+          },
+          {
+            code: "#102",
+            name: "Combo Chicken Biryani + Cola (330ml)",
+            desc: "Biryani + Raita + Kheer oder Gulab Jamun + Cola",
+            fixedPrice: 17.75,
+            selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }]
+          },
+          { code: "#01", name: "Hähnchen-Biryani (Klein - 400g)", desc: "Inkl. kleinem Raita", fixedPrice: 10.00 },
+          { code: "#02", name: "Hähnchen-Biryani (Groß - 700g)", desc: "Inkl. Raita", fixedPrice: 12.00 }
+        ]
+      },
+      {
+        title: "Chicken Roll Box (Deals & Normal)",
         items: [
           {
             code: "#100",
@@ -224,24 +247,6 @@
               { label: "Roll 1", options: ROLL_CHOICES },
               { label: "Roll 2", options: ROLL_CHOICES },
               { label: "Dessert", options: DESSERT_CHOICE }
-            ]
-          },
-          {
-            code: "#101",
-            name: "Combo Chicken Biryani (Groß 700g)",
-            desc: "Biryani + Raita + Kheer oder Gulab Jamun",
-            fixedPrice: 16.00,
-            selectors: [
-              { label: "Choose Dessert", options: DESSERT_CHOICE }
-            ]
-          },
-          {
-            code: "#102",
-            name: "Combo Chicken Biryani + Cola (330ml)",
-            desc: "Biryani + Raita + Kheer oder Gulab Jamun + Cola",
-            fixedPrice: 17.75,
-            selectors: [
-              { label: "Choose Dessert", options: DESSERT_CHOICE }
             ]
           },
           {
@@ -278,24 +283,27 @@
             desc: "Mozzarella Rolle + Kheer oder Gulab Jamun + Cola",
             fixedPrice: 12.50,
             selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }]
-          }
+          },
+          { code: "#03", name: "Hähnchen-Tikka-Rolle", desc: "Paratha-Rolle mit Tikka & Chutney", fixedPrice: 6.50 },
+          { code: "#04", name: "Hähnchen-Chutney-Rolle", desc: "Paratha-Rolle mit Chutney & Zwiebeln", fixedPrice: 6.50 },
+          { code: "#05", name: "Hähnchen-Fajita-Rolle", desc: "Paratha-Rolle mit Fajita & Paprika", fixedPrice: 6.50 },
+          { code: "#06", name: "Omelett-Rolle", desc: "Paratha-Rolle mit Ei, Zwiebeln & Chili", fixedPrice: 5.00 },
+          { code: "#07", name: "Chicken Mozzarella Rolle", desc: "Paratha-Rolle mit Mozzarella & Gewürzen", fixedPrice: 7.50 }
         ]
       },
       {
-        title: "Row 2 — Deals / Angebote",
+        title: "Mix Box (Paratha, Shami Kebab, Raita)",
         items: [
-          {
-            code: "#108",
-            name: "Plain Paratha Deal (2 Stk.)",
-            desc: "2 frisch zubereitete Paratha-Fladenbrote",
-            fixedPrice: 4.00
-          },
-          {
-            code: "#109",
-            name: "Shami Kebab Deal (2 Stk.)",
-            desc: "2 würzige Shami Kebabs mit Zwiebelringen & Zitrone",
-            fixedPrice: 7.00
-          },
+          { code: "#108", name: "Plain Paratha Deal (2 Stk.)", desc: "2 frisch zubereitete Paratha-Fladenbrote", fixedPrice: 4.00 },
+          { code: "#109", name: "Shami Kebab Deal (2 Stk.)", desc: "2 würzige Shami Kebabs mit Zwiebelringen & Zitrone", fixedPrice: 7.00 },
+          { code: "#08", name: "Plain Paratha (1 Stk.)", desc: "Knuspriges Fladenbrot", fixedPrice: 2.50 },
+          { code: "#09", name: "Shami Kebab (1 Stk.)", desc: "Rindfleisch & Kichererbsen", fixedPrice: 4.00 },
+          { code: "#10", name: "Raita", desc: "Joghurt-Dip mit Minze & Koriander", fixedPrice: 2.00 }
+        ]
+      },
+      {
+        title: "Dessert & Drink Box (Kheer, Gulab Jamun, Cola)",
+        items: [
           {
             code: "#110",
             name: "Gulab Jamun Deal",
@@ -310,23 +318,7 @@
                 ]
               }
             ]
-          }
-        ]
-      },
-      {
-        title: "Row 3+ — Normal Menu: Biryani, Rolls, Sides & Desserts",
-        items: [
-          { code: "#01", name: "Hähnchen-Biryani (Klein - 400g)", desc: "Inkl. kleinem Raita", fixedPrice: 10.00 },
-          { code: "#02", name: "Hähnchen-Biryani (Groß - 700g)", desc: "Inkl. Raita", fixedPrice: 12.00 },
-          { code: "#03", name: "Hähnchen-Tikka-Rolle", desc: "Paratha-Rolle mit Tikka & Chutney", fixedPrice: 6.50 },
-          { code: "#04", name: "Hähnchen-Chutney-Rolle", desc: "Paratha-Rolle mit Chutney & Zwiebeln", fixedPrice: 6.50 },
-          { code: "#05", name: "Hähnchen-Fajita-Rolle", desc: "Paratha-Rolle mit Fajita & Paprika", fixedPrice: 6.50 },
-          { code: "#06", name: "Omelett-Rolle", desc: "Paratha-Rolle mit Ei, Zwiebeln & Chili", fixedPrice: 5.00 },
-          { code: "#07", name: "Chicken Mozzarella Rolle", desc: "Paratha-Rolle mit Mozzarella & Gewürzen", fixedPrice: 7.50 },
-          { code: "#08", name: "Plain Paratha (1 Stk.)", desc: "Knuspriges Fladenbrot", fixedPrice: 2.50 },
-          { code: "#09", name: "Shami Kebab (1 Stk.)", desc: "Rindfleisch & Kichererbsen", fixedPrice: 4.00 },
-          { code: "#10", name: "Raita", desc: "Joghurt-Dip mit Minze & Koriander", fixedPrice: 2.00 },
-          { code: "#11", name: "Coca-Cola Can (330ml)", desc: "Inkl. Pfand", fixedPrice: 2.25 },
+          },
           {
             code: "#12",
             name: "Kheer (Milchreis)",
@@ -343,7 +335,8 @@
               }
             ]
           },
-          { code: "#13", name: "Gulab Jamun (1 Stk.)", desc: "Im Rosenwasser-Kardamom-Sirup", fixedPrice: 2.00 }
+          { code: "#13", name: "Gulab Jamun (1 Stk.)", desc: "Im Rosenwasser-Kardamom-Sirup", fixedPrice: 2.00 },
+          { code: "#11", name: "Coca-Cola Can (330ml)", desc: "Inkl. Pfand", fixedPrice: 2.25 }
         ]
       }
     ];
@@ -359,14 +352,14 @@
         .replace(/>/g, "&gt;");
     }
 
-    function getItemPrice(rIdx, iIdx) {
-      const item = MENU_ROWS[rIdx]?.items?.[iIdx];
+    function getItemPrice(bIdx, iIdx) {
+      const item = MENU_BOXES[bIdx]?.items?.[iIdx];
       if (!item) return 0;
       if (Array.isArray(item.selectors)) {
         for (let sIdx = 0; sIdx < item.selectors.length; sIdx++) {
           const selCfg = item.selectors[sIdx];
           if (selCfg.affectsPrice) {
-            const el = document.getElementById(`sel-${rIdx}-${iIdx}-${sIdx}`);
+            const el = document.getElementById(`sel-${bIdx}-${iIdx}-${sIdx}`);
             const optIdx = el ? Number(el.value) : 0;
             const chosen = selCfg.options[optIdx] || selCfg.options[0];
             if (chosen && typeof chosen.price === "number") return chosen.price;
@@ -378,17 +371,17 @@
 
     function renderMenu() {
       const container = document.getElementById("menu-container");
-      container.innerHTML = MENU_ROWS.map((row, rIdx) => `
-        <div class="row-band">
-          <div class="section-title">${escapeAttr(row.title)}</div>
+      container.innerHTML = MENU_BOXES.map((box, bIdx) => `
+        <div class="category-box">
+          <div class="section-title">${escapeAttr(box.title)}</div>
           <div class="menu-grid">
-            ${row.items.map((item, iIdx) => {
-              const priceId = `price-${rIdx}-${iIdx}`;
-              const initialPrice = getItemPrice(rIdx, iIdx);
+            ${box.items.map((item, iIdx) => {
+              const priceId = `price-${bIdx}-${iIdx}`;
+              const initialPrice = getItemPrice(bIdx, iIdx);
               const selectorsHtml = (item.selectors || []).map((selCfg, sIdx) => `
                 <div>
                   <label>${escapeAttr(selCfg.label)}</label>
-                  <select id="sel-${rIdx}-${iIdx}-${sIdx}" class="opt-select" ${selCfg.affectsPrice ? `onchange="updateCardPrice(${rIdx}, ${iIdx})"` : ""}>
+                  <select id="sel-${bIdx}-${iIdx}-${sIdx}" class="opt-select" ${selCfg.affectsPrice ? `onchange="updateCardPrice(${bIdx}, ${iIdx})"` : ""}>
                     ${selCfg.options.map((opt, oIdx) =>
                       `<option value="${oIdx}">${escapeAttr(opt.label)}</option>`
                     ).join("")}
@@ -406,16 +399,16 @@
                   ${selectorsHtml ? `<div class="opt-group">${selectorsHtml}</div>` : ""}
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                     <span class="item-price" id="${priceId}">€${initialPrice.toFixed(2)}</span>
-                    <button type="button" onclick="addRowItem(${rIdx}, ${iIdx})">+ Add</button>
+                    <button type="button" onclick="addBoxItem(${bIdx}, ${iIdx})">+ Add</button>
                   </div>
                   <div class="extra-box">
                     <div class="extra-row">
-                      <select id="extra-${rIdx}-${iIdx}" class="opt-select">
+                      <select id="extra-${bIdx}-${iIdx}" class="opt-select">
                         ${EXTRA_ADDONS.map((ex, eIdx) =>
                           `<option value="${eIdx}">${escapeAttr(ex.label)}</option>`
                         ).join("")}
                       </select>
-                      <button type="button" class="secondary sm" onclick="addExtraOnly(${rIdx}, ${iIdx})">+ Extra</button>
+                      <button type="button" class="secondary sm" onclick="addExtraOnly(${bIdx}, ${iIdx})">+ Extra</button>
                     </div>
                   </div>
                 </div>
@@ -426,19 +419,19 @@
       `).join("");
     }
 
-    function updateCardPrice(rIdx, iIdx) {
-      const priceEl = document.getElementById(`price-${rIdx}-${iIdx}`);
+    function updateCardPrice(bIdx, iIdx) {
+      const priceEl = document.getElementById(`price-${bIdx}-${iIdx}`);
       if (!priceEl) return;
-      priceEl.textContent = `€${getItemPrice(rIdx, iIdx).toFixed(2)}`;
+      priceEl.textContent = `€${getItemPrice(bIdx, iIdx).toFixed(2)}`;
     }
 
-    function addRowItem(rIdx, iIdx) {
-      const item = MENU_ROWS[rIdx]?.items?.[iIdx];
+    function addBoxItem(bIdx, iIdx) {
+      const item = MENU_BOXES[bIdx]?.items?.[iIdx];
       if (!item) return;
       const chosenParts = [];
       if (Array.isArray(item.selectors)) {
         item.selectors.forEach((selCfg, sIdx) => {
-          const el = document.getElementById(`sel-${rIdx}-${iIdx}-${sIdx}`);
+          const el = document.getElementById(`sel-${bIdx}-${iIdx}-${sIdx}`);
           const optIdx = el ? Number(el.value) : 0;
           const chosen = selCfg.options[optIdx] || selCfg.options[0];
           if (chosen) chosenParts.push(chosen.value);
@@ -447,11 +440,10 @@
       const finalName = chosenParts.length
         ? `${item.code} ${item.name} (${chosenParts.join(" + ")})`
         : `${item.code} ${item.name}`;
-      const price = getItemPrice(rIdx, iIdx);
+      const price = getItemPrice(bIdx, iIdx);
       addToCart(finalName, price);
 
-      // If an extra is selected right on the card, add it too and reset the extra dropdown
-      const exEl = document.getElementById(`extra-${rIdx}-${iIdx}`);
+      const exEl = document.getElementById(`extra-${bIdx}-${iIdx}`);
       if (exEl && Number(exEl.value) > 0) {
         const extra = EXTRA_ADDONS[Number(exEl.value)];
         if (extra && extra.value) {
@@ -461,8 +453,8 @@
       }
     }
 
-    function addExtraOnly(rIdx, iIdx) {
-      const exEl = document.getElementById(`extra-${rIdx}-${iIdx}`);
+    function addExtraOnly(bIdx, iIdx) {
+      const exEl = document.getElementById(`extra-${bIdx}-${iIdx}`);
       if (!exEl || Number(exEl.value) === 0) return;
       const extra = EXTRA_ADDONS[Number(exEl.value)];
       if (extra && extra.value) {
@@ -501,7 +493,7 @@
     function renderCart() {
       const el = document.getElementById("cart-list");
       if (!cart.length) {
-        el.innerHTML = `<div class="sub">Click "+ Add" on any item from the left side.</div>`;
+        el.innerHTML = `<div class="sub">Click "+ Add" on any item from the boxes on the left.</div>`;
       } else {
         el.innerHTML = cart.map((i, idx) => `
           <div class="cart-row">
