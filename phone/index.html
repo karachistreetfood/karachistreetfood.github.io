@@ -429,10 +429,10 @@
         image: "../biryani.deal.jpeg",
         label: "Biryani & Deals",
         items: [
-          { code: "#101", emoji: "🍛", image: "../biryani.deal.jpeg", name: "Combo Chicken Biryani (Groß 700g)", desc: "Biryani + Raita + Kheer oder Gulab Jamun", fixedPrice: 16.00, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#102", emoji: "🍛", image: "../biryani.deal.jpeg", name: "Combo Chicken Biryani + Cola (330ml)", desc: "Biryani + Raita + Kheer oder Gulab Jamun + Cola", fixedPrice: 17.75, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#01", emoji: "🍛", image: "../chickenbiryanismall.jpeg", name: "Hähnchen-Biryani (Klein - 400g)", desc: "Inkl. kleinem Raita", fixedPrice: 10.00 },
-          { code: "#02", emoji: "🍛", image: "../chickenbiryanibig.jpeg", name: "Hähnchen-Biryani (Groß - 700g)", desc: "Inkl. Raita", fixedPrice: 12.00 }
+          { code: "#101", emoji: "🍛", image: "../biryani.deal.jpeg", name: "Combo Chicken Biryani (Groß 700g)", desc: "Biryani + Raita + Kheer oder Gulab Jamun", includes: "Biryani + Raita + {dessert}", fixedPrice: 16.00, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#102", emoji: "🍛", image: "../biryani.deal.jpeg", name: "Combo Chicken Biryani + Cola (330ml)", desc: "Biryani + Raita + Kheer oder Gulab Jamun + Cola", includes: "Biryani + Raita + {dessert} + Cola (330 ml)", fixedPrice: 17.75, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#01", emoji: "🍛", image: "../chickenbiryanismall.jpeg", name: "Hähnchen-Biryani (Klein - 400g)", desc: "Inkl. kleinem Raita", includes: "Hähnchen-Biryani (400 g) + kleines Raita", fixedPrice: 10.00 },
+          { code: "#02", emoji: "🍛", image: "../chickenbiryanibig.jpeg", name: "Hähnchen-Biryani (Groß - 700g)", desc: "Inkl. Raita", includes: "Hähnchen-Biryani (700 g) + Raita", fixedPrice: 12.00 }
         ]
       },
       {
@@ -441,17 +441,17 @@
         image: "../roll.deal.jpeg",
         label: "Chicken Roll & Deals",
         items: [
-          { code: "#100", emoji: "🌯", image: "../roll.deal.jpeg", name: "2-Roll Deal + Dessert", desc: "Choose 2 Rolls + Kheer oder Gulab Jamun", fixedPrice: 16.75, selectors: [{ label: "Roll 1", options: ROLL_CHOICES }, { label: "Roll 2", options: ROLL_CHOICES }, { label: "Dessert", options: DESSERT_CHOICE }] },
-          { code: "#103", emoji: "🌯", image: "../chickentikkaroll.jpeg", name: "Combo Hähnchen-Tikka-Rolle", desc: "Tikka-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#104", emoji: "🌯", image: "../chickenchuttneyroll.jpeg", name: "Combo Hähnchen-Chutney-Rolle", desc: "Chutney-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#105", emoji: "🌯", image: "../chickenfajitaroll.jpeg", name: "Combo Hähnchen-Fajita-Rolle", desc: "Fajita-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#106", emoji: "🌯", image: "../chickenomelletroll.jpeg", name: "Combo Omelett-Rolle", desc: "Omelett-Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 10.00, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#107", emoji: "🌯", image: "../chickenmozzarellaroll.jpeg", name: "Combo Chicken Mozzarella Rolle", desc: "Mozzarella Rolle + Kheer oder Gulab Jamun + Cola", fixedPrice: 12.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
-          { code: "#03", emoji: "🌯", image: "../chickentikkaroll.jpeg", name: "Hähnchen-Tikka-Rolle", desc: "Paratha-Rolle mit Tikka & Chutney", fixedPrice: 6.50 },
-          { code: "#04", emoji: "🌯", image: "../chickenchuttneyroll.jpeg", name: "Hähnchen-Chutney-Rolle", desc: "Paratha-Rolle mit Chutney & Zwiebeln", fixedPrice: 6.50 },
-          { code: "#05", emoji: "🌯", image: "../chickenfajitaroll.jpeg", name: "Hähnchen-Fajita-Rolle", desc: "Paratha-Rolle mit Fajita & Paprika", fixedPrice: 6.50 },
-          { code: "#06", emoji: "🌯", image: "../chickenomelletroll.jpeg", name: "Omelett-Rolle", desc: "Paratha-Rolle mit Ei, Zwiebeln & Chili", fixedPrice: 5.00 },
-          { code: "#07", emoji: "🌯", image: "../chickenmozzarellaroll.jpeg", name: "Chicken Mozzarella Rolle", desc: "Paratha-Rolle mit Mozzarella & Gewürzen", fixedPrice: 7.50 }
+          { code: "#100", emoji: "🌯", image: "../roll.deal.jpeg", name: "2-Roll Deal + Dessert", desc: "Choose 2 Rolls + Kheer oder Gulab Jamun", includes: "{roll1} + {roll2} + {dessert}", fixedPrice: 16.75, selectors: [{ label: "Roll 1", options: ROLL_CHOICES }, { label: "Roll 2", options: ROLL_CHOICES }, { label: "Dessert", options: DESSERT_CHOICE }] },
+          { code: "#103", emoji: "🌯", image: "../chickentikkaroll.jpeg", name: "Combo Hähnchen-Tikka-Rolle", desc: "Tikka-Rolle + Kheer oder Gulab Jamun + Cola", includes: "Tikka-Rolle + {dessert} + Cola (330 ml)", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#104", emoji: "🌯", image: "../chickenchuttneyroll.jpeg", name: "Combo Hähnchen-Chutney-Rolle", desc: "Chutney-Rolle + Kheer oder Gulab Jamun + Cola", includes: "Chutney-Rolle + {dessert} + Cola (330 ml)", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#105", emoji: "🌯", image: "../chickenfajitaroll.jpeg", name: "Combo Hähnchen-Fajita-Rolle", desc: "Fajita-Rolle + Kheer oder Gulab Jamun + Cola", includes: "Fajita-Rolle + {dessert} + Cola (330 ml)", fixedPrice: 11.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#106", emoji: "🌯", image: "../chickenomelletroll.jpeg", name: "Combo Omelett-Rolle", desc: "Omelett-Rolle + Kheer oder Gulab Jamun + Cola", includes: "Omelett-Rolle + {dessert} + Cola (330 ml)", fixedPrice: 10.00, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#107", emoji: "🌯", image: "../chickenmozzarellaroll.jpeg", name: "Combo Chicken Mozzarella Rolle", desc: "Mozzarella Rolle + Kheer oder Gulab Jamun + Cola", includes: "Mozzarella-Rolle + {dessert} + Cola (330 ml)", fixedPrice: 12.50, selectors: [{ label: "Choose Dessert", options: DESSERT_CHOICE }] },
+          { code: "#03", emoji: "🌯", image: "../chickentikkaroll.jpeg", name: "Hähnchen-Tikka-Rolle", desc: "Paratha-Rolle mit Tikka & Chutney", includes: "Paratha-Rolle mit Tikka & Chutney", fixedPrice: 6.50 },
+          { code: "#04", emoji: "🌯", image: "../chickenchuttneyroll.jpeg", name: "Hähnchen-Chutney-Rolle", desc: "Paratha-Rolle mit Chutney & Zwiebeln", includes: "Paratha-Rolle mit Chutney & Zwiebeln", fixedPrice: 6.50 },
+          { code: "#05", emoji: "🌯", image: "../chickenfajitaroll.jpeg", name: "Hähnchen-Fajita-Rolle", desc: "Paratha-Rolle mit Fajita & Paprika", includes: "Paratha-Rolle mit Fajita & Paprika", fixedPrice: 6.50 },
+          { selected: false, code: "#06", emoji: "🌯", image: "../chickenomelletroll.jpeg", name: "Omelett-Rolle", desc: "Paratha-Rolle mit Ei, Zwiebeln & Chili", includes: "Paratha-Rolle mit Ei, Zwiebeln & Chili", fixedPrice: 5.00 },
+          { code: "#07", emoji: "🌯", image: "../chickenmozzarellaroll.jpeg", name: "Chicken Mozzarella Rolle", desc: "Paratha-Rolle mit Mozzarella & Gewürzen", includes: "Paratha-Rolle mit Mozzarella & Gewürzen", fixedPrice: 7.50 }
         ]
       },
       {
@@ -460,11 +460,11 @@
         image: "../paratha.jpeg",
         label: "Raita, Paratha & Shami Kebab",
         items: [
-          { code: "#108", emoji: "🫓", image: "../paratha.jpeg", name: "Plain Paratha Deal (2 Stk.)", desc: "2 frisch zubereitete Paratha-Fladenbrote", fixedPrice: 4.00 },
-          { code: "#109", emoji: "🥩", image: "../shamikabab.jpeg", name: "Shami Kebab Deal (2 Stk.)", desc: "2 würzige Shami Kebabs mit Zwiebelringen & Zitrone", fixedPrice: 7.00 },
-          { code: "#08", emoji: "🫓", image: "../paratha.jpeg", name: "Plain Paratha (1 Stk.)", desc: "Knuspriges Fladenbrot", fixedPrice: 2.50 },
-          { code: "#09", emoji: "🥩", image: "../shamikabab.jpeg", name: "Shami Kebab (1 Stk.)", desc: "Rindfleisch & Kichererbsen", fixedPrice: 4.00 },
-          { code: "#10", emoji: "🥣", image: "../Raita.pic.png.jpeg", name: "Raita", desc: "Joghurt-Dip mit Minze & Koriander", fixedPrice: 2.00 }
+          { code: "#108", emoji: "🫓", image: "../paratha.jpeg", name: "Plain Paratha Deal (2 Stk.)", desc: "2 frisch zubereitete Paratha-Fladenbrote", includes: "2× Paratha-Fladenbrot", fixedPrice: 4.00 },
+          { code: "#109", emoji: "🥩", image: "../shamikabab.jpeg", name: "Shami Kebab Deal (2 Stk.)", desc: "2 würzige Shami Kebabs mit Zwiebelringen & Zitrone", includes: "2× Shami Kebab + Zwiebelringe & Zitrone", fixedPrice: 7.00 },
+          { code: "#08", emoji: "🫓", image: "../paratha.jpeg", name: "Plain Paratha (1 Stk.)", desc: "Knuspriges Fladenbrot", includes: "1× Paratha-Fladenbrot", fixedPrice: 2.50 },
+          { code: "#09", emoji: "🥩", image: "../shamikabab.jpeg", name: "Shami Kebab (1 Stk.)", desc: "Rindfleisch & Kichererbsen", includes: "1× Shami Kebab", fixedPrice: 4.00 },
+          { code: "#10", emoji: "🥣", image: "../Raita.pic.png.jpeg", name: "Raita", desc: "Joghurt-Dip mit Minze & Koriander", includes: "Joghurt-Dip mit Minze & Koriander", fixedPrice: 2.00 }
         ]
       },
       {
@@ -473,10 +473,10 @@
         image: "../gulabjamon.jpeg",
         label: "Kheer, Gulab Jamun & Cola",
         items: [
-          { code: "#110", emoji: "🍯", image: "../gulabjamon.jpeg", name: "Gulab Jamun Deal", desc: "Frittierte Milchbällchen im Zuckersirup", selectors: [{ label: "Choose Pack", affectsPrice: true, options: [{ label: "2 Stk. — 3,50 €", value: "2 Stk.", price: 3.50 }, { label: "5 Stk. — 6,00 €", value: "5 Stk.", price: 6.00 }] }] },
-          { code: "#12", emoji: "🍮", image: "../kheer.jpeg", name: "Kheer (Milchreis)", desc: "Mit Kardamom, Mandeln & Pistazien", selectors: [{ label: "Choose Size", affectsPrice: true, options: [{ label: "Klein — 3,00 €", value: "Klein", price: 3.00 }, { label: "Mittel — 4,00 €", value: "Mittel", price: 4.00 }, { label: "Groß — 5,00 €", value: "Groß", price: 5.00 }] }] },
-          { code: "#13", emoji: "🍯", image: "../gulabjamon.jpeg", name: "Gulab Jamun (1 Stk.)", desc: "Im Rosenwasser-Kardamom-Sirup", fixedPrice: 2.00 },
-          { code: "#11", emoji: "🥤", image: "../cocacolaligh.jpeg", name: "Coca-Cola Can (330ml)", desc: "Inkl. Pfand", fixedPrice: 2.25 }
+          { code: "#110", emoji: "🍯", image: "../gulabjamon.jpeg", name: "Gulab Jamun Deal", desc: "Frittierte Milchbällchen im Zuckersirup", includes: "{pack} Gulab Jamun im Sirup", selectors: [{ label: "Choose Pack", affectsPrice: true, options: [{ label: "2 Stk. — 3,50 €", value: "2 Stk.", price: 3.50 }, { label: "5 Stk. — 6,00 €", value: "5 Stk.", price: 6.00 }] }] },
+          { code: "#12", emoji: "🍮", image: "../kheer.jpeg", name: "Kheer (Milchreis)", desc: "Mit Kardamom, Mandeln & Pistazien", includes: "Kheer ({size}) mit Kardamom, Mandeln & Pistazien", selectors: [{ label: "Choose Size", affectsPrice: true, options: [{ label: "Klein — 3,00 €", value: "Klein", price: 3.00 }, { label: "Mittel — 4,00 €", value: "Mittel", price: 4.00 }, { label: "Groß — 5,00 €", value: "Groß", price: 5.00 }] }] },
+          { code: "#13", emoji: "🍯", image: "../gulabjamon.jpeg", name: "Gulab Jamun (1 Stk.)", desc: "Im Rosenwasser-Kardamom-Sirup", includes: "1× Gulab Jamun im Sirup", fixedPrice: 2.00 },
+          { code: "#11", emoji: "🥤", image: "../cocacolaligh.jpeg", name: "Coca-Cola Can (330ml)", desc: "Inkl. Pfand", includes: "Coca-Cola Dose (330 ml, inkl. Pfand)", fixedPrice: 2.25 }
         ]
       }
     ];
@@ -508,6 +508,16 @@
         }
       }
       return Number(item.fixedPrice || 0);
+    }
+
+    function buildIncludesText(item, chosenMap) {
+      if (!item?.includes) return "";
+      return item.includes
+        .replace("{dessert}", chosenMap.dessert || chosenMap.chooseDessert || "Kheer / Gulab Jamun")
+        .replace("{roll1}", chosenMap.roll1 || "Rolle 1")
+        .replace("{roll2}", chosenMap.roll2 || "Rolle 2")
+        .replace("{pack}", chosenMap.choosePack || "")
+        .replace("{size}", chosenMap.chooseSize || "");
     }
 
     function renderLeftPanel() {
@@ -609,23 +619,29 @@
       const item = FOLDERS[fIdx]?.items?.[iIdx];
       if (!item) return;
       const chosenParts = [];
+      const chosenMap = {};
       if (Array.isArray(item.selectors)) {
         item.selectors.forEach((selCfg, sIdx) => {
           const el = document.getElementById(`sel-${fIdx}-${iIdx}-${sIdx}`);
           const optIdx = el ? Number(el.value) : 0;
           const chosen = selCfg.options[optIdx] || selCfg.options[0];
-          if (chosen) chosenParts.push(chosen.value);
+          if (chosen) {
+            chosenParts.push(chosen.value);
+            const key = selCfg.label.replace(/[^a-zA-Z0-9]+(.)/g, (_, c) => c.toUpperCase()).replace(/[^a-zA-Z0-9]/g, "");
+            chosenMap[key.charAt(0).toLowerCase() + key.slice(1)] = chosen.value;
+          }
         });
       }
       const finalName = chosenParts.length
         ? `${item.code} ${item.name} (${chosenParts.join(" + ")})`
         : `${item.code} ${item.name}`;
-      addToCart(finalName, getItemPrice(fIdx, iIdx));
+      const includesText = buildIncludesText(item, chosenMap);
+      addToCart(finalName, getItemPrice(fIdx, iIdx), includesText);
 
       const exEl = document.getElementById(`extra-${fIdx}-${iIdx}`);
       if (exEl && Number(exEl.value) > 0) {
         const extra = EXTRA_ADDONS[Number(exEl.value)];
-        if (extra && extra.value) addToCart(`Extra: ${extra.value}`, extra.price);
+        if (extra && extra.value) addToCart(`Extra: ${extra.value}`, extra.price, "");
         exEl.value = "0";
       }
     }
@@ -634,14 +650,14 @@
       const exEl = document.getElementById(`extra-${fIdx}-${iIdx}`);
       if (!exEl || Number(exEl.value) === 0) return;
       const extra = EXTRA_ADDONS[Number(exEl.value)];
-      if (extra && extra.value) addToCart(`Extra: ${extra.value}`, extra.price);
+      if (extra && extra.value) addToCart(`Extra: ${extra.value}`, extra.price, "");
       exEl.value = "0";
     }
 
-    function addToCart(name, price) {
-      const existing = cart.find(i => i.name === name);
+    function addToCart(name, price, includes = "") {
+      const existing = cart.find(i => i.name === name && (i.includes || "") === (includes || ""));
       if (existing) existing.qty += 1;
-      else cart.push({ name, price: Number(price), qty: 1 });
+      else cart.push({ name, price: Number(price), qty: 1, includes });
       renderCart();
     }
 
@@ -668,6 +684,7 @@
           <div class="cart-row">
             <div>
               <div style="font-size:13px; font-weight:600;">${escapeAttr(i.name)}</div>
+              ${i.includes ? `<div class="sub">Enthält: ${escapeAttr(i.includes)}</div>` : ""}
               <div class="sub">€${Number(i.price).toFixed(2)} each</div>
             </div>
             <div class="cart-qty">
@@ -692,8 +709,22 @@
       return digits;
     }
 
+    function formatGermanPhoneDisplay(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (digits.length > 4) return digits.slice(0, 4) + " " + digits.slice(4);
+      return String(raw || "").trim();
+    }
+
+    function formatStreetDe(street) {
+      const s = String(street || "").trim();
+      if (!s) return "";
+      return s
+        .replace(/\bstr\.?\b/i, "Str.")
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
     function fmtEurDe(v) {
-      return Number(v || 0).toFixed(2).replace(".", ",");
+      return Number(v || 0).toFixed(2).replace(".", ",") + " €";
     }
 
     function buildGermanWhatsAppOrderMessage(order) {
@@ -705,38 +736,43 @@
       const lines = items.map(i => {
         const qty = Number(i.qty || 1);
         const unit = Number(i.price || 0);
-        return `• ${qty}x ${i.name}\n  Einzelpreis: €${fmtEurDe(unit)} | Summe: €${fmtEurDe(qty * unit)}`;
+        const cleanName = String(i.name || "").replace(/\(330ml\)/g, "(330 ml)");
+        const row = [
+          `• ${qty}× ${cleanName}`,
+          ...(i.includes ? [`  Enthält: ${i.includes}`] : []),
+          `  Einzelpreis: ${fmtEurDe(unit)}  |  Gesamt: ${fmtEurDe(qty * unit)}`
+        ];
+        return row.join("\n");
       });
 
-      const address = [order.street_address, [order.postal_code, order.city].filter(Boolean).join(" ")]
+      const street = formatStreetDe(order.street_address);
+      const address = [street, [order.postal_code, order.city].filter(Boolean).join(" ")]
         .filter(Boolean).join(", ");
 
       const parts = [
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
-        "KARACHI STREET FOOD — RINTELN",
-        "Telefonische Bestellbestätigung",
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
-        `Bestellnr.: ${order.invoice_no || ""}`,
-        "Quelle: Telefon (Barzahlung bei Lieferung)",
-        `Kunde: ${order.customer_name || ""}`
+        "*KARACHI STREET FOOD* — Rinteln",
+        "_Bestellbestätigung (Telefon)_",
+        "",
+        `*Bestellnr.:* ${order.invoice_no || ""}`,
+        "*Zahlungsart:* Barzahlung bei Lieferung",
+        `*Kunde:* ${order.customer_name || ""}`
       ];
 
-      if (order.customer_phone) parts.push(`Telefon: ${order.customer_phone}`);
-      if (address) parts.push(`Adresse: ${address}`);
-      if (order.notes) parts.push(`Hinweis: ${order.notes}`);
+      if (order.customer_phone) parts.push(`*Telefon:* ${formatGermanPhoneDisplay(order.customer_phone)}`);
+      if (address) parts.push(`*Lieferadresse:* ${address}`);
+      if (order.notes) parts.push(`*Hinweis:* ${order.notes}`);
 
       parts.push(
-        "--------------------------------",
-        "Artikel:",
-        lines.join("\n"),
-        "--------------------------------",
-        `Zwischensumme: €${fmtEurDe(subtotal)}`,
-        `Liefergebühr: €${fmtEurDe(fee)}`,
-        `Gesamt (Barzahlung bei Lieferung): €${fmtEurDe(total)}`,
-        "--------------------------------",
+        "",
+        "*Artikel:*",
+        lines.join("\n\n"),
+        "",
+        `Zwischensumme: ${fmtEurDe(subtotal)}`,
+        `Liefergebühr: ${fmtEurDe(fee)}`,
+        `*Gesamtbetrag: ${fmtEurDe(total)}*`,
+        "",
         "Ihr Essen wird frisch zubereitet und in Kürze geliefert.",
-        "Vielen Dank für Ihre Bestellung bei KSF. Auf Wiedersehen!",
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+        "Vielen Dank für Ihre Bestellung bei KSF. Auf Wiedersehen!"
       );
 
       return parts.join("\n");
@@ -795,7 +831,6 @@
           body: JSON.stringify(fullPayload)
         });
 
-        // Fallback: if 'notes' column does not exist in Supabase schema cache, retry without 'notes'
         if (!res.ok && notes) {
           const errText = await res.text().catch(() => "");
           if (errText.includes("notes") && errText.includes("PGRST204")) {
