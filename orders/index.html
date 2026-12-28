@@ -118,7 +118,16 @@
     .card.aging { border-color: var(--warn); }
     .card.late { border-color: var(--late); box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .inv { font-size: 16px; font-weight: 800; }
+    .inv { font-size: 16px; font-weight: 800; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .source-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .source-online { background: #1d4ed8; color: #dbeafe; }
+    .source-phone { background: #b45309; color: #fef3c7; }
     .badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
     .badge {
       background: #7c2d12;
@@ -392,13 +401,18 @@
         const key = orderKey(o);
         const idArg = o.id != null ? String(o.id) : "";
         const invArg = encodeURIComponent(String(o.invoice_no || ""));
+        const src = String(o.source || "phone").toLowerCase();
+        const isOnline = src === "online" || src === "web";
+        const sourceBadge = isOnline
+          ? `<span class="source-pill source-online">🌐 ONLINE</span>`
+          : `<span class="source-pill source-phone">📞 PHONE</span>`;
 
         return `
           <div class="card ${ageClass}">
             <div class="card-top">
               <div>
-                <div class="inv">${esc(o.invoice_no || ("#" + o.id))}</div>
-                <div class="meta">${esc((o.source || "phone").toUpperCase())} • ${esc((o.order_type || "delivery").toUpperCase())}</div>
+                <div class="inv">${esc(o.invoice_no || ("#" + o.id))} ${sourceBadge}</div>
+                <div class="meta">${esc(src.toUpperCase())} • ${esc((o.order_type || "delivery").toUpperCase())}</div>
                 <div class="meta">Ordered at: <strong>${esc(age.clock)}</strong></div>
               </div>
               <div class="badges">
