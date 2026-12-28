@@ -39,10 +39,11 @@
     header {
       position: relative;
       z-index: 1;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 20px; background: rgba(255, 255, 255, 0.94);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 20px; background: rgba(255, 255, 255, 0.95);
       border-bottom: 2px solid var(--brand-green);
     }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
     .brand-wrap { display: flex; align-items: center; gap: 12px; }
     .logo-box {
       width: 50px; height: 50px; border-radius: 10px; position: relative;
@@ -63,15 +64,30 @@
     }
     @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
     .panel {
+      position: relative;
+      overflow: hidden;
       background: rgba(255, 255, 255, 0.93); border: 1px solid var(--border);
       border-radius: 14px; padding: 18px;
     }
+    #left-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("../ksf.logo.PNG");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: min(300px, 60%) auto;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #left-panel > * { position: relative; z-index: 1; }
     .folders-home-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 16px;
     }
     .folder-card {
-      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border); border-radius: 14px;
       overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
       transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
     }
@@ -112,7 +128,7 @@
     .back-btn:hover { background: #e2e8f0; }
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
     .item-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      background: rgba(248, 250, 252, 0.96); border: 1px solid var(--border); border-radius: 10px;
       padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
     .item-media {
@@ -145,6 +161,8 @@
     button.wa { background: var(--wa); width: 100%; padding: 12px; font-size: 15px; }
     button.secondary { background: #e2e8f0; color: #0f172a; }
     button.sm { padding: 5px 8px; font-size: 12px; }
+    button.sound-btn { background: #ecfdf5; color: var(--brand-green); border: 1px solid #86efac; }
+    button.sound-btn.muted { background: #f1f5f9; color: var(--muted); border-color: var(--border); }
     input {
       background: #ffffff; color: #0f172a; border: 1px solid var(--border);
       border-radius: 8px; padding: 9px 10px; width: 100%; font-size: 14px;
@@ -188,7 +206,9 @@
         <div class="sub">KSF Brand Desk • Rinteln Delivery • Cash on Delivery</div>
       </div>
     </div>
-    <div>
+    <div class="header-actions">
+      <button type="button" id="sound-toggle" class="sound-btn sm" onclick="toggleSound()">🔔 Sound: ON</button>
+      <button type="button" class="secondary sm" onclick="playOrderAlert()">Test Alert</button>
       <a href="/orders/" style="color:#14532d; font-size:13px; font-weight:700; text-decoration:none;">View Live Orders →</a>
     </div>
   </header>
@@ -273,6 +293,109 @@
       "Content-Type": "application/json",
       "Prefer": "return=representation"
     };
+
+    // Audio alert state (Web Audio API - no external audio file needed)
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function unlockAudio() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("sound-toggle");
+      if (soundEnabled) {
+        btn.textContent = "🔔 Sound: ON";
+        btn.classList.remove("muted");
+        unlockAudio();
+        playOrderAlert();
+      } else {
+        btn.textContent = "🔇 Sound: OFF";
+        btn.classList.add("muted");
+      }
+    }
+
+    function playOrderAlert() {
+      if (!soundEnabled) return;
+      const ctx = unlockAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [880, 1174.66, 1318.51];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.14 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.34);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.14);
+        osc.stop(now + idx * 0.14 + 0.36);
+      });
+    }
+
+    document.addEventListener("pointerdown", () => unlockAudio(), { once: true });
+
+    // Realtime order listener + fallback polling for incoming orders
+    let seenOrderIds = new Set();
+    let rtSocket = null;
+
+    function notifyIncomingOrder(order) {
+      if (!order) return;
+      const key = String(order.id ?? order.invoice_no ?? "");
+      if (key && seenOrderIds.has(key)) return;
+      if (key) seenOrderIds.add(key);
+      playOrderAlert();
+      const inv = order.invoice_no || "NEW";
+      const cust = order.customer_name || "Customer";
+      showMsg(`🔔 New Order Received: ${inv} (${cust})`);
+    }
+
+    function connectOrdersRealtime() {
+      const wsUrl = SUPABASE_URL.replace(/^https:/, "wss:") + `/realtime/v1/websocket?apikey=${encodeURIComponent(SUPABASE_ANON_KEY)}&vsn=1.0.0`;
+      try {
+        rtSocket = new WebSocket(wsUrl);
+        rtSocket.onopen = () => {
+          rtSocket.send(JSON.stringify({
+            topic: "realtime:public:orders",
+            event: "phx_join",
+            payload: { config: { broadcast: { ack: false }, postgres_changes: [{ event: "INSERT", schema: "public", table: "orders" }] } },
+            ref: "1"
+          }));
+        };
+        rtSocket.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            const rec = msg?.payload?.data?.record;
+            if (msg?.event === "postgres_changes" && rec) notifyIncomingOrder(rec);
+          } catch (_) {}
+        };
+        rtSocket.onclose = () => { setTimeout(connectOrdersRealtime, 6000); };
+      } catch (_) {}
+    }
+
+    async function pollRecentOrders() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?select=id,invoice_no,customer_name&order=id.desc&limit=5`, { headers });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (!Array.isArray(rows) || !rows.length) return;
+        if (seenOrderIds.size === 0) {
+          rows.forEach(r => seenOrderIds.add(String(r.id ?? r.invoice_no)));
+          return;
+        }
+        const newest = rows[0];
+        const key = String(newest.id ?? newest.invoice_no);
+        if (key && !seenOrderIds.has(key)) notifyIncomingOrder(newest);
+      } catch (_) {}
+    }
 
     const DESSERT_CHOICE = [
       { label: "Kheer", value: "Kheer" },
@@ -624,6 +747,13 @@
           return;
         }
 
+        const created = await res.json();
+        const createdRow = Array.isArray(created) ? created[0] : null;
+        if (createdRow?.id) seenOrderIds.add(String(createdRow.id));
+        seenOrderIds.add(invoice_no);
+
+        playOrderAlert();
+
         const itemsText = cart
           .map(i => `• ${i.qty}x ${i.name} — €${(i.qty * i.price).toFixed(2)}`)
           .join("\n");
@@ -642,7 +772,7 @@
         const waNum = formatWhatsAppNumber(customer_phone);
         const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
 
-        showMsg(`Order ${invoice_no} saved! Opening WhatsApp...`);
+        showMsg(`🔔 Order ${invoice_no} saved! Opening WhatsApp...`);
         window.open(waUrl, "_blank");
 
         document.getElementById("c-name").value = "";
@@ -660,6 +790,9 @@
 
     renderLeftPanel();
     renderCart();
+    pollRecentOrders();
+    connectOrdersRealtime();
+    setInterval(pollRecentOrders, 8000);
   </script>
 </body>
 </html>
