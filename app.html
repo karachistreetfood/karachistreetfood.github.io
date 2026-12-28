@@ -398,6 +398,406 @@
                 <div class="order-app-tile">
                     <strong>KSF App Cart &amp; Checkout</strong>
                     <p>Wählen Sie Gerichte &amp; Deals direkt in der App und senden Sie Ihre Bestellung.</p>
+                   <!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#00240E">
+    <title>Karachi Street Food App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #001809;
+            --bg-green: #00401A;
+            --bg-card: rgba(0, 36, 14, 0.88);
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --text-dark: #00240E;
+            --border: rgba(212, 175, 55, 0.35);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: linear-gradient(155deg, #001809 0%, #00401A 55%, #00240E 100%);
+            color: var(--white);
+            min-height: 100vh;
+            padding-bottom: 84px;
+            position: relative;
+        }
+
+        .app-watermark {
+            position: fixed;
+            inset: 0;
+            background: url("watermark.logo.png") center center no-repeat;
+            background-size: min(420px, 70vw);
+            opacity: 0.14;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Top App Bar */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(0, 24, 9, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .app-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .app-brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--white);
+            padding: 2px;
+            border: 1.5px solid var(--gold);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .app-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+        .app-brand-title h1 { font-size: 1.02rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .app-brand-title span { font-size: 0.72rem; color: var(--gold); font-weight: 700; display: block; }
+
+        .app-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+        .pill-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: var(--white);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pill-btn.gold { background: var(--gold); color: var(--text-dark); border-color: var(--gold); }
+
+        .app-main {
+            position: relative;
+            z-index: 1;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 14px 14px 24px;
+        }
+
+        /* Status & Hours Banner */
+        .status-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .status-card i { color: var(--gold); }
+
+        .closed-alert {
+            display: none;
+            background: rgba(155, 22, 22, 0.95);
+            border: 1px solid #ff9494;
+            color: var(--white);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .closed-alert.show { display: block; }
+
+        /* Category Tabs */
+        .cat-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+        .cat-tabs::-webkit-scrollbar { display: none; }
+
+        .cat-tab {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .cat-tab.active { background: var(--gold); color: var(--text-dark); border-color: var(--gold); }
+
+        /* Order Apps Hub */
+        .section-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            color: var(--gold);
+            font-size: 1.12rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .order-apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .order-app-tile {
+            background: rgba(0, 24, 9, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .order-app-tile strong { font-size: 0.96rem; color: var(--white); }
+        .order-app-tile p { font-size: 0.8rem; color: rgba(255, 255, 255, 0.82); line-height: 1.4; }
+
+        .btn-app-action {
+            margin-top: auto;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-decoration: none;
+        }
+
+        .btn-app-wa { background: #25D366; color: var(--white); }
+        .btn-app-gold { background: var(--gold); color: var(--text-dark); }
+        .btn-app-outline { background: rgba(255, 255, 255, 0.08); color: var(--white); border: 1px solid rgba(212, 175, 55, 0.45); }
+
+        /* Menu Items Grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 14px;
+        }
+
+        .food-card {
+            background: rgba(0, 24, 9, 0.88);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .food-card img { width: 100%; height: 165px; object-fit: cover; display: block; }
+        .food-body { padding: 13px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+        .food-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .food-name { font-size: 0.96rem; font-weight: 800; }
+        .food-price { font-size: 0.92rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
+        .food-desc { font-size: 0.8rem; color: rgba(255, 255, 255, 0.82); line-height: 1.4; }
+
+        .app-select {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 9px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: #001809;
+            color: var(--white);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .food-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 4px; }
+
+        .add-btn {
+            background: var(--gold);
+            color: var(--text-dark);
+            border: none;
+            padding: 8px 13px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .add-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        /* Deals & Services & Feedback */
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+
+        .mini-card {
+            background: rgba(0, 24, 9, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .stars-row { color: var(--gold); font-size: 1.2rem; display: flex; gap: 6px; margin-bottom: 8px; }
+        .star-btn { background: none; border: none; color: rgba(255, 255, 255, 0.35); font-size: 1.35rem; cursor: pointer; }
+        .star-btn.active { color: var(--gold); }
+
+        .app-input, .app-textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: #001809;
+            color: var(--white);
+            font-size: 0.86rem;
+            margin-bottom: 9px;
+        }
+
+        /* Bottom Native App Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 120;
+            background: rgba(0, 24, 9, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 8px 6px;
+        }
+
+        .bottom-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.72rem;
+            font-weight: 800;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .bottom-btn i { font-size: 1.05rem; }
+        .bottom-btn.active, .bottom-btn:hover { color: var(--gold); }
+
+        /* Modal / Cart Sheet */
+        .sheet-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 200; align-items: flex-end; justify-content: center; }
+        .sheet-backdrop.open { display: flex; }
+
+        .sheet-panel {
+            width: 100%;
+            max-width: 540px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: #00240E;
+            border-top: 2px solid var(--gold);
+            border-radius: 22px 22px 0 0;
+            padding: 18px 16px 26px;
+        }
+
+        .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+        .sheet-head h3 { color: var(--gold); font-size: 1.08rem; font-weight: 800; }
+
+        .close-x { background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border); color: var(--white); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+
+        .cart-row { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+        .cart-row-top { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 800; margin-bottom: 6px; }
+        .cart-row-bot { display: flex; justify-content: space-between; align-items: center; }
+        .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+        .qty-btn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.12); color: var(--white); font-weight: 800; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="app-watermark" aria-hidden="true"></div>
+
+    <header class="app-header">
+        <div class="app-brand">
+            <div class="app-brand-logo"><img src="ksf.logo.PNG" alt="KSF"></div>
+            <div class="app-brand-title">
+                <h1>Karachi Street Food</h1>
+                <span><i class="fa-solid fa-star" style="color: var(--gold);"></i> <span id="appTopRating">5,0</span> &bull; Rinteln App</span>
+            </div>
+        </div>
+
+        <div class="app-top-actions">
+            <button type="button" class="pill-btn" id="appAuthBtn" onclick="openAuthSheet()">
+                <i class="fa-solid fa-user"></i> <span id="appAuthText">Login</span>
+            </button>
+            <button type="button" class="pill-btn gold" onclick="openCartSheet()">
+                <i class="fa-solid fa-cart-shopping"></i> <span id="appCartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="status-card">
+            <span><i class="fa-regular fa-clock"></i> So–Do: 10:00 - 00:00 | Fr–Sa: 10:00 - 02:00</span>
+            <span><i class="fa-solid fa-truck-fast"></i> Ab 15 € gratis (Rinteln)</span>
+        </div>
+
+        <div class="closed-alert" id="appClosedAlert">
+            Nächste Lieferung heute um 11:00 Uhr möglich
+        </div>
+
+        <!-- Order Apps Section -->
+        <section class="section-box" id="orderAppsSection">
+            <h2 class="section-title"><i class="fa-solid fa-mobile-screen-button"></i> Order Apps &amp; Direktbestellung</h2>
+            <div class="order-apps-grid">
+                <div class="order-app-tile">
+                    <strong>KSF App Cart &amp; Checkout</strong>
+                    <p>Wählen Sie Gerichte &amp; Deals direkt in der App und senden Sie Ihre Bestellung.</p>
                     <button type="button" class="btn-app-action btn-app-gold order-btn" onclick="openCartSheet()">
                         <i class="fa-solid fa-bag-shopping"></i> In-App bestellen
                     </button>
@@ -533,6 +933,9 @@
     </div>
 
     <script>
+        var SUPABASE_URL = "https://wxujuivjvhfmkbpmqkdb.supabase.co";
+        var SUPABASE_ANON_KEY = "sb_publishable_CtWlk-gW6WLu2t_xl6Zk-g_kM-URH8g";
+
         var MENU_DATA = [
             { id: 'm1', cat: 'biryani', name: 'Half Biryani', price: 10.00, img: 'Chickenbiryani.pic.png', desc: 'Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt & Gewürze' },
             { id: 'm2', cat: 'biryani', name: 'Full Biryani', price: 12.00, img: 'Chickenbiryani.pic.png', desc: 'Basmati-Reis, Hähnchenbrust, Zwiebeln, Tomaten, Joghurt & Gewürze' },
@@ -631,12 +1034,62 @@
             window.open('https://wa.me/4915168684746?text=' + encodeURIComponent(txt), '_blank');
         }
 
-        function confirmAppOrder() {
+        async function confirmAppOrder() {
             if (isClosed() || !cart.length || !ensureUser()) return;
+
             var el = document.getElementById('appOrderDone');
+            var subtotal = 0;
+            var items = cart.map(function(c) {
+                subtotal += c.price * c.qty;
+                return { name: c.title, qty: c.qty, price: c.price };
+            });
+
+            var delivery_fee = subtotal >= 15 ? 0 : 2.50;
+            var total = subtotal + delivery_fee;
+            var invoice_no = 'KSF-2026-' + Math.floor(1000 + Math.random() * 9000);
+
+            var payload = {
+                invoice_no: invoice_no,
+                source: 'website',
+                order_type: 'delivery',
+                status: 'new',
+                payment_status: 'CASH_ON_DELIVERY',
+                customer_name: appUser.name,
+                customer_phone: appUser.phone,
+                street_address: appUser.address,
+                postal_code: '31737',
+                city: 'Rinteln',
+                delivery_notes: '',
+                items: items,
+                subtotal: Number(subtotal.toFixed(2)),
+                delivery_fee: Number(delivery_fee.toFixed(2)),
+                total: Number(total.toFixed(2))
+            };
+
             el.style.display = 'block';
-            el.textContent = 'Danke ' + appUser.name + '! Bestellung wurde erfasst.';
-            cart = []; renderCartSheet();
+            el.textContent = 'Bestellung wird gesendet...';
+
+            try {
+                var res = await fetch(SUPABASE_URL + '/rest/v1/orders', {
+                    method: 'POST',
+                    headers: {
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'return=representation'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) throw new Error('Supabase insert failed');
+
+                el.textContent = 'Danke ' + appUser.name + '! Bestellung ' + invoice_no + ' wurde an die Küche gesendet.';
+                cart = [];
+                renderCartSheet();
+            } catch (err) {
+                el.textContent = 'Fehler beim Senden. Bitte erneut versuchen oder WhatsApp nutzen.';
+                console.error(err);
+            }
         }
 
         function copyOrderSummary() {
