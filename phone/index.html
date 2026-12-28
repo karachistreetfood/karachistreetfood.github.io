@@ -16,10 +16,32 @@
       --border: #cbd5e1;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      position: relative;
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("../ksf.logo.PNG");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: min(460px, 68vw) auto;
+      opacity: 0.08;
+      filter: grayscale(15%);
+      pointer-events: none;
+      z-index: 0;
+    }
     header {
+      position: relative;
+      z-index: 1;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 20px; background: #ffffff; border-bottom: 2px solid var(--brand-green);
+      padding: 12px 20px; background: rgba(255, 255, 255, 0.94);
+      border-bottom: 2px solid var(--brand-green);
     }
     .brand-wrap { display: flex; align-items: center; gap: 12px; }
     .logo-box {
@@ -34,12 +56,14 @@
     .brand { font-size: 18px; font-weight: 800; color: var(--brand-green); }
     .sub { color: var(--muted); font-size: 12px; }
     .layout {
+      position: relative;
+      z-index: 1;
       max-width: 1360px; margin: 16px auto; padding: 0 16px;
       display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px;
     }
     @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
     .panel {
-      background: #ffffff; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.93); border: 1px solid var(--border);
       border-radius: 14px; padding: 18px;
     }
     .folders-home-grid {
