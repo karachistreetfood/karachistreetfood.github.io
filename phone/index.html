@@ -29,20 +29,45 @@
     @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
     .panel {
       background: #ffffff; border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px;
+      border-radius: 14px; padding: 18px;
     }
-    .folder-tabs {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
-      border-bottom: 1px solid var(--border); padding-bottom: 12px;
+
+    /* Main Folder Grid (McDonald's style) */
+    .folders-home-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
     }
-    .folder-btn {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 13px;
+    .folder-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px 16px; cursor: pointer; display: flex; align-items: center;
+      gap: 14px; transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
     }
-    .folder-btn.active {
-      background: var(--accent); color: #ffffff; border-color: var(--accent);
+    .folder-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
     }
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px; }
+    .folder-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: #ffedd5; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; flex-shrink: 0;
+    }
+    .folder-title { font-size: 16px; font-weight: 700; color: var(--text); }
+    .folder-count { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Inside Folder Header */
+    .inside-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-btn {
+      background: #f1f5f9; color: #0f172a; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer;
+    }
+    .back-btn:hover { background: #e2e8f0; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
     .item-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
       padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
@@ -103,7 +128,7 @@
   <header>
     <div>
       <div class="brand">Karachi Street Food — Phone Order Desk</div>
-      <div class="sub">Clean Folder View • Cash on Delivery • Live Sync to Orders Page</div>
+      <div class="sub">Click a Folder to Open Items • Cash on Delivery • Live Sync</div>
     </div>
     <div>
       <a href="/orders/" style="color:#c2410c; font-size:13px; font-weight:700; text-decoration:none;">View Live Orders →</a>
@@ -111,11 +136,10 @@
   </header>
 
   <div class="layout">
-    <div class="panel">
-      <div class="folder-tabs" id="folder-tabs"></div>
-      <div class="menu-grid" id="menu-grid"></div>
-    </div>
+    <!-- Left: Folder View / Inside Folder Items -->
+    <div class="panel" id="left-panel"></div>
 
+    <!-- Right: Customer & Cart -->
     <div class="panel" style="align-self:start;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <strong>Current Call Order</strong>
@@ -156,7 +180,7 @@
 
       <div class="section-title">Order Items</div>
       <div id="cart-list" class="cart-list">
-        <div class="sub">Open a folder on the left and click "+ Add".</div>
+        <div class="sub">Click a folder on the left to add items.</div>
       </div>
 
       <div class="row2">
@@ -224,7 +248,8 @@
     const FOLDERS = [
       {
         id: "biryani-deals",
-        label: "Biryani Deals",
+        icon: "🍛",
+        label: "Biryani & Deals",
         items: [
           {
             code: "#101",
@@ -246,7 +271,8 @@
       },
       {
         id: "chicken-roll",
-        label: "Chicken Roll",
+        icon: "🌯",
+        label: "Chicken Roll & Deals",
         items: [
           {
             code: "#100",
@@ -303,7 +329,8 @@
       },
       {
         id: "sides-mix",
-        label: "Raita, Paratha, Shami Kebab",
+        icon: "🫓",
+        label: "Raita, Paratha & Shami Kebab",
         items: [
           { code: "#108", name: "Plain Paratha Deal (2 Stk.)", desc: "2 frisch zubereitete Paratha-Fladenbrote", fixedPrice: 4.00 },
           { code: "#109", name: "Shami Kebab Deal (2 Stk.)", desc: "2 würzige Shami Kebabs mit Zwiebelringen & Zitrone", fixedPrice: 7.00 },
@@ -314,7 +341,8 @@
       },
       {
         id: "dessert-drink",
-        label: "Kheer, Gulab Jamun, Cola",
+        icon: "🍮",
+        label: "Kheer, Gulab Jamun & Cola",
         items: [
           {
             code: "#110",
@@ -353,7 +381,7 @@
       }
     ];
 
-    let activeFolderIdx = 0;
+    let activeFolderIdx = null; // null = show main folders screen
     let cart = [];
 
     function escapeAttr(val) {
@@ -382,64 +410,88 @@
       return Number(item.fixedPrice || 0);
     }
 
-    function renderFolders() {
-      const tabsEl = document.getElementById("folder-tabs");
-      tabsEl.innerHTML = FOLDERS.map((f, idx) => `
-        <button type="button" class="folder-btn ${idx === activeFolderIdx ? "active" : ""}" onclick="selectFolder(${idx})">
-          ${escapeAttr(f.label)}
-        </button>
-      `).join("");
-      renderFolderItems();
-    }
-
-    function selectFolder(idx) {
-      activeFolderIdx = idx;
-      renderFolders();
-    }
-
-    function renderFolderItems() {
-      const fIdx = activeFolderIdx;
-      const folder = FOLDERS[fIdx];
-      const gridEl = document.getElementById("menu-grid");
-      gridEl.innerHTML = folder.items.map((item, iIdx) => {
-        const priceId = `price-${fIdx}-${iIdx}`;
-        const initialPrice = getItemPrice(fIdx, iIdx);
-        const selectorsHtml = (item.selectors || []).map((selCfg, sIdx) => `
-          <div>
-            <label>${escapeAttr(selCfg.label)}</label>
-            <select id="sel-${fIdx}-${iIdx}-${sIdx}" class="opt-select" ${selCfg.affectsPrice ? `onchange="updateCardPrice(${fIdx}, ${iIdx})"` : ""}>
-              ${selCfg.options.map((opt, oIdx) =>
-                `<option value="${oIdx}">${escapeAttr(opt.label)}</option>`
-              ).join("")}
-            </select>
+    function renderLeftPanel() {
+      const panel = document.getElementById("left-panel");
+      if (activeFolderIdx === null) {
+        panel.innerHTML = `
+          <div style="margin-bottom:14px;">
+            <strong style="font-size:17px;">Menu Categories</strong>
+            <div class="sub">Click any folder below to open and select items</div>
           </div>
-        `).join("");
-
-        return `
-          <div class="item-card">
-            <div>
-              <div class="item-code">${escapeAttr(item.code)}</div>
-              <div class="item-name">${escapeAttr(item.name)}</div>
-              <div class="item-desc">${escapeAttr(item.desc)}</div>
-            </div>
-            ${selectorsHtml ? `<div class="opt-group">${selectorsHtml}</div>` : ""}
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <span class="item-price" id="${priceId}">€${initialPrice.toFixed(2)}</span>
-              <button type="button" onclick="addFolderItem(${fIdx}, ${iIdx})">+ Add</button>
-            </div>
-            <div class="extra-box">
-              <div class="extra-row">
-                <select id="extra-${fIdx}-${iIdx}" class="opt-select">
-                  ${EXTRA_ADDONS.map((ex, eIdx) =>
-                    `<option value="${eIdx}">${escapeAttr(ex.label)}</option>`
-                  ).join("")}
-                </select>
-                <button type="button" class="secondary sm" onclick="addExtraOnly(${fIdx}, ${iIdx})">+ Extra</button>
+          <div class="folders-home-grid">
+            ${FOLDERS.map((f, idx) => `
+              <div class="folder-card" onclick="openFolder(${idx})">
+                <div class="folder-icon">${f.icon}</div>
+                <div>
+                  <div class="folder-title">${escapeAttr(f.label)}</div>
+                  <div class="folder-count">${f.items.length} items</div>
+                </div>
               </div>
-            </div>
+            `).join("")}
           </div>
         `;
-      }).join("");
+        return;
+      }
+
+      const fIdx = activeFolderIdx;
+      const folder = FOLDERS[fIdx];
+      panel.innerHTML = `
+        <div class="inside-header">
+          <button type="button" class="back-btn" onclick="goBackHome()">← Back to Folders</button>
+          <strong style="font-size:16px;">${folder.icon} ${escapeAttr(folder.label)}</strong>
+        </div>
+        <div class="menu-grid">
+          ${folder.items.map((item, iIdx) => {
+            const priceId = `price-${fIdx}-${iIdx}`;
+            const initialPrice = getItemPrice(fIdx, iIdx);
+            const selectorsHtml = (item.selectors || []).map((selCfg, sIdx) => `
+              <div>
+                <label>${escapeAttr(selCfg.label)}</label>
+                <select id="sel-${fIdx}-${iIdx}-${sIdx}" class="opt-select" ${selCfg.affectsPrice ? `onchange="updateCardPrice(${fIdx}, ${iIdx})"` : ""}>
+                  ${selCfg.options.map((opt, oIdx) =>
+                    `<option value="${oIdx}">${escapeAttr(opt.label)}</option>`
+                  ).join("")}
+                </select>
+              </div>
+            `).join("");
+
+            return `
+              <div class="item-card">
+                <div>
+                  <div class="item-code">${escapeAttr(item.code)}</div>
+                  <div class="item-name">${escapeAttr(item.name)}</div>
+                  <div class="item-desc">${escapeAttr(item.desc)}</div>
+                </div>
+                ${selectorsHtml ? `<div class="opt-group">${selectorsHtml}</div>` : ""}
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="item-price" id="${priceId}">€${initialPrice.toFixed(2)}</span>
+                  <button type="button" onclick="addFolderItem(${fIdx}, ${iIdx})">+ Add</button>
+                </div>
+                <div class="extra-box">
+                  <div class="extra-row">
+                    <select id="extra-${fIdx}-${iIdx}" class="opt-select">
+                      ${EXTRA_ADDONS.map((ex, eIdx) =>
+                        `<option value="${eIdx}">${escapeAttr(ex.label)}</option>`
+                      ).join("")}
+                    </select>
+                    <button type="button" class="secondary sm" onclick="addExtraOnly(${fIdx}, ${iIdx})">+ Extra</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function openFolder(idx) {
+      activeFolderIdx = idx;
+      renderLeftPanel();
+    }
+
+    function goBackHome() {
+      activeFolderIdx = null;
+      renderLeftPanel();
     }
 
     function updateCardPrice(fIdx, iIdx) {
@@ -516,7 +568,7 @@
     function renderCart() {
       const el = document.getElementById("cart-list");
       if (!cart.length) {
-        el.innerHTML = `<div class="sub">Open a folder on the left and click "+ Add".</div>`;
+        el.innerHTML = `<div class="sub">Click a folder on the left to add items.</div>`;
       } else {
         el.innerHTML = cart.map((i, idx) => `
           <div class="cart-row">
@@ -626,13 +678,14 @@
         document.getElementById("c-notes").value = "";
         document.getElementById("c-fee").value = "0.00";
         clearCart();
+        goBackHome();
       } catch (err) {
         console.error(err);
         showMsg("Network error while saving order.", true);
       }
     }
 
-    renderFolders();
+    renderLeftPanel();
     renderCart();
   </script>
 </body>
