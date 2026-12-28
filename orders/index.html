@@ -16,6 +16,7 @@
       --brand: #14532d;
       --warn: #f59e0b;
       --late: #ef4444;
+      --wa: #15803d;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -74,6 +75,7 @@
       background: #334155;
     }
     button.primary, a.btn.primary { background: var(--accent); }
+    button.wa { background: var(--wa); }
     button.sound-on { background: var(--green); }
     button.sound-off { background: #475569; }
     .wrap {
@@ -305,6 +307,67 @@
       return { clock, elapsed: `${Math.floor(mins / 60)}h ${mins % 60}m ago`, mins };
     }
 
+    function normalizeDePhone(phone) {
+      let digits = String(phone || "").replace(/\D+/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("00")) digits = digits.slice(2);
+      if (digits.startsWith("0")) digits = "49" + digits.slice(1);
+      return digits;
+    }
+
+    function buildGermanWhatsAppMessage(order) {
+      const items = Array.isArray(order.items) ? order.items : [];
+      const itemsText = items
+        .map(i => {
+          const lineTotal = (Number(i.price || 0) * Number(i.qty || 1)).toFixed(2).replace(".", ",");
+          return `- ${i.qty}x ${i.name} — ${lineTotal} €`;
+        })
+        .join("\n");
+
+      const dt = parseOrderDate(order) || new Date();
+      const timeDe = dt.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
+
+      const isPickup = String(order.order_type || "delivery").toLowerCase() === "pickup";
+      const orderTypeDe = isPickup ? "Abholung" : "Lieferung";
+      const etaLine = isPickup
+        ? "Voraussichtliche Abholzeit: ca. 20–25 Minuten"
+        : "Voraussichtliche Lieferzeit: ca. 35–45 Minuten";
+
+      const paymentDe = String(order.payment_status || "").toUpperCase().includes("CASH")
+        ? "Barzahlung bei Lieferung"
+        : (order.payment_status || "Bezahlt");
+
+      const totalDe = Number(order.total || 0).toFixed(2).replace(".", ",");
+
+      return [
+        "Karachi Street Food — Bestellbestätigung",
+        `Rechnungsnr.: ${order.invoice_no || order.id || ""}`,
+        `Bestellt um: ${timeDe} (${orderTypeDe})`,
+        etaLine,
+        "",
+        `Kunde: ${order.customer_name || ""}`,
+        `Telefon: ${order.customer_phone || ""}`,
+        `Adresse: ${order.street_address || ""}, ${order.postal_code || ""} ${order.city || ""}`,
+        "",
+        "Artikel:",
+        itemsText,
+        "",
+        `Gesamtbetrag: ${totalDe} €`,
+        `Zahlung: ${paymentDe}`,
+        "",
+        "Vielen Dank für Ihre Bestellung bei KSF. Auf Wiedersehen!"
+      ].join("\n");
+    }
+
+    function sendOrderWhatsAppByKey(key) {
+      const order = (latestOrders || []).find(o => orderKey(o) === String(key));
+      if (!order) return;
+      const phone = normalizeDePhone(order.customer_phone);
+      const text = encodeURIComponent(buildGermanWhatsAppMessage(order));
+      const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
     function triggerNewOrderAlert(order) {
       showBanner(`🔔 New Order Received: ${order.invoice_no || ""} — ${order.customer_name || ""}`);
       playChime();
@@ -326,6 +389,7 @@
         ).join("");
         const age = formatOrderAge(parseOrderDate(o));
         const ageClass = age.mins >= 45 ? "late" : (age.mins >= 25 ? "aging" : "");
+        const key = orderKey(o);
         const idArg = o.id != null ? String(o.id) : "";
         const invArg = encodeURIComponent(String(o.invoice_no || ""));
 
@@ -354,6 +418,7 @@
                   `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
                 ).join("")}
               </select>
+              <button type="button" class="wa" onclick="sendOrderWhatsAppByKey('${esc(key)}')">WhatsApp (DE)</button>
               <button type="button" class="primary" onclick="window.print()">Print Receipt</button>
               <button type="button" onclick="updateStatus('${idArg}', '${invArg}', 'done')">Done & Clear</button>
             </div>
