@@ -109,6 +109,10 @@
       font-weight: 700;
       animation: pulse 1.2s ease-in-out 2;
     }
+    .banner.warn {
+      background: #7f1d1d;
+      border-color: #fca5a5;
+    }
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.01); }
@@ -216,12 +220,19 @@
       "Prefer": "return=representation"
     };
 
+    const CLEARED_STORAGE_KEY = "ksf_cleared_orders_v1";
+    let clearedKeys = new Set(JSON.parse(localStorage.getItem(CLEARED_STORAGE_KEY) || "[]"));
+
     let soundEnabled = true;
     let audioCtx = null;
     let knownKeys = new Set();
     let initialLoadDone = false;
     let socket = null;
     let latestOrders = [];
+
+    function saveClearedKeys() {
+      localStorage.setItem(CLEARED_STORAGE_KEY, JSON.stringify([...clearedKeys]));
+    }
 
     function unlockAudio() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -270,9 +281,10 @@
 
     document.addEventListener("pointerdown", () => unlockAudio(), { once: true });
 
-    function showBanner(text) {
+    function showBanner(text, isWarn = false) {
       const el = document.getElementById("alert-banner");
       el.textContent = text;
+      el.className = isWarn ? "banner warn" : "banner";
       el.style.display = "block";
     }
 
@@ -288,13 +300,20 @@
       return String(o.id ?? o.invoice_no ?? "");
     }
 
+    function isClearedOrder(o) {
+      const st = String(o.status || "").toLowerCase();
+      if (st === "done" || st === "cleared") return true;
+      if (o.id != null && clearedKeys.has(String(o.id))) return true;
+      if (o.invoice_no && clearedKeys.has(String(o.invoice_no))) return true;
+      return false;
+    }
+
     function parseOrderDate(o) {
       const raw = o.created_at || o.inserted_at || o.timestamp;
       if (raw) {
         const d = new Date(raw);
         if (!Number.isNaN(d.getTime())) return d;
       }
-      // Fallback if invoice_no has KSF-YYYY-HHMM or epoch digits
       const match = String(o.invoice_no || "").match(/(\d{10,13})/);
       if (match) {
         const num = Number(match[1].length === 13 ? match[1] : match[1] * 1000);
@@ -306,8 +325,7 @@
 
     function formatOrderAge(dateObj) {
       if (!dateObj) return { clock: "Time N/A", elapsed: "Unknown age", mins: 0 };
-      const now = Date.now();
-      const diffMs = Math.max(0, now - dateObj.getTime());
+      const diffMs = Math.max(0, Date.now() - dateObj.getTime());
       const mins = Math.floor(diffMs / 60000);
       const clock = dateObj.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
       if (mins < 1) return { clock, elapsed: "Just now", mins };
@@ -320,7 +338,7 @@
     function renderOrders(rows) {
       latestOrders = Array.isArray(rows) ? rows : [];
       const grid = document.getElementById("orders-grid");
-      const active = latestOrders.filter(r => r.status !== "done" && r.status !== "cleared");
+      const active = latestOrders.filter(r => !isClearedOrder(r));
       if (!active.length) {
         grid.innerHTML = `<div class="empty">No active orders right now.</div>`;
         return;
@@ -335,9 +353,11 @@
         const dt = parseOrderDate(o);
         const age = formatOrderAge(dt);
         const ageClass = age.mins >= 45 ? "late" : (age.mins >= 25 ? "aging" : "");
+        const idArg = o.id != null ? String(o.id) : "";
+        const invArg = encodeURIComponent(String(o.invoice_no || ""));
 
         return `
-          <div class="card ${ageClass}">
+          <div class="card ${ageClass}" data-key="${esc(orderKey(o))}">
             <div class="card-top">
               <div>
                 <div class="inv">${esc(o.invoice_no || ("#" + o.id))}</div>
@@ -356,13 +376,13 @@
             <ul class="items">${itemsHtml}</ul>
             <div class="total">Total: €${Number(o.total || 0).toFixed(2)}</div>
             <div class="card-actions">
-              <select onchange="updateStatus(${o.id}, this.value)">
+              <select onchange="updateStatus('${idArg}', '${invArg}', this.value)">
                 ${["new", "preparing", "on_the_way", "delivered"].map(st =>
                   `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
                 ).join("")}
               </select>
               <button type="button" class="primary" onclick="window.print()">Print Receipt</button>
-              <button type="button" onclick="updateStatus(${o.id}, 'done')">Done & Clear</button>
+              <button type="button" onclick="updateStatus('${idArg}', '${invArg}', 'done')">Done & Clear</button>
             </div>
           </div>
         `;
@@ -382,7 +402,7 @@
         } else {
           const fresh = rows.filter(r => {
             const k = orderKey(r);
-            return k && !knownKeys.has(k) && r.status !== "done" && r.status !== "cleared";
+            return k && !knownKeys.has(k) && !isClearedOrder(r);
           });
           if (fresh.length) {
             fresh.forEach(r => knownKeys.add(orderKey(r)));
@@ -401,16 +421,47 @@
       }
     }
 
-    async function updateStatus(id, status) {
+    async function updateStatus(id, encodedInvoice, status) {
+      const invoiceNo = decodeURIComponent(encodedInvoice || "");
+      const isDone = status === "done" || status === "cleared";
+
+      if (isDone) {
+        if (id) clearedKeys.add(String(id));
+        if (invoiceNo) clearedKeys.add(String(invoiceNo));
+        saveClearedKeys();
+        latestOrders = latestOrders.map(o => {
+          if ((id && String(o.id) === String(id)) || (invoiceNo && String(o.invoice_no) === invoiceNo)) {
+            return { ...o, status };
+          }
+          return o;
+        });
+        renderOrders(latestOrders);
+      }
+
+      const filter = id
+        ? `id=eq.${encodeURIComponent(id)}`
+        : `invoice_no=eq.${encodeURIComponent(invoiceNo)}`;
+
       try {
-        await fetch(`${SUPABASE_URL}/rest/v1/orders?id=eq.${id}`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?${filter}`, {
           method: "PATCH",
           headers,
           body: JSON.stringify({ status })
         });
-        loadOrders();
+        if (!res.ok) {
+          const errText = await res.text();
+          console.error("Supabase PATCH failed:", res.status, errText);
+          if (isDone) {
+            showBanner("⚠️ Order hidden on this screen, but DB update was blocked (check Supabase RLS PATCH policy).", true);
+          }
+          return;
+        }
+        await loadOrders(true);
       } catch (err) {
         console.error(err);
+        if (isDone) {
+          showBanner("⚠️ Network error while updating DB; order kept hidden locally.", true);
+        }
       }
     }
 
@@ -438,7 +489,7 @@
             const rec = msg?.payload?.data?.record;
             if (msg?.event === "postgres_changes" && rec) {
               const k = orderKey(rec);
-              if (k && !knownKeys.has(k)) {
+              if (k && !knownKeys.has(k) && !isClearedOrder(rec)) {
                 knownKeys.add(k);
                 showBanner(`🔔 New Order Received: ${rec.invoice_no || ""} — ${rec.customer_name || ""}`);
                 playChime();
