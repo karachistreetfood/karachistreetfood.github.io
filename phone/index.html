@@ -192,6 +192,32 @@
       display: none; background: #dcfce7; color: #166534; border: 1px solid #86efac;
     }
     .toast.err { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .wa-fallback {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      display: none;
+    }
+    .wa-fallback-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .wa-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: #16a34a;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -280,6 +306,21 @@
       </button>
 
       <div id="status-msg" class="toast"></div>
+
+      <div id="wa-fallback" class="wa-fallback">
+        <div style="font-size:12px; font-weight:700; color:#14532d;" id="wa-fallback-title">
+          WhatsApp App didn't open automatically?
+        </div>
+        <div class="sub" style="margin-top:2px;">Use one of the buttons below to send the receipt:</div>
+        <div class="wa-fallback-actions">
+          <a id="wa-web-link" href="#" target="_blank" rel="noopener noreferrer" class="wa-link-btn">
+            Open WhatsApp Web
+          </a>
+          <button type="button" class="secondary" onclick="copyLastReceipt()">
+            Copy Message
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -296,6 +337,7 @@
 
     let soundEnabled = true;
     let audioCtx = null;
+    let lastReceiptText = "";
 
     function unlockAudio() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -785,6 +827,32 @@
       el.style.display = "block";
     }
 
+    function showWhatsAppFallback(waWebUrl, msgText, invoiceNo) {
+      lastReceiptText = msgText;
+      const box = document.getElementById("wa-fallback");
+      const link = document.getElementById("wa-web-link");
+      const title = document.getElementById("wa-fallback-title");
+      title.textContent = `Order ${invoiceNo} saved — send manually if app didn't open:`;
+      link.href = waWebUrl;
+      box.style.display = "block";
+    }
+
+    async function copyLastReceipt() {
+      if (!lastReceiptText) return;
+      try {
+        await navigator.clipboard.writeText(lastReceiptText);
+        showMsg("Receipt message copied to clipboard.");
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = lastReceiptText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showMsg("Receipt message copied to clipboard.");
+      }
+    }
+
     let isSaving = false;
 
     async function saveAndSendWhatsApp() {
@@ -859,8 +927,18 @@
 
         showMsg(`Order saved: ${invoice_no}`);
         const waPhone = formatWhatsAppNumber(customer_phone);
-        const msg = encodeURIComponent(buildGermanWhatsAppOrderMessage({ ...basePayload, notes }));
-        const waAppUrl = waPhone ? `whatsapp://send?phone=${waPhone}&text=${msg}` : `whatsapp://send?text=${msg}`;
+        const msgText = buildGermanWhatsAppOrderMessage({ ...basePayload, notes });
+        const encodedMsg = encodeURIComponent(msgText);
+
+        const waAppUrl = waPhone
+          ? `whatsapp://send?phone=${waPhone}&text=${encodedMsg}`
+          : `whatsapp://send?text=${encodedMsg}`;
+
+        const waWebUrl = waPhone
+          ? `https://wa.me/${waPhone}?text=${encodedMsg}`
+          : `https://wa.me/?text=${encodedMsg}`;
+
+        showWhatsAppFallback(waWebUrl, msgText, invoice_no);
         window.location.href = waAppUrl;
       } catch (err) {
         showMsg("Network error while saving order.", true);
