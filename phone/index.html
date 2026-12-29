@@ -302,19 +302,19 @@
       </div>
 
       <button type="button" class="wa" onclick="saveAndSendWhatsApp()">
-        Save Order & Open WhatsApp (DE)
+        Save Order & Send on WhatsApp (DE)
       </button>
 
       <div id="status-msg" class="toast"></div>
 
       <div id="wa-fallback" class="wa-fallback">
         <div style="font-size:12px; font-weight:700; color:#14532d;" id="wa-fallback-title">
-          WhatsApp Web tab ready:
+          WhatsApp link ready:
         </div>
         <div class="sub" style="margin-top:2px;">Use one of the buttons below if needed:</div>
         <div class="wa-fallback-actions">
-          <a id="wa-web-link" href="#" target="ksf_wa" rel="noopener noreferrer" class="wa-link-btn">
-            Open WhatsApp Web
+          <a id="wa-web-link" href="#" target="_blank" rel="noopener noreferrer" class="wa-link-btn">
+            Open WhatsApp
           </a>
           <button type="button" class="secondary" onclick="copyLastReceipt()">
             Copy Message
@@ -827,13 +827,13 @@
       el.style.display = "block";
     }
 
-    function showWhatsAppFallback(waWebUrl, msgText, invoiceNo) {
+    function showWhatsAppFallback(waUrl, msgText, invoiceNo) {
       lastReceiptText = msgText;
       const box = document.getElementById("wa-fallback");
       const link = document.getElementById("wa-web-link");
       const title = document.getElementById("wa-fallback-title");
-      title.textContent = `Order ${invoiceNo} saved — reusable WhatsApp tab:`;
-      link.href = waWebUrl;
+      title.textContent = `Order ${invoiceNo} saved — backup WhatsApp link:`;
+      link.href = waUrl;
       box.style.display = "block";
     }
 
@@ -928,14 +928,11 @@
         showMsg(`Order saved: ${invoice_no}`);
         const waPhone = formatWhatsAppNumber(customer_phone);
         const msgText = buildGermanWhatsAppOrderMessage({ ...basePayload, notes });
-        const encodedMsg = encodeURIComponent(msgText);
+        const msg = encodeURIComponent(msgText);
+        const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
 
-        const waWebUrl = waPhone
-          ? `https://wa.me/${waPhone}?text=${encodedMsg}`
-          : `https://wa.me/?text=${encodedMsg}`;
-
-        showWhatsAppFallback(waWebUrl, msgText, invoice_no);
-        window.open(waWebUrl, "ksf_wa", "noopener,noreferrer");
+        showWhatsAppFallback(waUrl, msgText, invoice_no);
+        window.open(waUrl, "_blank", "noopener,noreferrer");
       } catch (err) {
         showMsg("Network error while saving order.", true);
       } finally {
