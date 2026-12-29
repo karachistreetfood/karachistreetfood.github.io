@@ -276,7 +276,7 @@
       </div>
 
       <button type="button" class="wa" onclick="saveAndSendWhatsApp()">
-        Save Order & Send on WhatsApp (DE)
+        Save Order & Open WhatsApp App (DE)
       </button>
 
       <div id="status-msg" class="toast"></div>
@@ -450,7 +450,7 @@
           { code: "#03", emoji: "🌯", image: "../chickentikkaroll.jpeg", name: "Hähnchen-Tikka-Rolle", desc: "Paratha-Rolle mit Tikka & Chutney", includes: "Paratha-Rolle mit Tikka & Chutney", fixedPrice: 6.50 },
           { code: "#04", emoji: "🌯", image: "../chickenchuttneyroll.jpeg", name: "Hähnchen-Chutney-Rolle", desc: "Paratha-Rolle mit Chutney & Zwiebeln", includes: "Paratha-Rolle mit Chutney & Zwiebeln", fixedPrice: 6.50 },
           { code: "#05", emoji: "🌯", image: "../chickenfajitaroll.jpeg", name: "Hähnchen-Fajita-Rolle", desc: "Paratha-Rolle mit Fajita & Paprika", includes: "Paratha-Rolle mit Fajita & Paprika", fixedPrice: 6.50 },
-          { selected: false, code: "#06", emoji: "🌯", image: "../chickenomelletroll.jpeg", name: "Omelett-Rolle", desc: "Paratha-Rolle mit Ei, Zwiebeln & Chili", includes: "Paratha-Rolle mit Ei, Zwiebeln & Chili", fixedPrice: 5.00 },
+          { code: "#06", emoji: "🌯", image: "../chickenomelletroll.jpeg", name: "Omelett-Rolle", desc: "Paratha-Rolle mit Ei, Zwiebeln & Chili", includes: "Paratha-Rolle mit Ei, Zwiebeln & Chili", fixedPrice: 5.00 },
           { code: "#07", emoji: "🌯", image: "../chickenmozzarellaroll.jpeg", name: "Chicken Mozzarella Rolle", desc: "Paratha-Rolle mit Mozzarella & Gewürzen", includes: "Paratha-Rolle mit Mozzarella & Gewürzen", fixedPrice: 7.50 }
         ]
       },
@@ -860,8 +860,8 @@
         showMsg(`Order saved: ${invoice_no}`);
         const waPhone = formatWhatsAppNumber(customer_phone);
         const msg = encodeURIComponent(buildGermanWhatsAppOrderMessage({ ...basePayload, notes }));
-        const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
-        window.open(waUrl, "_blank", "noopener,noreferrer");
+        const waAppUrl = waPhone ? `whatsapp://send?phone=${waPhone}&text=${msg}` : `whatsapp://send?text=${msg}`;
+        window.location.href = waAppUrl;
       } catch (err) {
         showMsg("Network error while saving order.", true);
       } finally {
