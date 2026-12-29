@@ -302,18 +302,18 @@
       </div>
 
       <button type="button" class="wa" onclick="saveAndSendWhatsApp()">
-        Save Order & Open WhatsApp App (DE)
+        Save Order & Open WhatsApp (DE)
       </button>
 
       <div id="status-msg" class="toast"></div>
 
       <div id="wa-fallback" class="wa-fallback">
         <div style="font-size:12px; font-weight:700; color:#14532d;" id="wa-fallback-title">
-          WhatsApp App didn't open automatically?
+          WhatsApp Web tab ready:
         </div>
-        <div class="sub" style="margin-top:2px;">Use one of the buttons below to send the receipt:</div>
+        <div class="sub" style="margin-top:2px;">Use one of the buttons below if needed:</div>
         <div class="wa-fallback-actions">
-          <a id="wa-web-link" href="#" target="_blank" rel="noopener noreferrer" class="wa-link-btn">
+          <a id="wa-web-link" href="#" target="ksf_wa" rel="noopener noreferrer" class="wa-link-btn">
             Open WhatsApp Web
           </a>
           <button type="button" class="secondary" onclick="copyLastReceipt()">
@@ -832,7 +832,7 @@
       const box = document.getElementById("wa-fallback");
       const link = document.getElementById("wa-web-link");
       const title = document.getElementById("wa-fallback-title");
-      title.textContent = `Order ${invoiceNo} saved — send manually if app didn't open:`;
+      title.textContent = `Order ${invoiceNo} saved — reusable WhatsApp tab:`;
       link.href = waWebUrl;
       box.style.display = "block";
     }
@@ -930,16 +930,12 @@
         const msgText = buildGermanWhatsAppOrderMessage({ ...basePayload, notes });
         const encodedMsg = encodeURIComponent(msgText);
 
-        const waAppUrl = waPhone
-          ? `whatsapp://send?phone=${waPhone}&text=${encodedMsg}`
-          : `whatsapp://send?text=${encodedMsg}`;
-
         const waWebUrl = waPhone
           ? `https://wa.me/${waPhone}?text=${encodedMsg}`
           : `https://wa.me/?text=${encodedMsg}`;
 
         showWhatsAppFallback(waWebUrl, msgText, invoice_no);
-        window.location.href = waAppUrl;
+        window.open(waWebUrl, "ksf_wa", "noopener,noreferrer");
       } catch (err) {
         showMsg("Network error while saving order.", true);
       } finally {
